@@ -1,7 +1,13 @@
-import './App.css';
 import {MatchingAppDomain} from '@basaldev/nodeblocks-frontend-domain-matching-app';
-import {HomeBlock} from './pages/Home';
-import {LoginBlock} from './pages/Login';
+import {ApplicationsList} from './pages/ApplicationsList';
+import {LoginPage} from './pages/Login';
+import {LoadingPage, Typography} from '@basaldev/blocks-frontend-framework';
+import {Navbar} from '@nodeblocks/frontend-navbar-block';
+import {ErrorPage} from './pages/Error';
+import React from 'react';
+import {ResetPasswordPage} from './pages/ResetPassword';
+import {routes} from './routes';
+import {ApplicationPage} from './pages/ApplicationPage';
 
 function App() {
   return (
@@ -17,22 +23,29 @@ function App() {
       }}
       logoutRedirectUrl="/login"
       notLoggedInRedirect="/login"
-      sessionType="cookie"
+      i18nIsDynamicList={true}
+      sessionType="local_storage"
     >
       {({state, middleware}) => {
         console.log('state', state);
         console.log('middleware', middleware);
+
+        let Page = null;
         switch (state.currentPage) {
-          case 'home':
-            return (
-              <HomeBlock
-                categories={state.homeCategories}
-                isLoading={state.isLoading}
-              />
-            );
+          case 'home': {
+            // if (!middleware.isLoggedIn()) middleware.redirect(routes.login);
+            middleware.redirect(routes.login);
+            // Page = (
+            //   <HomeBlock
+            //     isLoading={state.isLoading}
+            //     categories={state.categories}
+            //   />
+            // );
+            break;
+          }
           case 'login':
-            return (
-              <LoginBlock
+            Page = (
+              <LoginPage
                 hasError={state.hasError}
                 isLoading={state.isLoading}
                 onActionLogin={middleware.onActionLogin}
@@ -40,7 +53,46 @@ function App() {
                 intendedUrl={state.intendedUrl}
               />
             );
+            break;
+          case 'reset_password_request':
+            Page = <ResetPasswordPage />;
+            break;
+          case 'organization_list':
+            Page = (
+              <ApplicationsList
+                isLoading={state.isLoading}
+                organizations={state.organizations}
+                isMenuOpen={state.isMenuOpen}
+                onMenuOpen={middleware.onActionToggleMenu}
+                onRedirect={middleware.redirect}
+              />
+            );
+            break;
+          case 'organization_application_show_admin':
+            Page = <ApplicationPage />;
+            break;
+          default:
+            Page = <ErrorPage />;
+            break;
         }
+
+        return (
+          <React.Fragment>
+            <Navbar>
+              <Navbar.Left>
+                <Typography
+                  className="text-bold-700"
+                  color="brand"
+                  type="heading"
+                  size="3XL"
+                >
+                  Geekle
+                </Typography>
+              </Navbar.Left>
+            </Navbar>
+            {state?.isLoading ? <LoadingPage screenMode="desktop" /> : Page}
+          </React.Fragment>
+        );
       }}
     </MatchingAppDomain>
   );

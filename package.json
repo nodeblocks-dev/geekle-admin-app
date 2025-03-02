@@ -40,6 +40,8 @@
     "@nodeblocks/frontend-view-order-block": "file:../../nodeblocks-frontend-blocks/packages/view-order",
     "@nodeblocks/frontend-view-organization": "file:../../nodeblocks-frontend-blocks/packages/view-organization",
     "@nodeblocks/frontend-view-product": "file:../../nodeblocks-frontend-blocks/packages/view-product",
+    "@nodeblocks/frontend-create-organization-block": "file:../../nodeblocks-frontend-blocks/packages/create-organization",
+    "@nodeblocks/frontend-list-organization-block": "file:../../nodeblocks-frontend-blocks/packages/list-organizations",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
