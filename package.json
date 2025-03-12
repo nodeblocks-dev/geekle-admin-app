@@ -19,6 +19,7 @@
     "@nodeblocks/frontend-basic-information-supply-block": "file:../../nodeblocks-frontend-blocks/packages/basic-information-supply",
     "@nodeblocks/frontend-blocks": "file:../../nodeblocks-frontend-blocks",
     "@nodeblocks/frontend-breadcrumb-block": "file:../../nodeblocks-frontend-blocks/packages/breadcrumb",
+    "@nodeblocks/frontend-create-organization-block": "file:../../nodeblocks-frontend-blocks/packages/create-organization",
     "@nodeblocks/frontend-error-block-block": "file:../../nodeblocks-frontend-blocks/packages/error-block",
     "@nodeblocks/frontend-faq-block": "file:../../nodeblocks-frontend-blocks/packages/faq",
     "@nodeblocks/frontend-filter-list-block": "file:../../nodeblocks-frontend-blocks/packages/filter-list-block",
@@ -29,7 +30,9 @@
     "@nodeblocks/frontend-job-activity-block": "file:../../nodeblocks-frontend-blocks/packages/job-activity",
     "@nodeblocks/frontend-list-invites-block": "file:../../nodeblocks-frontend-blocks/packages/list-invites",
     "@nodeblocks/frontend-list-order-block": "file:../../nodeblocks-frontend-blocks/packages/list-order",
+    "@nodeblocks/frontend-list-organization-block": "file:../../nodeblocks-frontend-blocks/packages/list-organizations",
     "@nodeblocks/frontend-list-products-block": "file:../../nodeblocks-frontend-blocks/packages/list-products",
+    "@nodeblocks/frontend-list-users-block": "file:../../nodeblocks-frontend-blocks/packages/list-users",
     "@nodeblocks/frontend-merits-block": "file:../../nodeblocks-frontend-blocks/packages/merits",
     "@nodeblocks/frontend-navbar-block": "file:../../nodeblocks-frontend-blocks/packages/navbar",
     "@nodeblocks/frontend-search-by-chip-block": "file:../../nodeblocks-frontend-blocks/packages/search-by-chips",
@@ -40,10 +43,9 @@
     "@nodeblocks/frontend-view-order-block": "file:../../nodeblocks-frontend-blocks/packages/view-order",
     "@nodeblocks/frontend-view-organization": "file:../../nodeblocks-frontend-blocks/packages/view-organization",
     "@nodeblocks/frontend-view-product": "file:../../nodeblocks-frontend-blocks/packages/view-product",
-    "@nodeblocks/frontend-create-organization-block": "file:../../nodeblocks-frontend-blocks/packages/create-organization",
-    "@nodeblocks/frontend-list-organization-block": "file:../../nodeblocks-frontend-blocks/packages/list-organizations",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "react-toastify": "^11.0.5"
   },
   "devDependencies": {
     "@eslint/js": "^9.21.0",
@@ -55,6 +57,7 @@
     "eslint-plugin-prettier": "^5.2.3",
     "eslint-plugin-react-hooks": "^5.0.0",
     "eslint-plugin-react-refresh": "^0.4.19",
+    "eslint-plugin-simple-import-sort": "^12.1.1",
     "globals": "^15.15.0",
     "prettier": "^3.5.2",
     "typescript": "~5.7.2",
