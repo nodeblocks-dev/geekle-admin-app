@@ -1,0 +1,15 @@
+{
+  "schema": "1.0.0",
+  "type": "adapter",
+  "version": "1.0.0",
+  "configs": [
+    {
+      "displayName": "Test",
+      "description": "Test",
+      "type": "string",
+      "name": "VITE_SOME_KEY",
+      "required": true,
+      "defaultValue": ""
+    }
+  ]
+}

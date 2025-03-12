@@ -5,6 +5,7 @@ import {toast, ToastContainer} from 'react-toastify';
 import {LoadingScreen} from './components/LoadingScreen';
 import {Navbar} from './components/NavBar';
 import {errorMessages, successMessages} from './constants';
+import {serviceEndpoints} from './constants/env';
 import {ApplicationPage} from './pages/ApplicationPage';
 import {ApplicationsList} from './pages/ApplicationsList';
 import {ErrorPage} from './pages/Error';
@@ -22,15 +23,6 @@ import type {CustomOrganization} from './types/organization';
 import {AuditStatus} from './types/organization';
 import {getErrorMessage} from './utils/common';
 import cx from './utils/cx';
-
-const serviceEndpoints = {
-  user: 'https://user-admin-service-u4q6fb7vaq-an.a.run.app',
-  auth: 'https://auth-admin-service-u4q6fb7vaq-an.a.run.app',
-  organization: 'https://organization-service-u4q6fb7vaq-an.a.run.app',
-  catalog: 'https://catalog-service-u4q6fb7vaq-an.a.run.app',
-  chat: 'https://chat-service-u4q6fb7vaq-an.a.run.app',
-  order: 'https://order-service-u4q6fb7vaq-an.a.run.app',
-};
 
 const invertNavBarPages = [
   'organization_application_show_admin',
