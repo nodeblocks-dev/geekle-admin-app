@@ -8,3 +8,7 @@
     color: var(--color-text-link);
     text-align: center;
 }
+
+.nbb-signin-title {
+    font-size: 25px !important;
+}
