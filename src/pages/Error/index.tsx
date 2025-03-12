@@ -1,4 +1,5 @@
 import {ErrorBlock} from '@nodeblocks/frontend-error-block-block';
+
 import {routes} from '../../routes';
 
 export function ErrorPage() {
@@ -8,7 +9,7 @@ export function ErrorPage() {
       subtitle={
         '指定されたページは\n削除されたか、移動された可能性があります。'
       }
-      href={routes.home}
+      href={routes.login}
       buttonText="トップページへ戻る"
     />
   );
