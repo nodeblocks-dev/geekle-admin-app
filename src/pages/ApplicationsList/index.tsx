@@ -1,9 +1,12 @@
-import {api} from '@basaldev/blocks-frontend-sdk';
-import {SideNavigation} from '@nodeblocks/frontend-side-navigation-block';
-import {ListOrganizations} from '@nodeblocks/frontend-list-organization-block';
 import './styles.css';
+
+import {type api} from '@basaldev/blocks-frontend-sdk';
+import {ListOrganizations} from '@nodeblocks/frontend-list-organization-block';
+
+import {AsideBar} from '../../components/AsideBar';
+import {statuses} from '../../constants';
+import {AuditStatus} from '../../types/organization';
 import {HeaderSection} from './blocks';
-import {routes} from '../../routes';
 
 const columns = [
   {
@@ -15,9 +18,8 @@ const columns = [
   },
   {
     header: '申請日',
-    accessorKey: 'createdAt',
-    accessorFn: (row: {createdAt: string | number | Date}) => {
-      return new Date(row.createdAt).toLocaleDateString();
+    accessorFn: (row: api.OrganizationResponse) => {
+      return new Date(row.createdAt || '').toLocaleDateString();
     },
     meta: {
       shouldStretch: true,
@@ -25,24 +27,26 @@ const columns = [
   },
   {
     header: 'ステータス',
-    accessorKey: 'status',
+    accessorFn: (row: api.OrganizationResponse) => {
+      return statuses[row.auditStatus as keyof typeof statuses];
+    },
     meta: {
       shouldStretch: true,
     },
   },
 ];
 
-const tabs = [
+const tabs: {key: AuditStatus | 'all'; label: string}[] = [
   {
-    key: 'waiting_for_review',
+    key: AuditStatus.WAITING_FOR_REVIEW,
     label: '審査中',
   },
   {
-    key: 'approved',
+    key: AuditStatus.APPROVED,
     label: '承認済',
   },
   {
-    key: 'rejected',
+    key: AuditStatus.REJECTED,
     label: '却下',
   },
   {
@@ -53,61 +57,32 @@ const tabs = [
 
 export interface ApplicationsListProps {
   isLoading: boolean;
-  organizations?: api.OrganizationResponse[];
+  organizations: api.OrganizationResponse[];
   isMenuOpen: boolean;
   onMenuOpen: (isOpen: boolean) => void;
-  onRedirect: (path: string) => void;
+  pagination: {
+    currentPage: number;
+    totalPages: number;
+    onPageChange: (page: number) => void;
+  };
+  tab: AuditStatus;
+  onTabChange: (tab: AuditStatus) => void;
+  onRowClick: (id: string) => void;
 }
 
 export function ApplicationsList({
   organizations,
   isMenuOpen,
   onMenuOpen,
-  onRedirect,
+  pagination,
+  tab,
+  onTabChange,
+  onRowClick,
 }: ApplicationsListProps) {
-  const searchParams = new URLSearchParams(window.location.search);
-  const tab = searchParams.get('tab') || 'waiting_for_review';
-
-  const onTabChange = (tab: string) => {
-    onRedirect(`${routes.applications}?tab=${tab}`);
-  };
-
-  const onRowClick = (row: api.OrganizationResponse) => {
-    onRedirect(`${routes.applications}/${row.id}`);
-  };
-
   return (
-    <div className="home-page-wrapper">
-      <SideNavigation
-        isFloating={false}
-        isMenuOpen={isMenuOpen}
-        setIsMenuOpen={onMenuOpen}
-        backgroundColor="tertiary"
-      >
-        <SideNavigation.Items>
-          <a className="side-navigation-item" href={routes.applications}>
-            <span className="material-symbols-outlined">approval</span>
-            <span className="nbb-hidden-when-closed"> 利用申請</span>
-          </a>
-          <a className="side-navigation-item" href="#">
-            <span className="material-symbols-outlined">maps_home_work</span>
-            <span className="nbb-hidden-when-closed"> 企業</span>
-          </a>
-          <a className="side-navigation-item" href="#">
-            <span className="material-symbols-outlined">computer</span>
-            <span className="nbb-hidden-when-closed"> ユーザー</span>
-          </a>
-          <a className="side-navigation-item" href="#">
-            <span className="material-symbols-outlined">payments</span>
-            <span className="nbb-hidden-when-closed"> 請求</span>
-          </a>
-          <a className="side-navigation-item" href="#">
-            <span className="material-symbols-outlined">person</span>
-            <span className="nbb-hidden-when-closed"> メンバー</span>
-          </a>
-        </SideNavigation.Items>
-      </SideNavigation>
-      <main>
+    <div className="applications-list-wrapper">
+      <AsideBar isMenuOpen={isMenuOpen} onMenuOpen={onMenuOpen} />
+      <div className="applications-list-container">
         <ListOrganizations
           fieldOptions={{
             TabSection: {
@@ -116,7 +91,13 @@ export function ApplicationsList({
               tabs: tabs,
             },
             ContentSection: {
+              rowHref: row => row.id,
               onNavigate: onRowClick,
+              pagination: {
+                currentPage: pagination.currentPage,
+                totalPages: pagination.totalPages,
+                onPageChange: pagination.onPageChange,
+              },
             },
           }}
           columns={columns}
@@ -136,7 +117,7 @@ export function ApplicationsList({
             };
           }}
         </ListOrganizations>
-      </main>
+      </div>
     </div>
   );
 }
