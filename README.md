@@ -1,50 +1,126 @@
-# React + TypeScript + Vite
+# Geekle Admin App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is the administration application for the Geekle platform. It provides interfaces for managing organizations, users, applications, and other administrative tasks.
 
-Currently, two official plugins are available:
+## Prerequisites
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Node.js (v18 or higher)
+- npm (v7 or higher)
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+### Installation
 
-- Configure the top-level `parserOptions` property like this:
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd geekle-admin-app
+   ```
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+### Environment Variables
+
+The application uses several environment variables to configure service endpoints. Create a `.env` file in the root directory with the following variables:
+
+```
+# Service Endpoints
+VITE_USER_ADMIN_SERVICE=https://user-admin-service-u4q6fb7vaq-an.a.run.app
+VITE_AUTH_SERVICE=https://auth-admin-service-u4q6fb7vaq-an.a.run.app
+VITE_ORGANIZATION_SERVICE=https://organization-service-u4q6fb7vaq-an.a.run.app
+VITE_CATALOG_SERVICE=https://catalog-service-u4q6fb7vaq-an.a.run.app
+VITE_CHAT_SERVICE=https://chat-service-u4q6fb7vaq-an.a.run.app
+VITE_ORDER_SERVICE=https://order-service-u4q6fb7vaq-an.a.run.app
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+> **Note:** The default values are provided in the code, but you can override them with your own endpoints if needed.
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+## Development
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
+### Running the Development Server
+
+To start the development server:
+
+```bash
+npm run dev
 ```
+
+This will start the application in development mode. Open [http://localhost:5173](http://localhost:5173) to view it in the browser.
+
+### Building for Production
+
+To build the application for production:
+
+```bash
+npm run build
+```
+
+The build artifacts will be stored in the `dist/` directory.
+
+### Running a Production Preview
+
+To preview the production build locally:
+
+```bash
+npm run preview
+```
+
+## Code Quality
+
+### Linting
+
+To run the linter:
+
+```bash
+npm run lint
+```
+
+To automatically fix linting issues:
+
+```bash
+npm run lint:fix
+```
+
+### Type Checking
+
+To run TypeScript type checking:
+
+```bash
+npm run typecheck
+```
+
+## Project Structure
+
+- `src/` - Source code
+  - `components/` - Reusable UI components
+  - `constants/` - Application constants and configuration
+  - `pages/` - Page components
+  - `routes/` - Route definitions
+  - `types/` - TypeScript type definitions
+  - `utils/` - Utility functions
+
+## Features
+
+- Organization management
+- User management
+- Application review and approval
+- Settings management
+
+## Troubleshooting
+
+### Common Issues
+
+1. **API Connection Issues**: Ensure that the environment variables are correctly set and that you have access to the specified endpoints.
+
+2. **Build Errors**: Make sure all dependencies are installed correctly with `npm install`.
+
+3. **Type Errors**: Run `npm run typecheck` to identify and fix type issues.
+
+## Contributing
+
+1. Ensure your code follows the project's coding standards
+2. Run linting and type checking before submitting changes
+3. Make sure all imports are properly sorted (ESLint will auto-fix this with `npm run lint:fix`)
