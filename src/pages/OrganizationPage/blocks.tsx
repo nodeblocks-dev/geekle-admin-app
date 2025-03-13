@@ -8,11 +8,7 @@ export type HeaderBlockProps = {
   color: 'blue' | 'gray';
 };
 
-export const HeaderBlock = ({
-  companyName,
-  companyStatus,
-  color,
-}: HeaderBlockProps) => {
+export const HeaderBlock = ({companyName, companyStatus, color}: HeaderBlockProps) => {
   return (
     <div className={'organization-header-wrapper'}>
       <Typography weight="bold" size="2XL" type="heading">
