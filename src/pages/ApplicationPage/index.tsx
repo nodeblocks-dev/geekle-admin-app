@@ -13,28 +13,19 @@ export type ApplicationPageProps = {
   onReject: () => void;
 };
 
-export function ApplicationPage({
-  organization,
-  onApprove,
-  onReject,
-}: ApplicationPageProps) {
+export function ApplicationPage({organization, onApprove, onReject}: ApplicationPageProps) {
   const clientInfo = [
     {
       key: '担当者氏名',
-      value:
-        organization.customFields?.application_user_info.contact_name || '',
+      value: organization.customFields?.application_user_info.contact_name || '',
     },
     {
       key: '担当者メールアドレス',
-      value:
-        organization.customFields?.application_user_info
-          .contact_email_address || '',
+      value: organization.customFields?.application_user_info.contact_email_address || '',
     },
     {
       key: '担当者電話番号',
-      value:
-        organization.customFields?.application_user_info.contact_phone_number ||
-        '',
+      value: organization.customFields?.application_user_info.contact_phone_number || '',
     },
   ];
 
@@ -49,8 +40,7 @@ export function ApplicationPage({
     },
     {
       key: '代表者名',
-      value:
-        organization.customFields?.application_user_info.contact_name || '-',
+      value: organization.customFields?.application_user_info.contact_name || '-',
     },
     {
       key: '資本金',
@@ -79,9 +69,7 @@ export function ApplicationPage({
       <div className="application-page-container">
         <HeaderBlock
           companyName={organization?.name || ''}
-          companyStatus={
-            statuses[organization.auditStatus as keyof typeof statuses] || ''
-          }
+          companyStatus={statuses[organization.auditStatus as keyof typeof statuses] || ''}
           color={organization.auditStatus === 'approved' ? 'blue' : 'gray'}
         />
         <ViewOrganization
@@ -130,11 +118,7 @@ export function ApplicationPage({
         </ViewOrganization>
       </div>
       {organization.auditStatus === AuditStatus.WAITING_FOR_REVIEW && (
-        <ApplicationPageFooter
-          companyName={organization.name || '-'}
-          onApprove={onApprove}
-          onReject={onReject}
-        />
+        <ApplicationPageFooter companyName={organization.name || '-'} onApprove={onApprove} onReject={onReject} />
       )}
     </React.Fragment>
   );

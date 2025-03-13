@@ -9,11 +9,7 @@ export type HeaderBlockProps = {
   color: 'blue' | 'gray';
 };
 
-export const HeaderBlock = ({
-  companyName,
-  companyStatus,
-  color,
-}: HeaderBlockProps) => {
+export const HeaderBlock = ({companyName, companyStatus, color}: HeaderBlockProps) => {
   return (
     <div className={'application-header-wrapper'}>
       <Typography weight="bold" size="2XL" type="heading">
@@ -41,11 +37,7 @@ export type ApplicationPageFooterProps = {
   onReject: () => void;
 };
 
-export const ApplicationPageFooter = ({
-  companyName,
-  onApprove,
-  onReject,
-}: ApplicationPageFooterProps) => {
+export const ApplicationPageFooter = ({companyName, onApprove, onReject}: ApplicationPageFooterProps) => {
   const [isModalOpen, setIsModalOpen] = useState<ModalType>(undefined);
   return (
     <div className="application-page-footer">
@@ -93,11 +85,7 @@ export const ApplicationStatusModal = ({
   return (
     <Modal
       displayModal={open !== undefined}
-      title={
-        open === 'approval'
-          ? `${companyName}の利用承認を確定しますか？`
-          : `${companyName}の却下を確定しますか？`
-      }
+      title={open === 'approval' ? `${companyName}の利用承認を確定しますか？` : `${companyName}の却下を確定しますか？`}
       contentFill="fill0"
       titleIcon={open === 'approval' ? 'check_circle' : 'cancel'}
       headerAlign="center"
