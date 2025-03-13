@@ -16,9 +16,7 @@
  * cx('text-white', { 'bg-red-500': isError, 'bg-blue-500': !isError })
  * // => 'text-white bg-red-500' or 'text-white bg-blue-500'
  */
-export function cx(
-  ...classes: (string | boolean | undefined | null | {[key: string]: boolean})[]
-): string {
+export function cx(...classes: (string | boolean | undefined | null | {[key: string]: boolean})[]): string {
   return classes
     .flat()
     .filter(Boolean)

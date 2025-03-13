@@ -36,12 +36,7 @@ export type UserPageFooterProps = {
   onUnlock: () => void;
 };
 
-export const UserPageFooter = ({
-  name,
-  isLocked,
-  onLock,
-  onUnlock,
-}: UserPageFooterProps) => {
+export const UserPageFooter = ({name, isLocked, onLock, onUnlock}: UserPageFooterProps) => {
   const [isModalOpen, setIsModalOpen] = useState<ModalType>(undefined);
 
   const handleLockModal = () => {
@@ -58,13 +53,8 @@ export const UserPageFooter = ({
 
   return (
     <div className="user-page-footer">
-      <Button
-        width="XL"
-        onClick={isLocked ? handleUnlockModal : handleLockModal}
-      >
-        <span className="material-symbols-outlined">
-          {isLocked ? 'restart_alt' : 'block'}
-        </span>
+      <Button width="XL" onClick={isLocked ? handleUnlockModal : handleLockModal}>
+        <span className="material-symbols-outlined">{isLocked ? 'restart_alt' : 'block'}</span>
         {isLocked ? '利用再会' : '利用停止'}
       </Button>
       <MemberActionModal
@@ -88,13 +78,7 @@ export type MemberActionModalProps = {
   onUnlock: () => void;
 };
 
-export const MemberActionModal = ({
-  open,
-  onClose,
-  name,
-  onLock,
-  onUnlock,
-}: MemberActionModalProps) => {
+export const MemberActionModal = ({open, onClose, name, onLock, onUnlock}: MemberActionModalProps) => {
   const handleLock = () => {
     onLock();
     onClose();
@@ -107,11 +91,7 @@ export const MemberActionModal = ({
   return (
     <Modal
       displayModal={open !== undefined}
-      title={
-        open === 'lock'
-          ? `${name}の利用を停止しますか？`
-          : `${name}の利用を再開しますか？`
-      }
+      title={open === 'lock' ? `${name}の利用を停止しますか？` : `${name}の利用を再開しますか？`}
       contentFill="fill0"
       headerAlign="center"
       contentAlign="center"

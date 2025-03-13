@@ -2,6 +2,10 @@
     --navbar-height: 64px;
 }
 
+* {
+    box-sizing: border-box;
+}
+
 
 .main-container {
     display: flex;

@@ -1,8 +1,4 @@
-import {
-  InputText,
-  Modal,
-  Typography,
-} from '@basaldev/blocks-frontend-framework';
+import {InputText, Modal, Typography} from '@basaldev/blocks-frontend-framework';
 import {useState} from 'react';
 
 import {routes} from '../../routes';
@@ -15,13 +11,7 @@ export type ApplicationStatusModalProps = {
   onSubmit: (value: string) => void;
 };
 
-export const SettingsCommonFieldModal = ({
-  isOpen,
-  onClose,
-  title,
-  label,
-  onSubmit,
-}: ApplicationStatusModalProps) => {
+export const SettingsCommonFieldModal = ({isOpen, onClose, title, label, onSubmit}: ApplicationStatusModalProps) => {
   const [value, setValue] = useState('');
 
   const onChange = (value: string) => {
@@ -73,11 +63,7 @@ export const SettingsCommonFieldModal = ({
 export type SettingsChangePasswordModalProps = {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (
-    oldPassword: string,
-    newPassword: string,
-    repeatPassword: string,
-  ) => void;
+  onSubmit: (oldPassword: string, newPassword: string, repeatPassword: string) => void;
 };
 
 type PasswordForm = {
@@ -86,11 +72,7 @@ type PasswordForm = {
   repeatPassword: string;
 };
 
-export const SettingsChangePasswordModal = ({
-  isOpen,
-  onClose,
-  onSubmit,
-}: SettingsChangePasswordModalProps) => {
+export const SettingsChangePasswordModal = ({isOpen, onClose, onSubmit}: SettingsChangePasswordModalProps) => {
   const [value, setValue] = useState<PasswordForm>({
     oldPassword: '',
     newPassword: '',

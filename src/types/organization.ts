@@ -1,18 +1,13 @@
 import {type api} from '@basaldev/blocks-frontend-sdk';
 
-export type CapitalRange =
-  | '<1000000'
-  | '1000000-5000000'
-  | '5000000-10000000'
-  | '10000000-50000000'
-  | '>50000000';
+export type CapitalRange = '<1000000' | '1000000-5000000' | '5000000-10000000' | '10000000-50000000' | '>50000000';
 
-export interface ApplicationUserInfo {
+export type ApplicationUserInfo = {
   contact_name: string;
   contact_email_address: string;
   contact_phone_number: string;
   agree_to_terms_of_use: boolean;
-}
+};
 
 export type SubscriptionStatus =
   | 'trialing'

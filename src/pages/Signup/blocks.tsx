@@ -25,14 +25,7 @@ export const EmailBlock = ({email}: EmailBlockProps) => {
 export const NameField = () => {
   return (
     <div className="signup-password-fields">
-      <TextFormField
-        name="name"
-        label="氏名"
-        isRequired
-        placeholder="氏名を入力"
-        inputType="text"
-        labelWeight="bold"
-      />
+      <TextFormField name="name" label="氏名" isRequired placeholder="氏名を入力" inputType="text" labelWeight="bold" />
     </div>
   );
 };
@@ -73,8 +66,7 @@ export const PasswordField = ({hasError, error}: PasswordFieldProps) => {
       />
       {hasError && (
         <Typography size="S" color="error">
-          {errorMessages[error?.code as keyof typeof errorMessages] ||
-            errorMessages.COMMON_ERROR}
+          {errorMessages[error?.code as keyof typeof errorMessages] || errorMessages.COMMON_ERROR}
         </Typography>
       )}
     </div>

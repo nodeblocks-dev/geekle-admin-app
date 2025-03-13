@@ -12,12 +12,7 @@ export type AsideBarProps = {
 
 export const AsideBar = ({isMenuOpen, onMenuOpen}: AsideBarProps) => {
   return (
-    <SideNavigation
-      isFloating={false}
-      isMenuOpen={isMenuOpen}
-      setIsMenuOpen={onMenuOpen}
-      backgroundColor="tertiary"
-    >
+    <SideNavigation isFloating={false} isMenuOpen={isMenuOpen} setIsMenuOpen={onMenuOpen} backgroundColor="tertiary">
       <SideNavigation.Items>
         <a className="side-navigation-item" href={routes.applications}>
           <span className="material-symbols-outlined">approval</span>

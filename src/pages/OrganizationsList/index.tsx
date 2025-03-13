@@ -6,6 +6,7 @@ import {ListOrganizations} from '@nodeblocks/frontend-list-organization-block';
 import {AsideBar} from '../../components/AsideBar';
 import {statuses} from '../../constants';
 import {AuditStatus, CustomOrganization} from '../../types/organization';
+import {formatDate} from '../../utils/dateFormatter';
 import {HeaderSection} from './blocks';
 
 const initColumns = [
@@ -19,7 +20,7 @@ const initColumns = [
   {
     header: '申請日',
     accessorFn: (row: CustomOrganization) => {
-      return new Date(row.createdAt || '').toLocaleDateString();
+      return formatDate(row.createdAt);
     },
     meta: {
       shouldStretch: true,
@@ -28,11 +29,7 @@ const initColumns = [
   {
     header: '利用開始日',
     accessorFn: (row: CustomOrganization) => {
-      return row.customFields?.application_approval_date
-        ? new Date(
-            row.customFields?.application_approval_date,
-          ).toLocaleDateString()
-        : '-';
+      return formatDate(row.customFields?.application_approval_date);
     },
     meta: {
       shouldStretch: true,
@@ -82,16 +79,12 @@ export function OrganizationsList({
       cell: ({row}: {row: {original: CustomOrganization}}) => {
         const id = row.original.id;
         const name = row.original.name;
-        if (!id || !name)
-          return <td className="organization-list-custom-button" />;
+        if (!id || !name) return <td className="organization-list-custom-button" />;
         if (row.original.auditStatus !== AuditStatus.WAITING_FOR_REVIEW)
           return <td className="organization-list-custom-button" />;
 
         return (
-          <td
-            className="organization-list-custom-button"
-            onClick={e => e.stopPropagation()}
-          >
+          <td className="organization-list-custom-button" onClick={e => e.stopPropagation()}>
             <Button onClick={() => onActionClick(id)}>
               <span className="material-symbols-outlined">gavel</span>
               利用申請を確認

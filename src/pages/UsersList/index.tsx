@@ -5,6 +5,7 @@ import {ListUsers} from '@nodeblocks/frontend-list-users-block';
 
 import {AsideBar} from '../../components/AsideBar';
 import {routes} from '../../routes';
+import {formatDate} from '../../utils/dateFormatter';
 import {HeaderSection} from './blocks';
 
 export type UsersListProps = {
@@ -34,7 +35,7 @@ const columns = [
   },
   {
     accessor: (row: api.UserResponse) => {
-      return new Date(row.createdAt || '').toLocaleDateString();
+      return formatDate(row.createdAt);
     },
     props: {
       header: '登録日',
@@ -58,13 +59,7 @@ const columns = [
   },
 ];
 
-export const UsersList = ({
-  isMenuOpen,
-  onMenuOpen,
-  members,
-  onRedirect,
-  pagination,
-}: UsersListProps) => {
+export const UsersList = ({isMenuOpen, onMenuOpen, members, onRedirect, pagination}: UsersListProps) => {
   const onRowClick = (id: string) => {
     onRedirect(`${routes.users}/${id}`);
   };

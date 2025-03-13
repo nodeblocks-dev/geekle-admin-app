@@ -1,12 +1,4 @@
-import {
-  Button,
-  InputText,
-  Menu,
-  MenuContainer,
-  MenuItem,
-  Modal,
-  Typography,
-} from '@basaldev/blocks-frontend-framework';
+import {Button, InputText, Menu, MenuContainer, MenuItem, Modal, Typography} from '@basaldev/blocks-frontend-framework';
 import {type api} from '@basaldev/blocks-frontend-sdk';
 import React, {useEffect, useState} from 'react';
 
@@ -97,11 +89,7 @@ export type MemberActionMenuProps = {
   onUnlock: (id: string, name: string) => void;
 };
 
-export const MemberActionMenu = ({
-  row,
-  onLock,
-  onUnlock,
-}: MemberActionMenuProps) => {
+export const MemberActionMenu = ({row, onLock, onUnlock}: MemberActionMenuProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState<ModalType>(undefined);
 
@@ -203,21 +191,11 @@ export type MemberActionModalProps = {
   onUnlock: () => void;
 };
 
-export const MemberActionModal = ({
-  open,
-  onClose,
-  name,
-  onLock,
-  onUnlock,
-}: MemberActionModalProps) => {
+export const MemberActionModal = ({open, onClose, name, onLock, onUnlock}: MemberActionModalProps) => {
   return (
     <Modal
       displayModal={open !== undefined}
-      title={
-        open === 'lock'
-          ? `${name}の利用を停止しますか？`
-          : `${name}の利用を再開しますか？`
-      }
+      title={open === 'lock' ? `${name}の利用を停止しますか？` : `${name}の利用を再開しますか？`}
       contentFill="fill0"
       headerAlign="center"
       contentAlign="center"

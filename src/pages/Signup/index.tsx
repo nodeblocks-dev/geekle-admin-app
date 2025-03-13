@@ -8,11 +8,7 @@ import {EmailBlock, NameField, PasswordField} from './blocks';
 
 export type SignupPageProps = {
   email?: string;
-  onAcceptInvitation: (
-    name: string,
-    password: string,
-    repeatPassword: string,
-  ) => Promise<void>;
+  onAcceptInvitation: (name: string, password: string, repeatPassword: string) => Promise<void>;
   hasError: boolean;
   error: NBError;
 };
@@ -23,12 +19,7 @@ type SignupFormData = {
   repeatPassword: string;
 };
 
-export const SignupPage = ({
-  email = '-',
-  onAcceptInvitation,
-  hasError,
-  error,
-}: SignupPageProps) => {
+export const SignupPage = ({email = '-', onAcceptInvitation, hasError, error}: SignupPageProps) => {
   const handleSubmit = async (data: SignupFormData) => {
     const name = data.name;
     const password = data.password;
@@ -67,9 +58,7 @@ export const SignupPage = ({
                 <NameField />
               </React.Fragment>
             ),
-            PasswordField: () => (
-              <PasswordField hasError={hasError} error={error} />
-            ),
+            PasswordField: () => <PasswordField hasError={hasError} error={error} />,
           },
           fieldOrder: fieldOrder,
         };

@@ -1,13 +1,6 @@
 import './styles.css';
 
-import {
-  Avatar,
-  Menu,
-  MenuContainer,
-  MenuItem,
-  MenuItemHeader,
-  Typography,
-} from '@basaldev/blocks-frontend-framework';
+import {Avatar, Menu, MenuContainer, MenuItem, MenuItemHeader, Typography} from '@basaldev/blocks-frontend-framework';
 import {Navbar as NavbarBlock} from '@nodeblocks/frontend-navbar-block';
 import {useEffect, useState} from 'react';
 
@@ -51,11 +44,7 @@ export const Navbar = ({
     //todo: we need to fix menu component to close when clicking outside of the avatar and menu
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as HTMLElement;
-      if (
-        isMenuOpen &&
-        !target.closest('.nav-user-avatar') &&
-        !target.closest('.popover-nav-user-avatar')
-      ) {
+      if (isMenuOpen && !target.closest('.nav-user-avatar') && !target.closest('.popover-nav-user-avatar')) {
         setIsMenuOpen(false);
       }
     };
@@ -75,12 +64,7 @@ export const Navbar = ({
             <span className="material-symbols-outlined">arrow_back</span>
           </div>
         ) : (
-          <Typography
-            className="text-bold-700"
-            color="brand"
-            type="heading"
-            size="3XL"
-          >
+          <Typography className="text-bold-700" color="brand" type="heading" size="3XL">
             Geekle
           </Typography>
         )}

@@ -12,11 +12,7 @@ type SettingsPageProps = {
   onNameChange: (name: string) => void;
   onEmailChange: (email: string) => void;
   onPhoneChange: (phone: string) => void;
-  onPasswordChange: (
-    password: string,
-    newPassword: string,
-    repeatPassword: string,
-  ) => void;
+  onPasswordChange: (password: string, newPassword: string, repeatPassword: string) => void;
 };
 
 export type ModalType = 'name' | 'password' | 'email' | 'phone';
@@ -43,9 +39,7 @@ export const SettingsPage = ({
   onPhoneChange,
   onPasswordChange,
 }: SettingsPageProps) => {
-  const [isModalOpen, setIsModalOpen] = useState<ModalType | undefined>(
-    undefined,
-  );
+  const [isModalOpen, setIsModalOpen] = useState<ModalType | undefined>(undefined);
 
   const onSubmitCommonField = (value: string) => {
     if (isModalOpen === 'name') {
@@ -105,9 +99,7 @@ export const SettingsPage = ({
                     <Typography size="S" weight="bold">
                       {children}
                     </Typography>
-                    <Typography size="S">
-                      {values[children as keyof typeof values]}
-                    </Typography>
+                    <Typography size="S">{values[children as keyof typeof values]}</Typography>
                     <Button onClick={onClick}>編集</Button>
                   </div>
                 );

@@ -20,12 +20,7 @@ type LoginFormData = {
   password: string;
 };
 
-export function LoginPage({
-  onLogin,
-  onSuccessLogin,
-  isLoading,
-  hasError,
-}: LoginPageProps) {
+export function SigninPage({onLogin, onSuccessLogin, isLoading, hasError}: LoginPageProps) {
   const handleLoginSubmit = async (data: LoginFormData) => {
     const {email, password} = data;
     await onLogin({email, password});
@@ -55,7 +50,7 @@ export function LoginPage({
           },
           ResetPassword: {
             content: (
-              <a href={routes.applications}>
+              <a href={routes.resetPasswordRequest}>
                 <Typography type="paragraph" color="link" size="S">
                   パスワードを忘れた方
                 </Typography>
