@@ -4,24 +4,27 @@ import {toast, ToastContainer} from 'react-toastify';
 
 import {LoadingScreen} from './components/LoadingScreen';
 import {Navbar} from './components/NavBar';
-import {errorMessages, successMessages} from './constants';
+import {errorMessages, pageSize, successMessages} from './constants';
 import {serviceEndpoints} from './constants/env';
 import {ApplicationPage} from './pages/ApplicationPage';
 import {ApplicationsList} from './pages/ApplicationsList';
 import {ErrorPage} from './pages/Error';
-import {LoginPage} from './pages/Login';
 import {MembersList} from './pages/MembersList';
 import {OrganizationPage} from './pages/OrganizationPage';
 import {OrganizationsList} from './pages/OrganizationsList';
 import {ResetPasswordPage} from './pages/ResetPassword';
+import {ResetPasswordSubmitPage} from './pages/ResetPasswordSubmit';
+import {ResetPasswordSuccessPage} from './pages/ResetPasswordSuccess';
 import {SettingsPage} from './pages/Settings';
+import {SigninPage} from './pages/Signin';
 import {SignupPage} from './pages/Signup';
 import {UserPage} from './pages/UserPage';
 import {UsersList} from './pages/UsersList';
 import {routes} from './routes';
 import type {CustomOrganization} from './types/organization';
 import {AuditStatus} from './types/organization';
-import {getErrorMessage} from './utils/common';
+import {CustomUser} from './types/user';
+import {getErrorMessage, getTotalPages} from './utils/common';
 import cx from './utils/cx';
 
 const invertNavBarPages = [
@@ -43,47 +46,34 @@ function App() {
   return (
     <MatchingAppDomain
       applicationType={['admin']}
-      serviceEndpoints={{
-        ...serviceEndpoints,
-        //todo: need to combain 3 user services into 1
-        additionalServices: {
-          //todo: change to vendor service
-          user: 'https://user-admin-service-u4q6fb7vaq-an.a.run.app',
-        },
-      }}
+      serviceEndpoints={serviceEndpoints}
       logoutRedirectUrl="/login"
       notLoggedInRedirect="/login"
       sessionType="local_storage"
       loggedInRedirectUrl={routes.applications}
-      pageSize={{
-        ordersList: 20,
-        organizationApplicationList: 20,
-        organizationList: 20,
-        productFilteredList: 20,
-        topicMessagesList: 20,
-        topicsList: 20,
-        invitations: 20,
-        productsList: 20,
-        usersList: 20,
-      }}
+      pageSize={pageSize}
     >
       {({state, middleware}) => {
-        console.log('state', state);
-        console.log('middleware', middleware);
+        if (import.meta.env.DEV) {
+          console?.log?.('state', state);
+          console?.log?.('middleware', middleware);
+        }
 
         let Page = null;
         switch (state.currentPage) {
           case 'home': {
-            if (middleware.isLoggedIn())
-              middleware.redirect(routes.applications);
+            if (middleware.isLoggedIn()) middleware.redirect(routes.applications);
+            else middleware.redirect(routes.login);
             break;
           }
-          case 'login':
-            if (middleware.isLoggedIn())
-              middleware.redirect(routes.applications);
+          case 'login': {
+            const isLoggedIn = middleware.isLoggedIn();
+            if (isLoggedIn) {
+              middleware.redirect(state.intendedUrl || routes.applications);
+            }
 
             Page = (
-              <LoginPage
+              <SigninPage
                 hasError={state.hasError}
                 isLoading={state.isLoading}
                 onLogin={middleware.onActionLogin}
@@ -92,6 +82,8 @@ function App() {
               />
             );
             break;
+          }
+
           case 'accept_invitation': {
             const path = window.location.pathname?.split('/');
             const token = path[path.length - 1];
@@ -103,17 +95,13 @@ function App() {
               return;
             }
 
-            const onAcceptInvitation = async (
-              name: string,
-              password: string,
-              repeatPassword: string,
-            ) => {
+            const onAcceptInvitation = async (name: string, password: string, repeatPassword: string) => {
               if (!name || !password || !repeatPassword) {
                 middleware.updateState('hasError', true);
                 middleware.updateState('errors', [
                   ...state.errors,
                   {
-                    code: 'all_fields_required',
+                    code: 'ALL_FIELDS_REQUIRED',
                     error: new Error(errorMessages.ALL_FIELDS_REQUIRED),
                     message: errorMessages.ALL_FIELDS_REQUIRED,
                   },
@@ -125,7 +113,7 @@ function App() {
                 middleware.updateState('errors', [
                   ...state.errors,
                   {
-                    code: 'password_not_match',
+                    code: 'PASSWORD_NOT_MATCH',
                     error: new Error(errorMessages.PASSWORD_NOT_MATCH),
                     message: errorMessages.PASSWORD_NOT_MATCH,
                   },
@@ -159,18 +147,57 @@ function App() {
             );
             break;
           }
-          case 'reset_password_request':
-            Page = <ResetPasswordPage />;
+          case 'reset_password_request': {
+            const onResetPassword = async (email: string) => {
+              const res = await middleware.onRequestPasswordChange(email);
+              if (res) {
+                toast.success(successMessages.PASSWORD_RESET_REQUESTED);
+                middleware.redirect(routes.login);
+              } else {
+                toast.error(getErrorMessage(state.errors));
+              }
+            };
+
+            Page = <ResetPasswordPage onResetPassword={onResetPassword} />;
             break;
+          }
+          case 'reset_password_submit': {
+            const onSubmitResetPassword = async (password: string, repeatPassword: string) => {
+              if (!password || !repeatPassword) {
+                toast.error(errorMessages.ALL_FIELDS_REQUIRED);
+                return;
+              }
+              if (password !== repeatPassword) {
+                toast.error(errorMessages.PASSWORD_NOT_MATCH);
+                return;
+              }
+              const res = await middleware.onResetPasswordSubmit({
+                password,
+                token: state.resetPasswordToken,
+              });
+              if (res) {
+                middleware.redirect(routes.resetPasswordSuccess);
+              } else {
+                toast.error(getErrorMessage(state.errors));
+              }
+            };
+            Page = <ResetPasswordSubmitPage onSubmitResetPassword={onSubmitResetPassword} />;
+            break;
+          }
+          case 'reset_password_success': {
+            const onRedirect = () => {
+              middleware.redirect(routes.login);
+            };
+
+            Page = <ResetPasswordSuccessPage onRedirect={onRedirect} />;
+            break;
+          }
+
           case 'organization_applications_list': {
             const searchParams = new URLSearchParams(window.location.search);
-            const page = searchParams.get('page')
-              ? Number(searchParams.get('page'))
-              : 1;
+            const page = searchParams.get('page') ? Number(searchParams.get('page')) : 1;
 
-            const tab =
-              (searchParams.get('tab') as AuditStatus) ||
-              AuditStatus.WAITING_FOR_REVIEW;
+            const tab = (searchParams.get('tab') as AuditStatus) || AuditStatus.WAITING_FOR_REVIEW;
 
             const onTabChange = (tab: string) => {
               middleware.redirect(`${routes.applications}?tab=${tab}`);
@@ -192,17 +219,13 @@ function App() {
                 pagination={{
                   currentPage: page,
                   //todo: fix type
-
-                  totalPages: Math.ceil(
+                  totalPages: getTotalPages(
                     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
                     //@ts-expect-error
-                    state.pagination?.organizations?.total /
-                      state.pageSize?.organizationApplicationList,
+                    state.pagination?.organizations?.total || 0,
+                    state.pageSize?.organizationApplicationList || 0,
                   ),
-                  onPageChange: (page: number) =>
-                    middleware.redirect(
-                      `${routes.applications}?page=${page}&tab=${tab}`,
-                    ),
+                  onPageChange: (page: number) => middleware.redirect(`${routes.applications}?page=${page}&tab=${tab}`),
                 }}
               />
             );
@@ -220,11 +243,7 @@ function App() {
                     auditStatus: AuditStatus.APPROVED,
                   },
                 });
-                toast.success(
-                  successMessages.APPROVE_APPLICATION(
-                    state.organization?.name || '',
-                  ),
-                );
+                toast.success(successMessages.APPROVE_APPLICATION(state.organization?.name || ''));
               };
 
               const onReject = async () => {
@@ -234,11 +253,7 @@ function App() {
                     auditStatus: AuditStatus.REJECTED,
                   },
                 });
-                toast.success(
-                  successMessages.REJECT_APPLICATION(
-                    state.organization?.name || '',
-                  ),
-                );
+                toast.success(successMessages.REJECT_APPLICATION(state.organization?.name || ''));
               };
 
               Page = (
@@ -254,9 +269,7 @@ function App() {
           }
           case 'organization_list': {
             const searchParams = new URLSearchParams(window.location.search);
-            const page = searchParams.get('page')
-              ? Number(searchParams.get('page'))
-              : 1;
+            const page = searchParams.get('page') ? Number(searchParams.get('page')) : 1;
 
             const onActionClick = (id: string) => {
               middleware.redirect(`${routes.applications}/${id}`);
@@ -279,11 +292,9 @@ function App() {
                   totalPages: Math.ceil(
                     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
                     //@ts-expect-error
-                    state.pagination?.organizations?.total /
-                      state.pageSize?.organizationApplicationList,
+                    state.pagination?.organizations?.total / state.pageSize?.organizationApplicationList,
                   ),
-                  onPageChange: (page: number) =>
-                    middleware.redirect(`${routes.organizations}?page=${page}`),
+                  onPageChange: (page: number) => middleware.redirect(`${routes.organizations}?page=${page}`),
                 }}
               />
             );
@@ -294,19 +305,13 @@ function App() {
             if (!orgId) {
               Page = <LoadingScreen />;
             } else {
-              Page = (
-                <OrganizationPage
-                  organization={state.organization as CustomOrganization}
-                />
-              );
+              Page = <OrganizationPage organization={state.organization as CustomOrganization} />;
             }
             break;
           }
           case 'members_list': {
             const searchParams = new URLSearchParams(window.location.search);
-            const page = searchParams.get('page')
-              ? Number(searchParams.get('page'))
-              : 1;
+            const page = searchParams.get('page') ? Number(searchParams.get('page')) : 1;
 
             const onInvite = async (email: string) => {
               const res = await middleware.onCreateInvitation(email);
@@ -370,13 +375,13 @@ function App() {
                 pagination={{
                   currentPage: page,
                   //todo: fix type
-                  totalPages: Math.ceil(
+                  totalPages: getTotalPages(
                     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
                     //@ts-expect-error
-                    state.pagination?.users?.total / state.pageSize?.usersList,
+                    state.pagination?.users?.total || 0,
+                    state.pageSize?.usersList || 0,
                   ),
-                  onPageChange: (page: number) =>
-                    middleware.redirect(`${routes.members}?page=${page}`),
+                  onPageChange: (page: number) => middleware.redirect(`${routes.members}?page=${page}`),
                 }}
               />
             );
@@ -384,9 +389,7 @@ function App() {
           }
           case 'users_list': {
             const searchParams = new URLSearchParams(window.location.search);
-            const page = searchParams.get('page')
-              ? Number(searchParams.get('page'))
-              : 1;
+            const page = searchParams.get('page') ? Number(searchParams.get('page')) : 1;
 
             Page = (
               <UsersList
@@ -397,13 +400,13 @@ function App() {
                 pagination={{
                   currentPage: page,
                   //todo: fix type
-                  totalPages: Math.ceil(
+                  totalPages: getTotalPages(
                     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
                     //@ts-expect-error
-                    state.pagination?.users?.total / state.pageSize?.usersList,
+                    state.pagination?.users?.total || 0,
+                    state.pageSize?.usersList || 0,
                   ),
-                  onPageChange: (page: number) =>
-                    middleware.redirect(`${routes.users}?page=${page}`),
+                  onPageChange: (page: number) => middleware.redirect(`${routes.users}?page=${page}`),
                 }}
               />
             );
@@ -413,7 +416,7 @@ function App() {
             const user = state.user;
             if (!user) {
               Page = <LoadingScreen />;
-              return;
+              break;
             }
 
             const onLock = async () => {
@@ -442,7 +445,15 @@ function App() {
               }
             };
 
-            Page = <UserPage user={user} onLock={onLock} onUnlock={onUnlock} />;
+            Page = (
+              <UserPage
+                user={user as CustomUser}
+                attributes={state.attributes || []}
+                categories={state.categories || []}
+                onLock={onLock}
+                onUnlock={onUnlock}
+              />
+            );
             break;
           }
           case 'user_settings': {
@@ -483,11 +494,7 @@ function App() {
               }
             };
 
-            const onPasswordChange = async (
-              password: string,
-              newPassword: string,
-              repeatPassword: string,
-            ) => {
+            const onPasswordChange = async (password: string, newPassword: string, repeatPassword: string) => {
               if (newPassword !== repeatPassword) {
                 toast.error(errorMessages.PASSWORD_NOT_MATCH);
                 return;
@@ -538,6 +545,17 @@ function App() {
           middleware.redirect(route);
         };
 
+        const onLogout = async () => {
+          await middleware.onActionLogout();
+          //todo: fix update on logout
+          middleware.updateState('loggedInUser', {
+            id: '',
+            name: '',
+            email: '',
+            isLocked: false,
+          });
+        };
+
         return (
           <React.Fragment>
             <ToastContainer
@@ -558,21 +576,14 @@ function App() {
             <Navbar
               onBack={onBack}
               onRedirect={middleware.redirect}
-              onLogout={middleware.onActionLogout}
+              onLogout={onLogout}
               onSuccessLogout={middleware.onSuccessLogout}
               email={state.loggedInUser?.email}
               name={state.loggedInUser?.name}
               title={title}
             />
 
-            <main
-              className={cx(
-                'main-container',
-                invertNavBarPages.includes(state.currentPage)
-                  ? 'white'
-                  : 'gray',
-              )}
-            >
+            <main className={cx('main-container', invertNavBarPages.includes(state.currentPage) ? 'white' : 'gray')}>
               {state.isLoading && <LoadingScreen />}
               {Page}
             </main>
