@@ -547,13 +547,6 @@ function App() {
 
         const onLogout = async () => {
           await middleware.onActionLogout();
-          //todo: fix update on logout
-          middleware.updateState('loggedInUser', {
-            id: '',
-            name: '',
-            email: '',
-            isLocked: false,
-          });
         };
 
         return (
