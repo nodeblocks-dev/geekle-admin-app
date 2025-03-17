@@ -420,7 +420,7 @@ function App() {
             }
 
             const onLock = async () => {
-              const res = await middleware.onLockUser(user.id);
+              const res = await middleware.onLockUser(user.id, true);
               if (res) {
                 middleware.updateState('user', {
                   ...user,
@@ -433,7 +433,7 @@ function App() {
             };
 
             const onUnlock = async () => {
-              const res = await middleware.onUnlockUser(user.id);
+              const res = await middleware.onUnlockUser(user.id, true);
               if (res) {
                 middleware.updateState('user', {
                   ...user,
