@@ -19,6 +19,7 @@ export function ResetPasswordPage({onResetPassword}: ResetPasswordPageProps) {
     <ResetPassword<FormValues>
       className="reset-password-wrapper"
       viewType="request"
+      showDescription
       onResetPassword={handleResetPassword}
       fieldOptions={{
         Title: {
@@ -30,6 +31,11 @@ export function ResetPasswordPage({onResetPassword}: ResetPasswordPageProps) {
         },
         ResetPasswordButton: {
           children: '送信',
+        },
+        Description: {
+          className: 'reset-password-description',
+          size: 'S',
+          content: 'パスワード再設定のメールを送信します。\nご登録のメールアドレスを入力してください。',
         },
       }}
       showGoto={false}
