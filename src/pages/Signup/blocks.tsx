@@ -1,6 +1,6 @@
 import {Typography} from '@basaldev/blocks-frontend-framework';
-import {NBError} from '@basaldev/nodeblocks-frontend-domain-matching-app/dist/types';
-import {TextFormField} from '@nodeblocks/frontend-sign-up-block';
+import {TextFormField} from '@nodeblocks/frontend-signup-block';
+import {NBError} from '@nodeblocks/matching-app-domain/dist/types';
 import {useState} from 'react';
 
 import {errorMessages} from '../../constants';

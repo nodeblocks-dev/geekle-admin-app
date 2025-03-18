@@ -1,4 +1,4 @@
-import {MatchingAppDomain} from '@basaldev/nodeblocks-frontend-domain-matching-app';
+import {MatchingAppDomain} from '@nodeblocks/matching-app-domain';
 import React from 'react';
 import {toast, ToastContainer} from 'react-toastify';
 
@@ -49,6 +49,7 @@ function App() {
       serviceEndpoints={serviceEndpoints}
       logoutRedirectUrl="/login"
       notLoggedInRedirect="/login"
+      defaultWizardPage="base-info"
       sessionType="local_storage"
       loggedInRedirectUrl={routes.applications}
       pageSize={pageSize}

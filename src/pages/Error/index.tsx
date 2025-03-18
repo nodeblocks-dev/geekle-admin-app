@@ -1,4 +1,4 @@
-import {ErrorBlock} from '@nodeblocks/frontend-error-block-block';
+import {ErrorBlock} from '@nodeblocks/frontend-error-block';
 
 import {routes} from '../../routes';
 

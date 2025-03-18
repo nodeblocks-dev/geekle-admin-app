@@ -1,7 +1,7 @@
 import './styles.css';
 
-import {NBError} from '@basaldev/nodeblocks-frontend-domain-matching-app/dist/types';
-import SignUpBlock from '@nodeblocks/frontend-sign-up-block';
+import SignUpBlock from '@nodeblocks/frontend-signup-block';
+import {NBError} from '@nodeblocks/matching-app-domain/dist/types';
 import React from 'react';
 
 import {EmailBlock, NameField, PasswordField} from './blocks';

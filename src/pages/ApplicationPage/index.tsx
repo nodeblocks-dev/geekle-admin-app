@@ -1,6 +1,6 @@
 import './styles.css';
 
-import {ViewOrganization} from '@nodeblocks/frontend-view-organization';
+import {ViewOrganization} from '@nodeblocks/frontend-view-organization-block';
 import React from 'react';
 
 import {statuses} from '../../constants';

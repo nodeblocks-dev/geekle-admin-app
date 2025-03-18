@@ -1,7 +1,7 @@
 import './styles.css';
 
-import {Attribute, Category} from '@basaldev/nodeblocks-frontend-domain-matching-app/dist/types/catalog';
-import {ViewOrganization} from '@nodeblocks/frontend-view-organization';
+import {ViewOrganization} from '@nodeblocks/frontend-view-organization-block';
+import {Attribute, Category} from '@nodeblocks/matching-app-domain/dist/types/catalog';
 import React, {useMemo} from 'react';
 
 import {CustomUser, UserCustomFields} from '../../types/user';
