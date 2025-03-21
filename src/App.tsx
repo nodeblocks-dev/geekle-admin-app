@@ -548,6 +548,13 @@ function App() {
 
         const onLogout = async () => {
           await middleware.onActionLogout();
+          //todo: remove it
+          middleware.updateState('loggedInUser', {
+            id: '',
+            name: '',
+            email: '',
+            phoneNumber: '',
+          });
         };
 
         return (
