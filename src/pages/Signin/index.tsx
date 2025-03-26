@@ -4,13 +4,12 @@ import {Typography} from '@basaldev/blocks-frontend-framework';
 import {SignInBlock} from '@nodeblocks/frontend-signin-block';
 import React from 'react';
 
-import {errorMessages} from '../../constants';
 import {routes} from '../../routes';
 
 export type LoginPageProps = {
   isLoading: boolean;
   intendedUrl?: string;
-  hasError: boolean;
+  error: string;
   onLogin: (loginFormData: {email: string; password: string}) => Promise<void>;
   onSuccessLogin: (redirect?: string) => void;
 };
@@ -20,7 +19,7 @@ type LoginFormData = {
   password: string;
 };
 
-export function SigninPage({onLogin, onSuccessLogin, isLoading, hasError}: LoginPageProps) {
+export function SigninPage({onLogin, onSuccessLogin, isLoading, error}: LoginPageProps) {
   const handleLoginSubmit = async (data: LoginFormData) => {
     const {email, password} = data;
     await onLogin({email, password});
@@ -46,7 +45,7 @@ export function SigninPage({onLogin, onSuccessLogin, isLoading, hasError}: Login
           PasswordField: {
             label: 'パスワード',
             placeholder: 'パスワードを入力',
-            errorText: hasError ? errorMessages.FAILED_LOGIN : undefined,
+            errorText: error ? error : undefined,
           },
           ResetPassword: {
             content: (

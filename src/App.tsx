@@ -75,7 +75,7 @@ function App() {
 
             Page = (
               <SigninPage
-                hasError={state.hasError}
+                error={getErrorMessage(state.errors)}
                 isLoading={state.isLoading}
                 onLogin={middleware.onActionLogin}
                 onSuccessLogin={middleware.onSuccessLogin}
