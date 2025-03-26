@@ -61,24 +61,29 @@ function App() {
         }
 
         let Page = null;
+        const isLoggedIn = middleware.isLoggedIn();
+
         switch (state.currentPage) {
           case 'home': {
-            if (middleware.isLoggedIn()) middleware.redirect(routes.applications);
+            if (isLoggedIn) middleware.redirect(routes.applications);
             else middleware.redirect(routes.login);
             break;
           }
           case 'login': {
-            const isLoggedIn = middleware.isLoggedIn();
             if (isLoggedIn) {
               middleware.redirect(state.intendedUrl || routes.applications);
             }
+
+            const onLogin = async (email: string, password: string) => {
+              await middleware.onActionLogin({email, password});
+              middleware.onSuccessLogin(state.intendedUrl || routes.applications);
+            };
 
             Page = (
               <SigninPage
                 error={getErrorMessage(state.errors)}
                 isLoading={state.isLoading}
-                onLogin={middleware.onActionLogin}
-                onSuccessLogin={middleware.onSuccessLogin}
+                onLogin={onLogin}
                 intendedUrl={state.intendedUrl}
               />
             );

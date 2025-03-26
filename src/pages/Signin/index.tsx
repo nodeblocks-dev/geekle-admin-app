@@ -10,8 +10,7 @@ export type LoginPageProps = {
   isLoading: boolean;
   intendedUrl?: string;
   error: string;
-  onLogin: (loginFormData: {email: string; password: string}) => Promise<void>;
-  onSuccessLogin: (redirect?: string) => void;
+  onLogin: (email: string, password: string) => Promise<void>;
 };
 
 type LoginFormData = {
@@ -19,11 +18,10 @@ type LoginFormData = {
   password: string;
 };
 
-export function SigninPage({onLogin, onSuccessLogin, isLoading, error}: LoginPageProps) {
+export function SigninPage({onLogin, isLoading, error}: LoginPageProps) {
   const handleLoginSubmit = async (data: LoginFormData) => {
     const {email, password} = data;
-    await onLogin({email, password});
-    onSuccessLogin(routes.applications);
+    await onLogin(email, password);
   };
 
   return (
