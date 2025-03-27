@@ -12,6 +12,8 @@ export const routes = {
   members: '/members',
   settings: '/settings',
   logout: '/logout',
-
-  organizationDemandUrl: (id: string) => `${serviceEndpoints.additionalServices.demand}/organization/${id}`,
 };
+
+export function organizationDemandUrl(id: string) {
+  return `${serviceEndpoints.additionalServices.demand}/organization/${id}`;
+}

@@ -3,16 +3,17 @@ import './styles.css';
 import {type api} from '@basaldev/blocks-frontend-sdk';
 import {ListUsers} from '@nodeblocks/frontend-list-users-block';
 
-import {AsideBar} from '../../components/AsideBar';
-import {routes} from '../../routes';
-import {formatDate} from '../../utils/dateFormatter';
-import {HeaderSection} from './blocks';
+import {AsideBar} from '../../ui-kit/AsideBar';
+import {HeaderSection, MemberActionMenu} from './blocks';
 
-export type UsersListProps = {
+export type MembersListProps = {
+  userId: string;
   isMenuOpen: boolean;
   onMenuOpen: (isOpen: boolean) => void;
   members: api.UserResponse[];
-  onRedirect: (path: string) => void;
+  onInvite: (email: string) => void;
+  onLock: (id: string, name: string) => void;
+  onUnlock: (id: string, name: string) => void;
   pagination: {
     currentPage: number;
     totalPages: number;
@@ -20,7 +21,7 @@ export type UsersListProps = {
   };
 };
 
-const columns = [
+const initColumns = [
   {
     accessor: (row: api.UserResponse) => {
       return row.name;
@@ -35,11 +36,11 @@ const columns = [
   },
   {
     accessor: (row: api.UserResponse) => {
-      return formatDate(row.createdAt);
+      return row.email;
     },
     props: {
-      header: '登録日',
-      accessorKey: 'createdAt',
+      header: 'メールアドレス',
+      accessorKey: 'email',
       meta: {
         shouldStretch: true,
       },
@@ -51,7 +52,6 @@ const columns = [
     },
     props: {
       header: 'ステータス',
-      accessorKey: 'isLocked',
       meta: {
         shouldStretch: true,
       },
@@ -59,30 +59,54 @@ const columns = [
   },
 ];
 
-export const UsersList = ({isMenuOpen, onMenuOpen, members, onRedirect, pagination}: UsersListProps) => {
-  const onRowClick = (id: string) => {
-    onRedirect(`${routes.users}/${id}`);
-  };
+export const MembersList = ({
+  isMenuOpen,
+  onMenuOpen,
+  members,
+  onInvite,
+  pagination,
+  onLock,
+  onUnlock,
+  userId,
+}: MembersListProps) => {
+  const columns = [
+    ...initColumns,
+    {
+      accessor: () => '',
+      props: {
+        header: '',
+        id: 'actions',
+        meta: {
+          shouldStretch: true,
+        },
+        cell: ({row}: {row: {original: api.UserResponse}}) => {
+          return (
+            <td className="members-list-custom-button">
+              {userId !== row.original.id && <MemberActionMenu row={row} onLock={onLock} onUnlock={onUnlock} />}
+            </td>
+          );
+        },
+      },
+    },
+  ];
 
   return (
-    <div className="users-list-wrapper">
+    <div className="members-list-wrapper">
       <AsideBar isMenuOpen={isMenuOpen} onMenuOpen={onMenuOpen} />
-      <div className="users-list-container">
+      <div className="members-list-container">
         <ListUsers
           pagination={{
             currentPage: pagination.currentPage,
             totalPages: pagination.totalPages,
             onPageChange: pagination.onPageChange,
           }}
-          rowHref={row => row.id}
-          data={members}
           columns={columns}
-          onNavigate={onRowClick}
+          data={members}
         >
           {({defaultBlocks}) => {
             const blocks = {
               ...defaultBlocks,
-              Title: () => <HeaderSection />,
+              Title: () => <HeaderSection onInvite={onInvite} />,
             };
             return {
               blocks: {

@@ -4,7 +4,7 @@ import {ViewOrganization} from '@nodeblocks/frontend-view-organization-block';
 import React from 'react';
 
 import {statuses} from '../../constants';
-import {routes} from '../../routes';
+import {organizationDemandUrl} from '../../routes';
 import {CustomOrganization} from '../../types/organization';
 import {formatDateWithKangi} from '../../utils/dateFormatter';
 import {formatCapitalRange} from '../../utils/organizationFormatter';
@@ -72,7 +72,7 @@ export function OrganizationPage({organization}: OrganizationPageProps) {
 
   const onViewOrganization = () => {
     if (!organization.id) return;
-    window.open(routes.organizationDemandUrl(organization.id), '_blank');
+    window.open(organizationDemandUrl(organization.id), '_blank');
   };
 
   return (

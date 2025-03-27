@@ -1,15 +1,15 @@
 import './styles.css';
 
-import {Button} from '@basaldev/blocks-frontend-framework';
+import {type api} from '@basaldev/blocks-frontend-sdk';
 import {ListOrganizations} from '@nodeblocks/frontend-list-organization-block';
 
-import {AsideBar} from '../../components/AsideBar';
 import {statuses} from '../../constants';
-import {AuditStatus, CustomOrganization} from '../../types/organization';
+import {AuditStatus} from '../../types/organization';
+import {AsideBar} from '../../ui-kit/AsideBar';
 import {formatDate} from '../../utils/dateFormatter';
 import {HeaderSection} from './blocks';
 
-const initColumns = [
+const columns = [
   {
     header: '企業名',
     accessorKey: 'name',
@@ -19,7 +19,7 @@ const initColumns = [
   },
   {
     header: '申請日',
-    accessorFn: (row: CustomOrganization) => {
+    accessorFn: (row: api.OrganizationResponse) => {
       return formatDate(row.createdAt);
     },
     meta: {
@@ -27,17 +27,8 @@ const initColumns = [
     },
   },
   {
-    header: '利用開始日',
-    accessorFn: (row: CustomOrganization) => {
-      return formatDate(row.customFields?.application_approval_date);
-    },
-    meta: {
-      shouldStretch: true,
-    },
-  },
-  {
     header: 'ステータス',
-    accessorFn: (row: CustomOrganization) => {
+    accessorFn: (row: api.OrganizationResponse) => {
       return statuses[row.auditStatus as keyof typeof statuses];
     },
     meta: {
@@ -46,9 +37,28 @@ const initColumns = [
   },
 ];
 
-export interface OrganizationsListProps {
+const tabs: {key: AuditStatus | 'all'; label: string}[] = [
+  {
+    key: AuditStatus.WAITING_FOR_REVIEW,
+    label: '審査中',
+  },
+  {
+    key: AuditStatus.APPROVED,
+    label: '承認済',
+  },
+  {
+    key: AuditStatus.REJECTED,
+    label: '却下',
+  },
+  {
+    key: 'all',
+    label: 'すべて',
+  },
+];
+
+export interface ApplicationsListProps {
   isLoading: boolean;
-  organizations: CustomOrganization[];
+  organizations: api.OrganizationResponse[];
   isMenuOpen: boolean;
   onMenuOpen: (isOpen: boolean) => void;
   pagination: {
@@ -56,52 +66,31 @@ export interface OrganizationsListProps {
     totalPages: number;
     onPageChange: (page: number) => void;
   };
+  tab: AuditStatus;
+  onTabChange: (tab: AuditStatus) => void;
   onRowClick: (id: string) => void;
-  onActionClick: (orgId: string) => void;
 }
 
-export function OrganizationsList({
+export function ApplicationsList({
   organizations,
   isMenuOpen,
   onMenuOpen,
   pagination,
+  tab,
+  onTabChange,
   onRowClick,
-  onActionClick,
-}: OrganizationsListProps) {
-  const columns = [
-    ...initColumns,
-    {
-      header: '',
-      id: 'actions',
-      meta: {
-        shouldStretch: true,
-      },
-      cell: ({row}: {row: {original: CustomOrganization}}) => {
-        const id = row.original.id;
-        const name = row.original.name;
-        if (!id || !name) return <td className="organization-list-custom-button" />;
-        if (row.original.auditStatus !== AuditStatus.WAITING_FOR_REVIEW)
-          return <td className="organization-list-custom-button" />;
-
-        return (
-          <td className="organization-list-custom-button" onClick={e => e.stopPropagation()}>
-            <Button onClick={() => onActionClick(id)}>
-              <span className="material-symbols-outlined">gavel</span>
-              利用申請を確認
-            </Button>
-          </td>
-        );
-      },
-    },
-  ];
-
+}: ApplicationsListProps) {
   return (
-    <div className="organizations-list-wrapper">
+    <div className="applications-list-wrapper">
       <AsideBar isMenuOpen={isMenuOpen} onMenuOpen={onMenuOpen} />
-      <div className="organizations-list-container">
-        <ListOrganizations<CustomOrganization>
-          showTabs={false}
+      <div className="applications-list-container">
+        <ListOrganizations
           fieldOptions={{
+            TabSection: {
+              currentTab: tab,
+              onTabChange: onTabChange,
+              tabs: tabs,
+            },
             ContentSection: {
               rowHref: row => row.id,
               onNavigate: onRowClick,
