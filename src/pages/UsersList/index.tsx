@@ -3,8 +3,8 @@ import './styles.css';
 import {type api} from '@basaldev/blocks-frontend-sdk';
 import {ListUsers} from '@nodeblocks/frontend-list-users-block';
 
-import {AsideBar} from '../../components/AsideBar';
 import {routes} from '../../routes';
+import {AsideBar} from '../../ui-kit/AsideBar';
 import {formatDate} from '../../utils/dateFormatter';
 import {HeaderSection} from './blocks';
 

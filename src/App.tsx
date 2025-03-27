@@ -2,15 +2,8 @@ import {MatchingAppDomain as BaseMatchingAppDomain} from '@nodeblocks/matching-a
 import React from 'react';
 import {toast, ToastContainer} from 'react-toastify';
 
-import {LoadingScreen} from './components/LoadingScreen';
-import {Navbar} from './components/NavBar';
 import {pageSize} from './constants';
 import {serviceEndpoints} from './constants/env';
-import {ErrorPage} from './pages/Error';
-import {routes} from './routes';
-import {OrganizationCustomFields} from './types/organization';
-import {UserCustomFields} from './types/user';
-import cx from './utils/cx';
 import {
   AcceptInvitationPage,
   HomePage,
@@ -26,7 +19,14 @@ import {
   UserSettingsPage,
   UserShowPage,
   UsersListPage,
-} from './utils/pages';
+} from './containers';
+import {ErrorPage} from './pages/Error';
+import {routes} from './routes';
+import {OrganizationCustomFields} from './types/organization';
+import {UserCustomFields} from './types/user';
+import {LoadingScreen} from './ui-kit/LoadingScreen';
+import {Navbar} from './ui-kit/NavBar';
+import cx from './utils/cx';
 
 const invertNavBarPages = [
   'organization_application_show_admin',

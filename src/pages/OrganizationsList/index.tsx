@@ -3,9 +3,9 @@ import './styles.css';
 import {Button} from '@basaldev/blocks-frontend-framework';
 import {ListOrganizations} from '@nodeblocks/frontend-list-organization-block';
 
-import {AsideBar} from '../../components/AsideBar';
 import {statuses} from '../../constants';
 import {AuditStatus, CustomOrganization} from '../../types/organization';
+import {AsideBar} from '../../ui-kit/AsideBar';
 import {formatDate} from '../../utils/dateFormatter';
 import {HeaderSection} from './blocks';
 
