@@ -1,10 +1,21 @@
-    .organization-header-wrapper {
+    .organization-header-container {
        display: flex;
-       flex-direction: row;
-       justify-content: space-between;
-       width: 100%;
-       padding: 48px 16px 0 16px;
-       align-items: center;
+       flex-direction: column;
+
+       .organization-header-row {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            width: 100%;
+            padding: 48px 16px 0 16px;
+            align-items: center;
+
+            .organization-header-row-item {
+                display: flex;
+                flex-direction: column;
+            }
+       }
+       
     }
 
     .organization-status-block {
@@ -29,6 +40,12 @@
     .organization-page-container {
         width: 920px;
         padding-bottom: 100px;
+
+        .nbb-view-organization {
+            span {
+                white-space: pre-wrap !important;
+            }
+        }
     }
 
     .nbb-descriptionn-detail-value {

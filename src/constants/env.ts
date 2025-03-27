@@ -1,11 +1,16 @@
 export const serviceEndpoints = {
-  user: import.meta.env.VITE_USER_ADMIN_SERVICE || 'https://user-admin-service-u4q6fb7vaq-an.a.run.app',
-  auth: import.meta.env.VITE_AUTH_SERVICE || 'https://auth-admin-service-u4q6fb7vaq-an.a.run.app',
-  organization: import.meta.env.VITE_ORGANIZATION_SERVICE || 'https://organization-service-u4q6fb7vaq-an.a.run.app',
-  catalog: import.meta.env.VITE_CATALOG_SERVICE || 'https://catalog-service-u4q6fb7vaq-an.a.run.app',
-  chat: import.meta.env.VITE_CHAT_SERVICE || 'https://chat-service-u4q6fb7vaq-an.a.run.app',
-  order: import.meta.env.VITE_ORDER_SERVICE || 'https://order-service-u4q6fb7vaq-an.a.run.app',
+  domain: {
+    user: import.meta.env.VITE_USER_ADMIN_SERVICE || 'https://user-admin-service-u4q6fb7vaq-an.a.run.app',
+    auth: import.meta.env.VITE_AUTH_SERVICE || 'https://auth-admin-service-u4q6fb7vaq-an.a.run.app',
+    organization: import.meta.env.VITE_ORGANIZATION_SERVICE || 'https://organization-service-u4q6fb7vaq-an.a.run.app',
+    catalog: import.meta.env.VITE_CATALOG_SERVICE || 'https://catalog-service-u4q6fb7vaq-an.a.run.app',
+    chat: import.meta.env.VITE_CHAT_SERVICE || 'https://chat-service-u4q6fb7vaq-an.a.run.app',
+    order: import.meta.env.VITE_ORDER_SERVICE || 'https://order-service-u4q6fb7vaq-an.a.run.app',
+    additionalServices: {
+      user: 'https://user-demand-service-u4q6fb7vaq-an.a.run.app',
+    },
+  },
   additionalServices: {
-    user: 'https://user-demand-service-u4q6fb7vaq-an.a.run.app',
+    demand: 'https://geekle-demand-app-u4q6fb7vaq-an.a.run.app',
   },
 };

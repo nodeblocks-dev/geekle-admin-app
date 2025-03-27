@@ -1,3 +1,5 @@
+import {serviceEndpoints} from './constants/env';
+
 export const routes = {
   home: '/',
   login: '/login',
@@ -10,4 +12,6 @@ export const routes = {
   members: '/members',
   settings: '/settings',
   logout: '/logout',
+
+  organizationDemandUrl: (id: string) => `${serviceEndpoints.additionalServices.demand}/organization/${id}`,
 };

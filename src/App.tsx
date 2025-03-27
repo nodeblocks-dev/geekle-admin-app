@@ -46,7 +46,7 @@ function App() {
   return (
     <MatchingAppDomain
       applicationType={['admin']}
-      serviceEndpoints={serviceEndpoints}
+      serviceEndpoints={serviceEndpoints.domain}
       logoutRedirectUrl="/login"
       notLoggedInRedirect="/login"
       defaultWizardPage="base-info"

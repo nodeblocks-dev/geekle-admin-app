@@ -4,7 +4,10 @@ import {ViewOrganization} from '@nodeblocks/frontend-view-organization-block';
 import React from 'react';
 
 import {statuses} from '../../constants';
+import {routes} from '../../routes';
 import {CustomOrganization} from '../../types/organization';
+import {formatDateWithKangi} from '../../utils/dateFormatter';
+import {formatCapitalRange} from '../../utils/organizationFormatter';
 import {HeaderBlock} from './blocks';
 
 export type OrganizationPageProps = {
@@ -12,37 +15,30 @@ export type OrganizationPageProps = {
 };
 
 export function OrganizationPage({organization}: OrganizationPageProps) {
-  const clientInfo = [
+  const Info = [
     {
-      key: '担当者氏名',
-      value: organization.customFields?.application_user_info.contact_name || '',
+      key: 'イメージ画像',
+      value: organization.pictureUrl || '-',
     },
     {
-      key: '担当者メールアドレス',
-      value: organization.customFields?.application_user_info.contact_email_address || '',
+      key: 'ロゴ',
+      value: organization.logoImageUri || '-',
     },
-    {
-      key: '担当者電話番号',
-      value: organization.customFields?.application_user_info.contact_phone_number || '',
-    },
-  ];
-
-  const companyInfo = [
     {
       key: '会社名',
       value: organization.name || '-',
     },
     {
       key: '本社所在地',
-      value: organization.addressLine1 || '-',
+      value: `${organization.addressLine3 || ''} ${organization.addressLine2 || ''} ${organization.addressLine1 || ''}`,
     },
     {
-      key: '代表者名',
-      value: organization.customFields?.application_user_info.contact_name || '-',
+      key: '代表番号',
+      value: organization.customFields?.application_user_info.contact_phone_number || '-',
     },
     {
       key: '資本金',
-      value: `${organization.customFields?.capital_range || '-'}万円`,
+      value: formatCapitalRange(organization.customFields?.capital_range) || '-',
     },
     {
       key: '従業員数',
@@ -57,10 +53,27 @@ export function OrganizationPage({organization}: OrganizationPageProps) {
       value: organization.url || '-',
     },
     {
-      key: '募集予定のポジション概要',
-      value: organization.customFields?.upcoming_hiring_positions || '-',
+      key: '会社概要',
+      value: organization.customFields?.organization_summary || '-',
+    },
+    {
+      key: '事業内容',
+      value: organization.description || '-',
+    },
+    {
+      key: '設立',
+      value: formatDateWithKangi(organization.customFields?.establishment_date) || '-',
+    },
+    {
+      key: '代表者',
+      value: organization.customFields?.representative_person_name || '-',
     },
   ];
+
+  const onViewOrganization = () => {
+    if (!organization.id) return;
+    window.open(routes.organizationDemandUrl(organization.id), '_blank');
+  };
 
   return (
     <React.Fragment>
@@ -69,12 +82,11 @@ export function OrganizationPage({organization}: OrganizationPageProps) {
           companyName={organization?.name || ''}
           companyStatus={statuses[organization.auditStatus as keyof typeof statuses] || ''}
           color={organization.auditStatus === 'approved' ? 'blue' : 'gray'}
+          applicationDate={organization.createdAt || ''}
+          approvalDate={organization.customFields?.application_approval_date || ''}
+          onViewOrganization={onViewOrganization}
         />
-        <ViewOrganization
-          gap="6XS"
-          blockOrder={['corporateInformation', 'aboutCompany']}
-          defaultTagIcon={'hide_source'}
-        >
+        <ViewOrganization gap="6XS" blockOrder={['corporateInformation']} defaultTagIcon={'hide_source'}>
           {({defaultBlocks, blockOrder}) => {
             //todo: fix type
             // eslint-disable-next-line @typescript-eslint/ban-ts-comment
@@ -86,20 +98,8 @@ export function OrganizationPage({organization}: OrganizationPageProps) {
                   props: {
                     ...defaultInfoBlock.props,
                     icon: '',
-                    data: clientInfo,
-                    label: '担当者情報',
-                  },
-                }
-              : {};
-
-            const aboutCompany = defaultInfoBlock
-              ? {
-                  ...defaultInfoBlock,
-                  props: {
-                    ...defaultInfoBlock.props,
-                    icon: '',
-                    data: companyInfo,
-                    label: '会社情報',
+                    data: Info,
+                    label: '',
                   },
                 }
               : {};
@@ -108,7 +108,6 @@ export function OrganizationPage({organization}: OrganizationPageProps) {
               blocks: {
                 ...defaultBlocks,
                 corporateInformation: corporateInformation,
-                aboutCompany: aboutCompany,
               },
               blockOrder: blockOrder,
             };

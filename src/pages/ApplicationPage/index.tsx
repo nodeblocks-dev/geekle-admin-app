@@ -5,6 +5,7 @@ import React from 'react';
 
 import {statuses} from '../../constants';
 import {AuditStatus, CustomOrganization} from '../../types/organization';
+import {formatCapitalRange} from '../../utils/organizationFormatter';
 import {ApplicationPageFooter, HeaderBlock} from './blocks';
 
 export type ApplicationPageProps = {
@@ -44,7 +45,7 @@ export function ApplicationPage({organization, onApprove, onReject}: Application
     },
     {
       key: '資本金',
-      value: `${organization.customFields?.capital_range || '-'}万円`,
+      value: `${formatCapitalRange(organization.customFields?.capital_range) || '-'}`,
     },
     {
       key: '従業員数',
