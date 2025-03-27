@@ -54,7 +54,7 @@ function App() {
       loggedInRedirectUrl={routes.applications}
       pageSize={pageSize}
     >
-      {({state, middleware}) => {
+      {({state, middleware, updateState}) => {
         if (import.meta.env.DEV) {
           console?.log?.('state', state);
           console?.log?.('middleware', middleware);
@@ -103,8 +103,8 @@ function App() {
 
             const onAcceptInvitation = async (name: string, password: string, repeatPassword: string) => {
               if (!name || !password || !repeatPassword) {
-                middleware.updateState('hasError', true);
-                middleware.updateState('errors', [
+                updateState('hasError', true);
+                updateState('errors', [
                   ...state.errors,
                   {
                     code: 'ALL_FIELDS_REQUIRED',
@@ -115,8 +115,8 @@ function App() {
                 return;
               }
               if (password !== repeatPassword) {
-                middleware.updateState('hasError', true);
-                middleware.updateState('errors', [
+                updateState('hasError', true);
+                updateState('errors', [
                   ...state.errors,
                   {
                     code: 'PASSWORD_NOT_MATCH',
@@ -224,10 +224,7 @@ function App() {
                 onRowClick={onRowClick}
                 pagination={{
                   currentPage: page,
-                  //todo: fix type
                   totalPages: getTotalPages(
-                    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                    //@ts-expect-error
                     state.pagination?.organizations?.total || 0,
                     state.pageSize?.organizationApplicationList || 0,
                   ),
@@ -294,11 +291,9 @@ function App() {
                 onActionClick={onActionClick}
                 pagination={{
                   currentPage: page,
-                  //todo: fix type
-                  totalPages: Math.ceil(
-                    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                    //@ts-expect-error
-                    state.pagination?.organizations?.total / state.pageSize?.organizationApplicationList,
+                  totalPages: getTotalPages(
+                    state.pagination?.organizations?.total || 0,
+                    state.pageSize?.organizationApplicationList || 0,
                   ),
                   onPageChange: (page: number) => middleware.redirect(`${routes.organizations}?page=${page}`),
                 }}
@@ -331,7 +326,7 @@ function App() {
             const onLock = async (id: string, name: string) => {
               const res = await middleware.onLockUser(id);
               if (res) {
-                middleware.updateState(
+                updateState(
                   'users',
                   state.users?.map(user => {
                     if (user.id === id) {
@@ -352,7 +347,7 @@ function App() {
             const onUnlock = async (id: string, name: string) => {
               const res = await middleware.onUnlockUser(id);
               if (res) {
-                middleware.updateState(
+                updateState(
                   'users',
                   state.users?.map(user => {
                     if (user.id === id) {
@@ -381,13 +376,7 @@ function App() {
                 onUnlock={onUnlock}
                 pagination={{
                   currentPage: page,
-                  //todo: fix type
-                  totalPages: getTotalPages(
-                    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                    //@ts-expect-error
-                    state.pagination?.users?.total || 0,
-                    state.pageSize?.usersList || 0,
-                  ),
+                  totalPages: getTotalPages(state.pagination?.users?.total || 0, state.pageSize?.usersList || 0),
                   onPageChange: (page: number) => middleware.redirect(`${routes.members}?page=${page}`),
                 }}
               />
@@ -406,13 +395,7 @@ function App() {
                 onRedirect={middleware.redirect}
                 pagination={{
                   currentPage: page,
-                  //todo: fix type
-                  totalPages: getTotalPages(
-                    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                    //@ts-expect-error
-                    state.pagination?.users?.total || 0,
-                    state.pageSize?.usersList || 0,
-                  ),
+                  totalPages: getTotalPages(state.pagination?.users?.total || 0, state.pageSize?.usersList || 0),
                   onPageChange: (page: number) => middleware.redirect(`${routes.users}?page=${page}`),
                 }}
               />
@@ -429,7 +412,7 @@ function App() {
             const onLock = async () => {
               const res = await middleware.onLockUser(user.id, true);
               if (res) {
-                middleware.updateState('user', {
+                updateState('user', {
                   ...user,
                   isLocked: true,
                 });
@@ -442,7 +425,7 @@ function App() {
             const onUnlock = async () => {
               const res = await middleware.onUnlockUser(user.id, true);
               if (res) {
-                middleware.updateState('user', {
+                updateState('user', {
                   ...user,
                   isLocked: false,
                 });
@@ -554,13 +537,6 @@ function App() {
 
         const onLogout = async () => {
           await middleware.onActionLogout();
-          //todo: remove it
-          middleware.updateState('loggedInUser', {
-            id: '',
-            name: '',
-            email: '',
-            phoneNumber: '',
-          });
         };
 
         return (
