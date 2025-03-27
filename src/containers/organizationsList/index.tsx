@@ -1,5 +1,5 @@
+import {OrganizationsList} from '../../components/OrganizationsList';
 import {useOrganizationsListPage} from '../../hooks/useOrganizationsListPage';
-import {OrganizationsList} from '../../pages/OrganizationsList';
 import {AppMiddleware, AppState} from '../../types';
 import {Routes} from '../../types/common';
 

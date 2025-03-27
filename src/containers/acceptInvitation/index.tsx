@@ -1,5 +1,5 @@
+import {SignupPage} from '../../components/Signup';
 import {useAcceptInvitationPage} from '../../hooks/useAcceptInvitationPage';
-import {SignupPage} from '../../pages/Signup';
 import {AppMiddleware, AppState} from '../../types';
 import {Routes} from '../../types/common';
 

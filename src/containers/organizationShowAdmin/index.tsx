@@ -1,5 +1,5 @@
+import {OrganizationPage} from '../../components/OrganizationPage';
 import {useOrganizationShowAdminPage} from '../../hooks/useOrganizationShowAdminPage';
-import {OrganizationPage} from '../../pages/OrganizationPage';
 import {AppState} from '../../types';
 import {LoadingScreen} from '../../ui-kit/LoadingScreen';
 

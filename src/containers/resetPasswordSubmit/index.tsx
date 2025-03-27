@@ -1,5 +1,5 @@
+import {ResetPasswordSubmitPage as ResetPasswordSubmitBasePage} from '../../components/ResetPasswordSubmit';
 import {useResetPasswordSubmitPage} from '../../hooks/useResetPasswordSubmitPage';
-import {ResetPasswordSubmitPage as ResetPasswordSubmitBasePage} from '../../pages/ResetPasswordSubmit';
 import {AppMiddleware, AppState} from '../../types';
 import {Routes} from '../../types/common';
 

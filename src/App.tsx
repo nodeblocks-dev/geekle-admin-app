@@ -2,6 +2,7 @@ import {MatchingAppDomain as BaseMatchingAppDomain} from '@nodeblocks/matching-a
 import React from 'react';
 import {toast, ToastContainer} from 'react-toastify';
 
+import {ErrorPage} from './components/Error';
 import {pageSize} from './constants';
 import {serviceEndpoints} from './constants/env';
 import {
@@ -20,7 +21,6 @@ import {
   UserShowPage,
   UsersListPage,
 } from './containers';
-import {ErrorPage} from './pages/Error';
 import {routes} from './routes';
 import {OrganizationCustomFields} from './types/organization';
 import {UserCustomFields} from './types/user';

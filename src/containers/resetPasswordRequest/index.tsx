@@ -1,5 +1,5 @@
+import {ResetPasswordPage} from '../../components/ResetPassword';
 import {useResetPasswordRequestPage} from '../../hooks/useResetPasswordRequestPage';
-import {ResetPasswordPage} from '../../pages/ResetPassword';
 import {AppMiddleware, AppState} from '../../types';
 import {Routes} from '../../types/common';
 

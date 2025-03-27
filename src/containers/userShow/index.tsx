@@ -1,5 +1,5 @@
+import {UserPage} from '../../components/UserPage';
 import {useUserShowPage} from '../../hooks/useUserShowPage';
-import {UserPage} from '../../pages/UserPage';
 import {AppMiddleware, AppState} from '../../types';
 import {LoadingScreen} from '../../ui-kit/LoadingScreen';
 

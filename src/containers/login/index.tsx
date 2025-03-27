@@ -1,5 +1,5 @@
+import {SigninPage} from '../../components/Signin';
 import {useLoginPage} from '../../hooks/useLoginPage';
-import {SigninPage} from '../../pages/Signin';
 import {AppMiddleware, AppState} from '../../types';
 import {Routes} from '../../types/common';
 

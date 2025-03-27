@@ -1,5 +1,5 @@
+import {UsersList} from '../../components/UsersList';
 import {useUsersListPage} from '../../hooks/useUsersListPage';
-import {UsersList} from '../../pages/UsersList';
 import {AppMiddleware, AppState} from '../../types';
 import {Routes} from '../../types/common';
 

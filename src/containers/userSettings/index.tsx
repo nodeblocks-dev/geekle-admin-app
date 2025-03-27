@@ -1,5 +1,5 @@
+import {SettingsPage} from '../../components/Settings';
 import {useUserSettingsPage} from '../../hooks/useUserSettingsPage';
-import {SettingsPage} from '../../pages/Settings';
 import {AppMiddleware, AppState} from '../../types';
 import {LoadingScreen} from '../../ui-kit/LoadingScreen';
 
