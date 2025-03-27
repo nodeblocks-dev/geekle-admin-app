@@ -372,6 +372,7 @@ function App() {
 
             Page = (
               <MembersList
+                userId={state.loggedInUser?.id || ''}
                 isMenuOpen={state.isMenuOpen}
                 onMenuOpen={middleware.onActionToggleMenu}
                 members={state.users || []}

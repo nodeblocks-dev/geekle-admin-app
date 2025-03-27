@@ -7,6 +7,7 @@ import {AsideBar} from '../../components/AsideBar';
 import {HeaderSection, MemberActionMenu} from './blocks';
 
 export type MembersListProps = {
+  userId: string;
   isMenuOpen: boolean;
   onMenuOpen: (isOpen: boolean) => void;
   members: api.UserResponse[];
@@ -66,6 +67,7 @@ export const MembersList = ({
   pagination,
   onLock,
   onUnlock,
+  userId,
 }: MembersListProps) => {
   const columns = [
     ...initColumns,
@@ -80,7 +82,7 @@ export const MembersList = ({
         cell: ({row}: {row: {original: api.UserResponse}}) => {
           return (
             <td className="members-list-custom-button">
-              <MemberActionMenu row={row} onLock={onLock} onUnlock={onUnlock} />
+              {userId !== row.original.id && <MemberActionMenu row={row} onLock={onLock} onUnlock={onUnlock} />}
             </td>
           );
         },
