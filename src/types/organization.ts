@@ -18,7 +18,7 @@ export type SubscriptionStatus =
   | 'past_due'
   | 'unpaid';
 
-export type CustomOrganization = api.OrganizationResponse<{
+export type OrganizationCustomFields = {
   capital_range: CapitalRange;
   representative_person_name: string;
   establishment_year: number;
@@ -36,7 +36,8 @@ export type CustomOrganization = api.OrganizationResponse<{
   payment_customer_id: string;
   subscription_id: string;
   needs_payment_method_setup: boolean;
-}>;
+};
+export type CustomOrganization = api.OrganizationResponse<OrganizationCustomFields>;
 
 export enum AuditStatus {
   WAITING_FOR_REVIEW = 'waiting_for_review',
