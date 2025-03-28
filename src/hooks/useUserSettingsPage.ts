@@ -58,7 +58,7 @@ export const useUserSettingsPage = (
   const onPasswordChange = async (password: string, newPassword: string, repeatPassword: string) => {
     const passwordValidationResult = new PasswordValidator(repeatPassword).validate(newPassword);
     if (!passwordValidationResult.isValid) {
-      toast.error(passwordValidationResult.errors.join(', '));
+      toast.error(passwordValidationResult.errors[0] || '');
       return;
     }
 
