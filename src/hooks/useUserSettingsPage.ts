@@ -1,8 +1,9 @@
-import {errorMessages, successMessages} from '../constants';
+import {successMessages} from '../constants';
 import {AppMiddleware, AppState} from '../types';
 import {ResultRender} from '../types/pages';
 import {UserSettingsResultData} from '../types/pages/userSettings';
 import {getErrorMessage} from '../utils/common';
+import {PasswordValidator} from '../utils/validation/passwordValidator';
 
 export const useUserSettingsPage = (
   state: AppState,
@@ -55,10 +56,12 @@ export const useUserSettingsPage = (
   };
 
   const onPasswordChange = async (password: string, newPassword: string, repeatPassword: string) => {
-    if (newPassword !== repeatPassword) {
-      toast.error(errorMessages.PASSWORD_NOT_MATCH);
+    const passwordValidationResult = new PasswordValidator(repeatPassword).validate(newPassword);
+    if (!passwordValidationResult.isValid) {
+      toast.error(passwordValidationResult.errors.join(', '));
       return;
     }
+
     const res = await middleware.onChangePassword({
       newPassword,
       password,

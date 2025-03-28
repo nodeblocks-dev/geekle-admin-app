@@ -46,6 +46,12 @@ export const customMessages = {
   NO_APPLICATIONS: '利用申請がありません。',
 };
 
+export const validationErrors = {
+  PASSWORD_TOO_SHORT: (limit: number) => `パスワードは${limit}文字以上で入力してください`,
+  PASSWORD_TOO_LONG: (limit: number) => `パスワードは${limit}文字以下で入力してください`,
+  PASSWORD_INVALID: '数字とアルファベットを1文字以上含めてください',
+};
+
 export const pageSize = {
   ordersList: 20,
   organizationApplicationList: 20,
