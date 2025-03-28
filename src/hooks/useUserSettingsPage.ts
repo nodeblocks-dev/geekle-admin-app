@@ -1,4 +1,4 @@
-import {successMessages} from '../constants';
+import {errorMessages, successMessages} from '../constants';
 import {AppMiddleware, AppState} from '../types';
 import {ResultRender} from '../types/pages';
 import {UserSettingsResultData} from '../types/pages/userSettings';
@@ -70,7 +70,7 @@ export const useUserSettingsPage = (
     if (res) {
       toast.success(successMessages.PASSWORD_CHANGED);
     } else {
-      toast.error(getErrorMessage(state.errors));
+      toast.error(errorMessages.ERROR_PASSWORD_CHANGE);
     }
   };
 
