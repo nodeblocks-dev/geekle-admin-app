@@ -70,6 +70,7 @@ export const useUserSettingsPage = (
     if (res) {
       toast.success(successMessages.PASSWORD_CHANGED);
     } else {
+      // TODO: set correct error after backend fix to return update password result
       toast.error(errorMessages.ERROR_PASSWORD_CHANGE);
     }
   };
