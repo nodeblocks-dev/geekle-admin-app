@@ -64,6 +64,8 @@ export type SettingsChangePasswordModalProps = {
   isOpen: boolean;
   onClose: () => void;
   onSubmit: (oldPassword: string, newPassword: string, repeatPassword: string) => void;
+  showPassword: boolean;
+  setShowPassword: (showPassword: boolean) => void;
 };
 
 type PasswordForm = {
@@ -72,13 +74,18 @@ type PasswordForm = {
   repeatPassword: string;
 };
 
-export const SettingsChangePasswordModal = ({isOpen, onClose, onSubmit}: SettingsChangePasswordModalProps) => {
+export const SettingsChangePasswordModal = ({
+  isOpen,
+  onClose,
+  onSubmit,
+  showPassword,
+  setShowPassword,
+}: SettingsChangePasswordModalProps) => {
   const [value, setValue] = useState<PasswordForm>({
     oldPassword: '',
     newPassword: '',
     repeatPassword: '',
   });
-  const [showPassword, setShowPassword] = useState(false);
 
   const handleShowOldPassword = () => {
     setShowPassword(!showPassword);
