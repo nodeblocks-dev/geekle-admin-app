@@ -44,7 +44,7 @@ export const SettingsCommonFieldModal = ({isOpen, onClose, title, label, onSubmi
             textWeight: 'normal',
           },
           button1: {
-            label: '招待',
+            label: '保存',
             onClick: handleSubmit,
             variant: 'solid',
             colorType: 'primary',
@@ -114,7 +114,7 @@ export const SettingsChangePasswordModal = ({isOpen, onClose, onSubmit}: Setting
             textWeight: 'normal',
           },
           button1: {
-            label: '招待',
+            label: '保存',
             onClick: handleSubmit,
             variant: 'solid',
             colorType: 'primary',
