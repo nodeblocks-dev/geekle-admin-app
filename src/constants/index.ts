@@ -42,6 +42,10 @@ export const successMessages = {
   PASSWORD_RESET_REQUESTED: '再設定用のURLを記載したメールを送信しました',
 };
 
+export const customMessages = {
+  NO_APPLICATIONS: '利用申請がありません。',
+};
+
 export const pageSize = {
   ordersList: 20,
   organizationApplicationList: 20,
