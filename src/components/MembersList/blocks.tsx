@@ -75,7 +75,7 @@ export const InviteMemberButton = ({onInvite}: InviteMemberButtonProps) => {
         size="L"
         content={
           <form onSubmit={onSubmit}>
-            <InputText label="メールアドレスで招待" onChange={handleChange} />
+            <InputText label="メールアドレスで招待" placeholder="メールアドレスを入力" onChange={handleChange} />
           </form>
         }
       />
