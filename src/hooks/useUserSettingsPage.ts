@@ -3,6 +3,7 @@ import {AppMiddleware, AppState} from '../types';
 import {ResultRender} from '../types/pages';
 import {UserSettingsResultData} from '../types/pages/userSettings';
 import {getErrorMessage} from '../utils/common';
+import {PasswordValidator} from '../utils/validation/passwordValidator';
 
 export const useUserSettingsPage = (
   state: AppState,
@@ -55,10 +56,12 @@ export const useUserSettingsPage = (
   };
 
   const onPasswordChange = async (password: string, newPassword: string, repeatPassword: string) => {
-    if (newPassword !== repeatPassword) {
-      toast.error(errorMessages.PASSWORD_NOT_MATCH);
+    const passwordValidationResult = new PasswordValidator(repeatPassword).validate(newPassword);
+    if (!passwordValidationResult.isValid) {
+      toast.error(passwordValidationResult.errors[0] || '');
       return;
     }
+
     const res = await middleware.onChangePassword({
       newPassword,
       password,
@@ -67,7 +70,8 @@ export const useUserSettingsPage = (
     if (res) {
       toast.success(successMessages.PASSWORD_CHANGED);
     } else {
-      toast.error(getErrorMessage(state.errors));
+      // TODO: set correct error after backend fix to return update password result
+      toast.error(errorMessages.ERROR_PASSWORD_CHANGE);
     }
   };
 

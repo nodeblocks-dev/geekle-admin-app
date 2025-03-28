@@ -3,7 +3,7 @@ import './styles.css';
 import {type api} from '@basaldev/blocks-frontend-sdk';
 import {ListOrganizations} from '@nodeblocks/frontend-list-organization-block';
 
-import {statuses} from '../../constants';
+import {customMessages, statuses} from '../../constants';
 import {AuditStatus} from '../../types/organization';
 import {AsideBar} from '../../ui-kit/AsideBar';
 import {formatDate} from '../../utils/dateFormatter';
@@ -98,6 +98,9 @@ export function ApplicationsList({
                 currentPage: pagination.currentPage,
                 totalPages: pagination.totalPages,
                 onPageChange: pagination.onPageChange,
+              },
+              emptyState: {
+                message: customMessages.NO_APPLICATIONS,
               },
             },
           }}
