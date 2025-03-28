@@ -24,10 +24,7 @@ export class Validator<T> implements IValidator<T> {
   }
 
   validate(value: T): IValidatorResult {
-    console.log(this.rules);
-    console.log(value);
     const errors = this.rules.filter(rule => !rule.validate(value)).map(rule => rule.message);
-    console.log(errors);
 
     return errors.length === 0 ? {isValid: true} : {isValid: false, errors};
   }

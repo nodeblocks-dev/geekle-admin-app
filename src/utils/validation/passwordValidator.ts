@@ -19,7 +19,7 @@ export class PasswordValidator extends Validator<string> {
         message: errorMessages.PASSWORD_NOT_MATCH,
       },
       {
-        validate: value => /^(?=.*[0-9])(?=.*[a-zA-Z])[a-zA-Z0-9]+$/.test(value),
+        validate: value => /^(?=.*[0-9])(?=.*[a-zA-Z]).+$/.test(value),
         message: validationErrors.PASSWORD_INVALID,
       },
     ]);
