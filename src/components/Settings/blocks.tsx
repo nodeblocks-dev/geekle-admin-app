@@ -66,6 +66,10 @@ export type SettingsChangePasswordModalProps = {
   onSubmit: (oldPassword: string, newPassword: string, repeatPassword: string) => void;
   showPassword: boolean;
   setShowPassword: (showPassword: boolean) => void;
+  showNewPassword: boolean;
+  setShowNewPassword: (showNewPassword: boolean) => void;
+  showRepeatPassword: boolean;
+  setShowRepeatPassword: (showRepeatPassword: boolean) => void;
 };
 
 type PasswordForm = {
@@ -80,6 +84,10 @@ export const SettingsChangePasswordModal = ({
   onSubmit,
   showPassword,
   setShowPassword,
+  showNewPassword,
+  setShowNewPassword,
+  showRepeatPassword,
+  setShowRepeatPassword,
 }: SettingsChangePasswordModalProps) => {
   const [value, setValue] = useState<PasswordForm>({
     oldPassword: '',
@@ -89,6 +97,14 @@ export const SettingsChangePasswordModal = ({
 
   const handleShowOldPassword = () => {
     setShowPassword(!showPassword);
+  };
+
+  const handleShowNewPassword = () => {
+    setShowNewPassword(!showNewPassword);
+  };
+
+  const handleShowRepeatPassword = () => {
+    setShowRepeatPassword(!showRepeatPassword);
   };
 
   const onChange = (name: string) => (value: string) => {
@@ -150,15 +166,15 @@ export const SettingsChangePasswordModal = ({
           <InputText
             label="新しいパスワード"
             onChange={onChange('newPassword')}
-            showPassword={showPassword}
-            onShowPasswordClick={handleShowOldPassword}
+            showPassword={showNewPassword}
+            onShowPasswordClick={handleShowNewPassword}
             inputType="password"
           />
           <InputText
             label="新しいパスワードを再入力"
             onChange={onChange('repeatPassword')}
-            showPassword={showPassword}
-            onShowPasswordClick={handleShowOldPassword}
+            showPassword={showRepeatPassword}
+            onShowPasswordClick={handleShowRepeatPassword}
             inputType="password"
           />
         </div>

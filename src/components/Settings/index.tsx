@@ -41,6 +41,8 @@ export const SettingsPage = ({
 }: SettingsPageProps) => {
   const [isModalOpen, setIsModalOpen] = useState<ModalType | undefined>(undefined);
   const [showPassword, setShowPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showRepeatPassword, setShowRepeatPassword] = useState(false);
 
   const onSubmitCommonField = (value: string) => {
     if (isModalOpen === 'name') {
@@ -54,6 +56,8 @@ export const SettingsPage = ({
 
   const onCloseModal = () => {
     setShowPassword(false);
+    setShowNewPassword(false);
+    setShowRepeatPassword(false);
     setIsModalOpen(undefined);
   };
 
@@ -123,6 +127,10 @@ export const SettingsPage = ({
         onSubmit={onPasswordChange}
         showPassword={showPassword}
         setShowPassword={setShowPassword}
+        showNewPassword={showNewPassword}
+        setShowNewPassword={setShowNewPassword}
+        showRepeatPassword={showRepeatPassword}
+        setShowRepeatPassword={setShowRepeatPassword}
       />
     </React.Fragment>
   );
