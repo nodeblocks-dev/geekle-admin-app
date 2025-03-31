@@ -4,6 +4,7 @@ import {Routes} from '../types/common';
 import {ResultRender} from '../types/pages';
 import {ResetPasswordSubmitResultData} from '../types/pages/resetPasswordSubmit';
 import {getErrorMessage} from '../utils/common';
+import {PasswordValidator} from '../utils/validation/passwordValidator';
 
 export const useResetPasswordSubmitPage = (
   state: AppState,
@@ -16,8 +17,9 @@ export const useResetPasswordSubmitPage = (
       toast.error(errorMessages.ALL_FIELDS_REQUIRED);
       return;
     }
-    if (password !== repeatPassword) {
-      toast.error(errorMessages.PASSWORD_NOT_MATCH);
+    const passwordValidationResult = new PasswordValidator(repeatPassword).validate(password);
+    if (!passwordValidationResult.isValid) {
+      toast.error(passwordValidationResult.errors[0]);
       return;
     }
     const res = await middleware.onResetPasswordSubmit({
