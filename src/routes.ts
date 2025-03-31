@@ -9,6 +9,7 @@ export const routes = {
   organizations: '/organizations',
   users: '/users',
   notFound: '/not-found',
+  blocked: '/not-found?blocked=true',
   members: '/members',
   settings: '/settings',
   logout: '/logout',

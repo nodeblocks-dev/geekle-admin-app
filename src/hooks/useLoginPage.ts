@@ -16,8 +16,18 @@ export const useLoginPage = (
     };
   }
   const onLogin = async (email: string, password: string) => {
-    await middleware.onActionLogin({email, password});
-    middleware.onSuccessLogin(state.intendedUrl || routes.applications);
+    const result = await middleware.onActionLogin({email, password});
+    if (result?.ok) {
+      middleware.onSuccessLogin(state.intendedUrl || routes.applications);
+      return;
+    }
+    //todo: fix types
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    //@ts-ignore
+    if (result?.error?.response?.data?.innerError?.code === 'user_is_locked') {
+      middleware.redirect(routes.blocked);
+      return;
+    }
   };
   return {
     type: 'render',

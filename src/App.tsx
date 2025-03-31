@@ -2,11 +2,11 @@ import {MatchingAppDomain as BaseMatchingAppDomain} from '@nodeblocks/matching-a
 import React from 'react';
 import {toast, ToastContainer} from 'react-toastify';
 
-import {ErrorPage} from './components/Error';
 import {pageSize} from './constants';
 import {serviceEndpoints} from './constants/env';
 import {
   AcceptInvitationPage,
+  ErrorPage,
   HomePage,
   LoginPage,
   MembersListPage,
@@ -122,9 +122,10 @@ function App() {
             Page = UserSettingsPage(state, middleware, toast);
             break;
           }
-          default:
-            Page = <ErrorPage />;
+          default: {
+            Page = ErrorPage();
             break;
+          }
         }
 
         const titles = {
