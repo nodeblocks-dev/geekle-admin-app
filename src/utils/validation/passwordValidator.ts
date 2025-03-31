@@ -1,27 +1,25 @@
 import {errorMessages, validationErrors} from '../../constants';
-import {Validator} from '.';
+import {StringValidator} from './stringValidator';
 
-export class PasswordValidator extends Validator<string> {
+export class PasswordValidator extends StringValidator {
   constructor(repeatPassword: string) {
-    const minLength = 8;
-    const maxLength = 24;
-    super([
-      {
-        validate: value => value.length >= minLength,
-        message: validationErrors.PASSWORD_TOO_SHORT(minLength),
+    super({
+      minLength: {
+        value: 8,
+        message: validationErrors.PASSWORD_TOO_SHORT(8),
       },
-      {
-        validate: value => value.length <= maxLength,
-        message: validationErrors.PASSWORD_TOO_LONG(maxLength),
+      maxLength: {
+        value: 24,
+        message: validationErrors.PASSWORD_TOO_LONG(24),
       },
-      {
-        validate: value => value === repeatPassword,
-        message: errorMessages.PASSWORD_NOT_MATCH,
-      },
-      {
-        validate: value => /^(?=.*[0-9])(?=.*[a-zA-Z]).+$/.test(value),
+      regex: {
+        value: /^(?=.*[0-9])(?=.*[a-zA-Z]).+$/,
         message: validationErrors.PASSWORD_INVALID,
       },
-    ]);
+    });
+    this.addRule({
+      validate: value => value === repeatPassword,
+      message: errorMessages.PASSWORD_NOT_MATCH,
+    });
   }
 }
