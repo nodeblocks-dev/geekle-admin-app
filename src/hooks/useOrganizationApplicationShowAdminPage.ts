@@ -27,7 +27,6 @@ export const useOrganizationApplicationShowAdminPage = (
       orgId,
       payload: {
         auditStatus: AuditStatus.APPROVED,
-        status: 'normal',
       },
     });
     toast.success(successMessages.APPROVE_APPLICATION(state.organization?.name || ''));
