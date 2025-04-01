@@ -1,10 +1,10 @@
-import {errorMessages} from '../constants';
-import {AppMiddleware, AppState} from '../types';
-import {Routes} from '../types/common';
-import {ResultRender} from '../types/pages';
-import {ResetPasswordSubmitResultData} from '../types/pages/resetPasswordSubmit';
-import {getErrorMessage} from '../utils/common';
-import {PasswordValidator} from '../utils/validation/passwordValidator';
+import {errorMessages} from '../../constants';
+import {AppMiddleware, AppState} from '../../types';
+import {Routes} from '../../types/common';
+import {getErrorMessage} from '../../utils/common';
+import {PasswordValidator} from '../../utils/validation/passwordValidator';
+import {ResultRender} from '../types';
+import {ResetPasswordSubmitResultData} from './types';
 
 export const useResetPasswordSubmitPage = (
   state: AppState,

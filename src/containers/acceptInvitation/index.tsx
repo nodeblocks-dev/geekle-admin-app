@@ -1,7 +1,7 @@
 import {SignupPage} from '../../components/Signup';
-import {useAcceptInvitationPage} from '../../hooks/useAcceptInvitationPage';
 import {AppMiddleware, AppState} from '../../types';
 import {Routes} from '../../types/common';
+import {useAcceptInvitationPage} from './hook';
 
 export const AcceptInvitationPage = (
   state: AppState,

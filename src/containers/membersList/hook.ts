@@ -1,10 +1,10 @@
-import {successMessages} from '../constants';
-import {AppMiddleware, AppState} from '../types';
-import {Routes} from '../types/common';
-import {ResultRender} from '../types/pages';
-import {MembersListResultData} from '../types/pages/membersList';
-import {getTotalPages} from '../utils/common';
-import {getErrorMessage} from '../utils/common';
+import {successMessages} from '../../constants';
+import {AppMiddleware, AppState} from '../../types';
+import {Routes} from '../../types/common';
+import {getTotalPages} from '../../utils/common';
+import {getErrorMessage} from '../../utils/common';
+import {ResultRender} from '../types';
+import {MembersListResultData} from './types';
 
 export const useMembersListPage = (
   state: AppState,

@@ -1,7 +1,7 @@
 import {OrganizationPage} from '../../components/OrganizationPage';
-import {useOrganizationShowAdminPage} from '../../hooks/useOrganizationShowAdminPage';
 import {AppState} from '../../types';
 import {LoadingScreen} from '../../ui-kit/LoadingScreen';
+import {useOrganizationShowAdminPage} from './hook';
 
 export const OrganizationShowAdminPage = (state: AppState) => {
   const {

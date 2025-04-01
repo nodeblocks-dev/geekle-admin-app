@@ -1,9 +1,9 @@
-import {errorMessages, successMessages} from '../constants';
-import {AppMiddleware, AppState} from '../types';
-import {Routes} from '../types/common';
-import {PageResult} from '../types/pages';
-import {AcceptInvitationResultData} from '../types/pages/acceptInvitation';
-import {getErrorMessage} from '../utils/common';
+import {errorMessages, successMessages} from '../../constants';
+import {AppMiddleware, AppState} from '../../types';
+import {Routes} from '../../types/common';
+import {getErrorMessage} from '../../utils/common';
+import {PageResult} from '../types';
+import {AcceptInvitationResultData} from './types';
 
 export const useAcceptInvitationPage = (
   state: AppState,

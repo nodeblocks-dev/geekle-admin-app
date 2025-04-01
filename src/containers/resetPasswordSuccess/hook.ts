@@ -1,7 +1,7 @@
-import {AppMiddleware} from '../types';
-import {Routes} from '../types/common';
-import {ResultRender} from '../types/pages';
-import {ResetPasswordSuccessResultData} from '../types/pages/resetPasswordSuccess';
+import {AppMiddleware} from '../../types';
+import {Routes} from '../../types/common';
+import {ResultRender} from '../types';
+import {ResetPasswordSuccessResultData} from './types';
 
 export const useResetPasswordSuccessPage = (
   middleware: AppMiddleware,

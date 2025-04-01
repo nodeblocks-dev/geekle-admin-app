@@ -1,10 +1,10 @@
-import {errorMessages, successMessages} from '../constants';
-import {AppMiddleware, AppState} from '../types';
-import {ResultRender} from '../types/pages';
-import {UserSettingsResultData} from '../types/pages/userSettings';
-import {getErrorMessage} from '../utils/common';
-import {PasswordValidator} from '../utils/validation/passwordValidator';
-import {StringValidator} from '../utils/validation/stringValidator';
+import {errorMessages, successMessages} from '../../constants';
+import {AppMiddleware, AppState} from '../../types';
+import {getErrorMessage} from '../../utils/common';
+import {PasswordValidator} from '../../utils/validation/passwordValidator';
+import {StringValidator} from '../../utils/validation/stringValidator';
+import {ResultRender} from '../types';
+import {UserSettingsResultData} from './types';
 
 export const useUserSettingsPage = (
   state: AppState,

@@ -1,8 +1,8 @@
-import {AppMiddleware, AppState} from '../types';
-import {Routes} from '../types/common';
-import {ResultRender} from '../types/pages';
-import {OrganizationListResultData} from '../types/pages/organizationList';
-import {getTotalPages} from '../utils/common';
+import {AppMiddleware, AppState} from '../../types';
+import {Routes} from '../../types/common';
+import {getTotalPages} from '../../utils/common';
+import {ResultRender} from '../types';
+import {OrganizationListResultData} from './types';
 
 export const useOrganizationsListPage = (
   state: AppState,
