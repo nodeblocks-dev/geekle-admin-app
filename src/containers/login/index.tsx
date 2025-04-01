@@ -1,7 +1,7 @@
 import {SigninPage} from '../../components/Signin';
-import {useLoginPage} from '../../hooks/useLoginPage';
 import {AppMiddleware, AppState} from '../../types';
 import {Routes} from '../../types/common';
+import {useLoginPage} from './hook';
 
 export const LoginPage = (state: AppState, middleware: AppMiddleware, routes: Routes) => {
   const loginPage = useLoginPage(state, middleware, routes);

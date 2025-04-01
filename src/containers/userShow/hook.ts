@@ -1,9 +1,9 @@
-import {successMessages} from '../constants';
-import {AppMiddleware, AppState} from '../types';
-import {ResultRender} from '../types/pages';
-import {UserShowResultData} from '../types/pages/userShow';
-import {CustomUser} from '../types/user';
-import {getErrorMessage} from '../utils/common';
+import {successMessages} from '../../constants';
+import {AppMiddleware, AppState} from '../../types';
+import {CustomUser} from '../../types/user';
+import {getErrorMessage} from '../../utils/common';
+import {ResultRender} from '../types';
+import {UserShowResultData} from './types';
 
 export const useUserShowPage = (
   state: AppState,

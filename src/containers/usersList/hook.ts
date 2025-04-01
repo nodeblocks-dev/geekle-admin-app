@@ -1,8 +1,8 @@
-import {AppMiddleware, AppState} from '../types';
-import {Routes} from '../types/common';
-import {ResultRender} from '../types/pages';
-import {UsersListResultData} from '../types/pages/usersList';
-import {getTotalPages} from '../utils/common';
+import {AppMiddleware, AppState} from '../../types';
+import {Routes} from '../../types/common';
+import {getTotalPages} from '../../utils/common';
+import {ResultRender} from '../types';
+import {UsersListResultData} from './types';
 
 export const useUsersListPage = (
   state: AppState,

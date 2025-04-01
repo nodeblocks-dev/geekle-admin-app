@@ -1,8 +1,8 @@
-import {AppMiddleware, AppState} from '../types';
-import {Routes} from '../types/common';
-import {PageResult} from '../types/pages';
-import {LoginResultData} from '../types/pages/login';
-import {getErrorMessage} from '../utils/common';
+import {AppMiddleware, AppState} from '../../types';
+import {Routes} from '../../types/common';
+import {getErrorMessage} from '../../utils/common';
+import {PageResult} from '../types';
+import {LoginResultData} from './types';
 
 export const useLoginPage = (
   state: AppState,

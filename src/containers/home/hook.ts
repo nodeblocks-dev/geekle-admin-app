@@ -1,6 +1,6 @@
-import {AppMiddleware} from '../types';
-import {Routes} from '../types/common';
-import {ResultRedirect} from '../types/pages';
+import {AppMiddleware} from '../../types';
+import {Routes} from '../../types/common';
+import {ResultRedirect} from '../types';
 
 export const useHomePage = (middleware: AppMiddleware, routes: Routes): ResultRedirect => {
   const redirectUrl = middleware.isLoggedIn() ? routes.applications : routes.login;

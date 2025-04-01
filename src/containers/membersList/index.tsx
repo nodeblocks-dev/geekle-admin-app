@@ -1,7 +1,7 @@
 import {MembersList} from '../../components/MembersList';
-import {useMembersListPage} from '../../hooks/useMembersListPage';
 import {AppMiddleware, AppState} from '../../types';
 import {Routes} from '../../types/common';
+import {useMembersListPage} from './hook';
 
 export const MembersListPage = (
   state: AppState,

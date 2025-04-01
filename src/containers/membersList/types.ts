@@ -1,5 +1,5 @@
+import {Pagination} from '../../types/common';
 import {CustomUser} from '../../types/user';
-import {Pagination} from '../common';
 
 export type MembersListResultData = {
   members: CustomUser[];

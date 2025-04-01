@@ -1,7 +1,7 @@
 import {UserPage} from '../../components/UserPage';
-import {useUserShowPage} from '../../hooks/useUserShowPage';
 import {AppMiddleware, AppState} from '../../types';
 import {LoadingScreen} from '../../ui-kit/LoadingScreen';
+import {useUserShowPage} from './hook';
 
 export const UserShowPage = (
   state: AppState,

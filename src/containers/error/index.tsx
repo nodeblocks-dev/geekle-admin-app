@@ -1,5 +1,5 @@
 import {ErrorPage as ErrorPageComponent} from '../../components/Error';
-import {useErrorPage} from '../../hooks/useErrorPage';
+import {useErrorPage} from './hook';
 export const ErrorPage = () => {
   const {
     data: {isBlocked},

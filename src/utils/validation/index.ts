@@ -28,4 +28,8 @@ export class Validator<T> implements IValidator<T> {
 
     return errors.length === 0 ? {isValid: true} : {isValid: false, errors};
   }
+
+  addRule(rule: IValidatorRule<T>) {
+    this.rules.push(rule);
+  }
 }

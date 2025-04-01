@@ -47,33 +47,35 @@ export function UserPage({user, attributes, categories, onLock, onUnlock}: UserP
     if (!customFields?.years_experience) return '-';
 
     const yearsExp = customFields.years_experience;
-    const entries = Object.entries(yearsExp).map(([category, years]) => {
-      const categoryObj = categories.find(cat => cat.name === category);
-      const categoryName = categoryObj ? categoryObj.description : category;
+    const entries = Object.entries(yearsExp)
+      .filter(([, years]) => years !== null)
+      .map(([category, years]) => {
+        const categoryObj = categories.find(cat => cat.name === category);
+        const categoryName = categoryObj ? categoryObj.description : category;
 
-      let yearsText = '';
-      switch (years) {
-        case 'lt1':
-          yearsText = '1年';
-          break;
-        case '1-3':
-          yearsText = '1-3年';
-          break;
-        case '3-5':
-          yearsText = '3-5年';
-          break;
-        case '5-10':
-          yearsText = '5-10年';
-          break;
-        case 'gt10':
-          yearsText = '10年';
-          break;
-        default:
-          yearsText = years;
-      }
+        let yearsText = '';
+        switch (years) {
+          case 'lt1':
+            yearsText = '1年';
+            break;
+          case '1-3':
+            yearsText = '1-3年';
+            break;
+          case '3-5':
+            yearsText = '3-5年';
+            break;
+          case '5-10':
+            yearsText = '5-10年';
+            break;
+          case 'gt10':
+            yearsText = '10年';
+            break;
+          default:
+            yearsText = years;
+        }
 
-      return `${categoryName} (${yearsText})`;
-    });
+        return `${categoryName} (${yearsText})`;
+      });
 
     return entries.join('　、');
   }, [customFields?.years_experience, categories]);

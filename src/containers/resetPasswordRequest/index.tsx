@@ -1,7 +1,7 @@
 import {ResetPasswordPage} from '../../components/ResetPassword';
-import {useResetPasswordRequestPage} from '../../hooks/useResetPasswordRequestPage';
 import {AppMiddleware, AppState} from '../../types';
 import {Routes} from '../../types/common';
+import {useResetPasswordRequestPage} from './hook';
 
 export const ResetPasswordRequestPage = (
   state: AppState,

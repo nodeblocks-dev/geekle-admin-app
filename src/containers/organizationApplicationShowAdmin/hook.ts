@@ -1,8 +1,8 @@
-import {successMessages} from '../constants';
-import {AppMiddleware, AppState} from '../types';
-import {AuditStatus} from '../types/organization';
-import {ResultRender} from '../types/pages';
-import {OrganizationApplicationShowAdminResultData} from '../types/pages/organizationApplicationShowAdmin';
+import {successMessages} from '../../constants';
+import {AppMiddleware, AppState} from '../../types';
+import {AuditStatus} from '../../types/organization';
+import {ResultRender} from '../types';
+import {OrganizationApplicationShowAdminResultData} from './types';
 
 export const useOrganizationApplicationShowAdminPage = (
   state: AppState,

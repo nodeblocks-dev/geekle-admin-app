@@ -1,9 +1,10 @@
-import {errorMessages, successMessages} from '../constants';
-import {AppMiddleware, AppState} from '../types';
-import {ResultRender} from '../types/pages';
-import {UserSettingsResultData} from '../types/pages/userSettings';
-import {getErrorMessage} from '../utils/common';
-import {PasswordValidator} from '../utils/validation/passwordValidator';
+import {errorMessages, successMessages} from '../../constants';
+import {AppMiddleware, AppState} from '../../types';
+import {getErrorMessage} from '../../utils/common';
+import {PasswordValidator} from '../../utils/validation/passwordValidator';
+import {StringValidator} from '../../utils/validation/stringValidator';
+import {ResultRender} from '../types';
+import {UserSettingsResultData} from './types';
 
 export const useUserSettingsPage = (
   state: AppState,
@@ -45,6 +46,15 @@ export const useUserSettingsPage = (
   };
 
   const onPhoneChange = async (phone: string) => {
+    const phoneValidationResult = new StringValidator({
+      minLength: 6,
+      maxLength: 15,
+    }).validate(phone);
+    if (!phoneValidationResult.isValid) {
+      toast.error(phoneValidationResult.errors[0]);
+      return;
+    }
+
     const res = await middleware.onUpdateUser({
       phoneNumber: phone,
     });

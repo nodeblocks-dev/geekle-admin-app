@@ -1,4 +1,4 @@
-import {Button, Modal, Typography} from '@basaldev/blocks-frontend-framework';
+import {Button, Icon, Modal, Typography} from '@basaldev/blocks-frontend-framework';
 import {useState} from 'react';
 
 import cx from '../../utils/cx';
@@ -85,10 +85,7 @@ export const ApplicationStatusModal = ({
   return (
     <Modal
       displayModal={open !== undefined}
-      title={open === 'approval' ? `${companyName}の利用承認を確定しますか？` : `${companyName}の却下を確定しますか？`}
       contentFill="fill0"
-      titleIcon={open === 'approval' ? 'check_circle' : 'cancel'}
-      headerAlign="center"
       contentAlign="center"
       actionItems={[
         {
@@ -111,7 +108,17 @@ export const ApplicationStatusModal = ({
           },
         },
       ]}
-      size="M"
+      size="L"
+      contentTitle={
+        <div>
+          <Icon icon={open === 'approval' ? 'check_circle' : 'cancel'} color="primary" />
+          <Typography size="3XL" type="heading">
+            {open === 'approval'
+              ? `${companyName}の\n利用承認を確定しますか？`
+              : `${companyName}の\n却下を確定しますか？`}
+          </Typography>
+        </div>
+      }
       content={
         <div>
           <Typography>

@@ -1,7 +1,7 @@
 import {OrganizationsList} from '../../components/OrganizationsList';
-import {useOrganizationsListPage} from '../../hooks/useOrganizationsListPage';
 import {AppMiddleware, AppState} from '../../types';
 import {Routes} from '../../types/common';
+import {useOrganizationsListPage} from './hook';
 
 export const OrganizationsListPage = (state: AppState, middleware: AppMiddleware, routes: Routes) => {
   const {
