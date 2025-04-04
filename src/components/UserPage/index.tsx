@@ -4,6 +4,7 @@ import {ViewOrganization} from '@nodeblocks/frontend-view-organization-block';
 import {Attribute, Category} from '@nodeblocks/matching-app-domain/dist/types/catalog';
 import React, {useMemo} from 'react';
 
+import {compensationAmountValues, compensationTypeValues} from '../../constants';
 import {CustomUser, UserCustomFields} from '../../types/user';
 import {formatDate} from '../../utils/dateFormatter';
 import {HeaderBlock, UserPageFooter} from './blocks';
@@ -80,34 +81,18 @@ export function UserPage({user, attributes, categories, onLock, onUnlock}: UserP
     return entries.join('　、');
   }, [customFields?.years_experience, categories]);
 
-  // Format compensation type
   const formatCompensation = useMemo(() => {
     if (!customFields?.compensation_type || !customFields?.compensation_amount) return {amount: '-'};
 
-    switch (customFields.compensation_type) {
-      case 'hour':
-        return {
-          amount: `時 ${customFields?.compensation_amount}円`,
-          type: '時給',
-        };
-      case 'day':
-        return {
-          amount: `日 ${customFields?.compensation_amount}円`,
-          type: '日給',
-        };
-      case 'month':
-        return {
-          amount: `月 ${customFields?.compensation_amount}円`,
-          type: '月給',
-        };
-      case 'year':
-        return {
-          amount: `年 ${customFields?.compensation_amount}円`,
-          type: '年収',
-        };
-      default:
-        return {amount: `${customFields?.compensation_amount}円`, type: '-'};
-    }
+    const compensationType = compensationTypeValues?.find(type => type.value === customFields.compensation_type)?.label;
+    const compensationAmount = compensationAmountValues[
+      customFields.compensation_type as keyof typeof compensationAmountValues
+    ]?.find(amount => amount.value === customFields.compensation_amount)?.label;
+
+    return {
+      amount: compensationAmount,
+      type: compensationType,
+    };
   }, [customFields?.compensation_type, customFields?.compensation_amount]);
 
   const clientInfo = [
