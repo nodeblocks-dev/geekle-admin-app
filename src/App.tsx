@@ -184,7 +184,7 @@ function App() {
             />
 
             <main className={cx('main-container', invertNavBarPages.includes(state.currentPage) ? 'white' : 'gray')}>
-              {state.isLoading && <LoadingScreen />}
+              {(state.isLoading || state.currentPage === 'launch_screen') && <LoadingScreen />}
               {Page}
             </main>
           </React.Fragment>
