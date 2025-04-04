@@ -55,3 +55,25 @@ export const HeaderBlock = ({
     </div>
   );
 };
+
+export const ImageBlock = ({imageUrl}: {imageUrl: string}) => {
+  return (
+    <div className="product-image-block">
+      <Typography weight="bold" size="S" color="low-emphasis">
+        イメージ画像
+      </Typography>
+      <img src={imageUrl} alt="product" />
+    </div>
+  );
+};
+
+export const LogoBlock = ({logoUrl}: {logoUrl: string}) => {
+  return (
+    <div className="product-logo-block">
+      <Typography weight="bold" size="S" color="low-emphasis">
+        ロゴ
+      </Typography>
+      <img src={logoUrl} alt="product" />
+    </div>
+  );
+};

@@ -3,12 +3,12 @@ import './styles.css';
 import {ViewOrganization} from '@nodeblocks/frontend-view-organization-block';
 import React from 'react';
 
-import {statuses} from '../../constants';
+import {NoImageUrl, statuses} from '../../constants';
 import {organizationDemandUrl} from '../../routes';
 import {CustomOrganization} from '../../types/organization';
 import {formatDateWithKangi} from '../../utils/dateFormatter';
 import {formatCapitalRange} from '../../utils/organizationFormatter';
-import {HeaderBlock} from './blocks';
+import {HeaderBlock, ImageBlock, LogoBlock} from './blocks';
 
 export type OrganizationPageProps = {
   organization: CustomOrganization;
@@ -86,7 +86,11 @@ export function OrganizationPage({organization}: OrganizationPageProps) {
           approvalDate={organization.customFields?.application_approval_date || ''}
           onViewOrganization={onViewOrganization}
         />
-        <ViewOrganization gap="6XS" blockOrder={['corporateInformation']} defaultTagIcon={'hide_source'}>
+        <ViewOrganization
+          gap="6XS"
+          blockOrder={['companyBanner', 'companyLogo', 'corporateInformation']}
+          defaultTagIcon={'hide_source'}
+        >
           {({defaultBlocks, blockOrder}) => {
             //todo: fix type
             // eslint-disable-next-line @typescript-eslint/ban-ts-comment
@@ -108,6 +112,8 @@ export function OrganizationPage({organization}: OrganizationPageProps) {
               blocks: {
                 ...defaultBlocks,
                 corporateInformation: corporateInformation,
+                companyBanner: <ImageBlock imageUrl={organization.pictureUrl || NoImageUrl} />,
+                companyLogo: <LogoBlock logoUrl={organization.logoImageUri || NoImageUrl} />,
               },
               blockOrder: blockOrder,
             };
