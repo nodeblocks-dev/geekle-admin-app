@@ -24,7 +24,7 @@ export const useAcceptInvitationPage = (
   }
 
   const searchParams = new URLSearchParams(window.location.search);
-  const email = searchParams.get('email') || '';
+  const email = (searchParams.get('email') || '').replace(' ', '+');
 
   const onAcceptInvitation = async (name: string, password: string, repeatPassword: string) => {
     if (!name || !password || !repeatPassword) {
