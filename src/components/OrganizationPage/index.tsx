@@ -3,7 +3,7 @@ import './styles.css';
 import {ViewOrganization} from '@nodeblocks/frontend-view-organization-block';
 import React from 'react';
 
-import {NoImageUrl, statuses} from '../../constants';
+import {NoIconUrl, NoImageUrl, statuses} from '../../constants';
 import {organizationDemandUrl} from '../../routes';
 import {CustomOrganization} from '../../types/organization';
 import {formatDateWithKangi} from '../../utils/dateFormatter';
@@ -112,8 +112,8 @@ export function OrganizationPage({organization}: OrganizationPageProps) {
               blocks: {
                 ...defaultBlocks,
                 corporateInformation: corporateInformation,
-                companyBanner: <ImageBlock imageUrl={organization.pictureUrl || NoImageUrl} />,
-                companyLogo: <LogoBlock logoUrl={organization.logoImageUri || NoImageUrl} />,
+                companyBanner: <ImageBlock imageUrl={organization.logoImageUri || NoImageUrl} />,
+                companyLogo: <LogoBlock logoUrl={organization.iconImageUri || NoIconUrl} />,
               },
               blockOrder: blockOrder,
             };
