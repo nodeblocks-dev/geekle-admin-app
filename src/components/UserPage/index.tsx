@@ -124,7 +124,7 @@ export function UserPage({user, attributes, categories, onLock, onUnlock}: UserP
       value: user.phoneNumber || '-',
     },
     {
-      key: '職種',
+      key: '職歴',
       value: formatYearsExperience,
     },
     {
