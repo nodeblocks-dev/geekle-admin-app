@@ -1,7 +1,9 @@
+import NoIcon from '../assets/no_icon.png';
 import NoImage from '../assets/no_image.png';
 import {AuditStatus} from '../types/organization';
 
 export const NoImageUrl = NoImage;
+export const NoIconUrl = NoIcon;
 
 export const links = {
   stripe: 'https://dashboard.stripe.com/login',
