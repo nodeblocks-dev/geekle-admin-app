@@ -16,7 +16,8 @@ export const useUserSettingsPage = (
     return {
       type: 'render',
       data: {
-        user,
+        // TODO: Remove `|| undefined` if ` | null` is removed from AppState.user type.
+        user: user || undefined,
         onNameChange: async () => {},
         onEmailChange: async () => {},
         onPhoneChange: async () => {},
