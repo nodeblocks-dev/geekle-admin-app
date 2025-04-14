@@ -26,10 +26,12 @@ export const useResetPasswordSubmitPage = (
       password,
       token: state.resetPasswordToken,
     });
-    if (res) {
+    if (res.ok) {
       middleware.redirect(routes.resetPasswordSuccess);
     } else {
-      toast.error(getErrorMessage(state.errors));
+      // @ts-expect-error backend returns wrong type
+      // TODO: fix this after the error is fixed
+      toast.error(getErrorMessage([res.error.response.data]));
     }
   };
 
