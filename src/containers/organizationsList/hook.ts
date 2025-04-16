@@ -1,5 +1,5 @@
-import {AppMiddleware, AppState} from '../../types';
-import {Routes} from '../../types/common';
+import {routes} from '../../routes';
+import {AppMiddleware, AppState} from '../../types/common';
 import {getTotalPages} from '../../utils/common';
 import {ResultRender} from '../types';
 import {OrganizationListResultData} from './types';
@@ -7,7 +7,6 @@ import {OrganizationListResultData} from './types';
 export const useOrganizationsListPage = (
   state: AppState,
   middleware: AppMiddleware,
-  routes: Routes,
 ): ResultRender<OrganizationListResultData> => {
   const searchParams = new URLSearchParams(window.location.search);
   const page = searchParams.get('page') ? Number(searchParams.get('page')) : 1;

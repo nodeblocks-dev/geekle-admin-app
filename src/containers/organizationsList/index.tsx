@@ -1,12 +1,16 @@
 import {OrganizationsList} from '../../components/OrganizationsList';
-import {AppMiddleware, AppState} from '../../types';
-import {Routes} from '../../types/common';
+import {AppMiddleware, AppState} from '../../types/common';
 import {useOrganizationsListPage} from './hook';
 
-export const OrganizationsListPage = (state: AppState, middleware: AppMiddleware, routes: Routes) => {
+export type OrganizationsListPageProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+};
+
+export const OrganizationsListPage = ({state, middleware}: OrganizationsListPageProps) => {
   const {
     data: {organizations, isMenuOpen, onMenuOpen, onRowClick, onActionClick, pagination, isLoading},
-  } = useOrganizationsListPage(state, middleware, routes);
+  } = useOrganizationsListPage(state, middleware);
   return (
     <OrganizationsList
       isLoading={isLoading}

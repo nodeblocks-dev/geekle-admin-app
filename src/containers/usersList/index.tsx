@@ -1,12 +1,16 @@
 import {UsersList} from '../../components/UsersList';
-import {AppMiddleware, AppState} from '../../types';
-import {Routes} from '../../types/common';
+import {AppMiddleware, AppState} from '../../types/common';
 import {useUsersListPage} from './hook';
 
-export const UsersListPage = (state: AppState, middleware: AppMiddleware, routes: Routes) => {
+export type UsersListPageProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+};
+
+export const UsersListPage = ({state, middleware}: UsersListPageProps) => {
   const {
     data: {members, isMenuOpen, onMenuOpen, onRedirect, pagination},
-  } = useUsersListPage(state, middleware, routes);
+  } = useUsersListPage(state, middleware);
   return (
     <UsersList
       members={members}

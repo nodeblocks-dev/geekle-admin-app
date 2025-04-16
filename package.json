@@ -13,7 +13,7 @@
     "lint:fix": "eslint --fix ."
   },
   "dependencies": {
-    "@basaldev/blocks-frontend-framework": "^3.0.0-rc.9",
+    "@basaldev/blocks-frontend-framework": "^3.0.3",
     "@basaldev/blocks-frontend-sdk": "^1.5.0-rc.0",
     "@nodeblocks/frontend-create-organization-block": "latest",
     "@nodeblocks/frontend-error-block": "latest",

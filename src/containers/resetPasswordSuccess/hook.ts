@@ -1,11 +1,10 @@
-import {AppMiddleware} from '../../types';
-import {Routes} from '../../types/common';
+import {routes} from '../../routes';
+import {AppMiddleware} from '../../types/common';
 import {ResultRender} from '../types';
 import {ResetPasswordSuccessResultData} from './types';
 
 export const useResetPasswordSuccessPage = (
   middleware: AppMiddleware,
-  routes: Routes,
 ): ResultRender<ResetPasswordSuccessResultData> => {
   const onRedirect = () => {
     middleware.redirect(routes.login);

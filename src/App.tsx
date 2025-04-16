@@ -7,6 +7,7 @@ import {pageSize} from './constants';
 import {serviceEndpoints} from './constants/env';
 import {
   AcceptInvitationPage,
+  Effects,
   ErrorPage,
   HomePage,
   LoginPage,
@@ -68,63 +69,65 @@ function App() {
 
         switch (state.currentPage) {
           case 'home': {
-            HomePage(middleware, routes);
+            Page = <HomePage middleware={middleware} />;
             break;
           }
           case 'login': {
-            Page = LoginPage(state, middleware, routes);
+            Page = <LoginPage state={state} middleware={middleware} />;
             break;
           }
           case 'accept_invitation': {
-            Page = AcceptInvitationPage(state, middleware, routes, updateState, toast);
+            Page = (
+              <AcceptInvitationPage state={state} middleware={middleware} updateState={updateState} toast={toast} />
+            );
             break;
           }
           case 'reset_password_request': {
-            Page = ResetPasswordRequestPage(state, middleware, routes, toast);
+            Page = <ResetPasswordRequestPage state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'reset_password_submit': {
-            Page = ResetPasswordSubmitPage(state, middleware, routes, toast);
+            Page = <ResetPasswordSubmitPage state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'reset_password_success': {
-            Page = ResetPasswordSuccessPage(middleware, routes);
+            Page = <ResetPasswordSuccessPage middleware={middleware} />;
             break;
           }
           case 'organization_applications_list': {
-            Page = OrganizationApplicationsListPage(state, middleware, routes);
+            Page = <OrganizationApplicationsListPage state={state} middleware={middleware} />;
             break;
           }
           case 'organization_application_show_admin': {
-            Page = OrganizationApplicationShowAdminPage(state, middleware, toast);
+            Page = <OrganizationApplicationShowAdminPage state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'organization_list': {
-            Page = OrganizationsListPage(state, middleware, routes);
+            Page = <OrganizationsListPage state={state} middleware={middleware} />;
             break;
           }
           case 'organization_show_admin': {
-            Page = OrganizationShowAdminPage(state);
+            Page = <OrganizationShowAdminPage state={state} />;
             break;
           }
           case 'members_list': {
-            Page = MembersListPage(state, middleware, routes, updateState, toast);
+            Page = <MembersListPage state={state} middleware={middleware} updateState={updateState} toast={toast} />;
             break;
           }
           case 'users_list': {
-            Page = UsersListPage(state, middleware, routes);
+            Page = <UsersListPage state={state} middleware={middleware} />;
             break;
           }
           case 'user_show': {
-            Page = UserShowPage(state, middleware, updateState, toast);
+            Page = <UserShowPage state={state} middleware={middleware} updateState={updateState} toast={toast} />;
             break;
           }
           case 'user_settings': {
-            Page = UserSettingsPage(state, middleware, toast);
+            Page = <UserSettingsPage state={state} middleware={middleware} toast={toast} />;
             break;
           }
           default: {
-            Page = ErrorPage();
+            Page = <ErrorPage state={state} />;
             break;
           }
         }
@@ -158,6 +161,7 @@ function App() {
         return (
           <React.Fragment>
             <ClearErrors currentPage={state.currentPage} onClear={onClearErrors} />
+            {window && <Effects state={state} middleware={middleware} />}
             <ToastContainer
               position="top-center"
               autoClose={3000}
@@ -182,7 +186,6 @@ function App() {
               name={state.loggedInUser?.name}
               title={title}
             />
-
             <main className={cx('main-container', invertNavBarPages.includes(state.currentPage) ? 'white' : 'gray')}>
               {(state.isLoading || state.currentPage === 'launch_screen') && <LoadingScreen />}
               {Page}

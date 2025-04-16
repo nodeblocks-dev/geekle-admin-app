@@ -1,14 +1,10 @@
-import {AppMiddleware, AppState} from '../../types';
-import {Routes} from '../../types/common';
+import {routes} from '../../routes';
+import {AppMiddleware, AppState} from '../../types/common';
 import {getTotalPages} from '../../utils/common';
 import {ResultRender} from '../types';
 import {UsersListResultData} from './types';
 
-export const useUsersListPage = (
-  state: AppState,
-  middleware: AppMiddleware,
-  routes: Routes,
-): ResultRender<UsersListResultData> => {
+export const useUsersListPage = (state: AppState, middleware: AppMiddleware): ResultRender<UsersListResultData> => {
   const searchParams = new URLSearchParams(window.location.search);
   const page = searchParams.get('page') ? Number(searchParams.get('page')) : 1;
 

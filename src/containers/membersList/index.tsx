@@ -1,18 +1,18 @@
 import {MembersList} from '../../components/MembersList';
-import {AppMiddleware, AppState} from '../../types';
-import {Routes} from '../../types/common';
+import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
 import {useMembersListPage} from './hook';
 
-export const MembersListPage = (
-  state: AppState,
-  middleware: AppMiddleware,
-  routes: Routes,
-  updateState: (key: keyof AppState, value: AppState[typeof key]) => void,
-  toast: {success: (message: string) => void; error: (message: string) => void},
-) => {
+export type MembersListPageProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+  updateState: UpdateState;
+  toast: Toast;
+};
+
+export const MembersListPage = ({state, middleware, updateState, toast}: MembersListPageProps) => {
   const {
     data: {members, isMenuOpen, onMenuOpen, onInvite, onLock, onUnlock, pagination, userId},
-  } = useMembersListPage(state, middleware, routes, updateState, toast);
+  } = useMembersListPage(state, middleware, updateState, toast);
 
   return (
     <MembersList

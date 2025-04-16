@@ -64,6 +64,7 @@ export const validationErrors = {
 export const pageSize = {
   ordersList: 20,
   organizationApplicationList: 20,
+  organizationProducts: 20,
   organizationList: 20,
   productFilteredList: 20,
   topicMessagesList: 20,

@@ -1,8 +1,12 @@
-import {AppMiddleware} from '../../types';
-import {Routes} from '../../types/common';
+import {AppMiddleware} from '../../types/common';
 import {useHomePage} from './hook';
 
-export const HomePage = (middleware: AppMiddleware, routes: Routes) => {
-  const homePage = useHomePage(middleware, routes);
+export type HomePageProps = {
+  middleware: AppMiddleware;
+};
+
+export const HomePage = ({middleware}: HomePageProps) => {
+  const homePage = useHomePage(middleware);
   middleware.redirect(homePage.url);
+  return null;
 };

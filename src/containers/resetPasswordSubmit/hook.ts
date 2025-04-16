@@ -1,6 +1,6 @@
 import {errorMessages} from '../../constants';
-import {AppMiddleware, AppState} from '../../types';
-import {Routes} from '../../types/common';
+import {routes} from '../../routes';
+import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
 import {PasswordValidator} from '../../utils/validation/passwordValidator';
 import {ResultRender} from '../types';
@@ -9,8 +9,7 @@ import {ResetPasswordSubmitResultData} from './types';
 export const useResetPasswordSubmitPage = (
   state: AppState,
   middleware: AppMiddleware,
-  routes: Routes,
-  toast: {error: (message: string) => void},
+  toast: Toast,
 ): ResultRender<ResetPasswordSubmitResultData> => {
   const onSubmitResetPassword = async (password: string, repeatPassword: string) => {
     if (!password || !repeatPassword) {

@@ -1,4 +1,4 @@
-import {AppState} from '../../types';
+import { AppState } from '../../types/common';
 import {ResultRender} from '../types';
 import {OrganizationShowAdminResultData} from './types';
 

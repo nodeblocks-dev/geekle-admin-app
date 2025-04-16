@@ -3,6 +3,7 @@ import {serviceEndpoints} from './constants/env';
 export const routes = {
   home: '/',
   login: '/login',
+  errorPage: (status: 'blocked' | 'unexpected' | 'notFound') => `/not-found?${status}=true`,
   resetPasswordRequest: '/reset-password-request',
   resetPasswordSuccess: '/reset-password-success',
   applications: '/applications',

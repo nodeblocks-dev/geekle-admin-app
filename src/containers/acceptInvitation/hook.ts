@@ -1,6 +1,6 @@
 import {errorMessages, successMessages} from '../../constants';
-import {AppMiddleware, AppState} from '../../types';
-import {Routes} from '../../types/common';
+import {routes} from '../../routes';
+import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
 import {PageResult} from '../types';
 import {AcceptInvitationResultData} from './types';
@@ -8,9 +8,8 @@ import {AcceptInvitationResultData} from './types';
 export const useAcceptInvitationPage = (
   state: AppState,
   middleware: AppMiddleware,
-  routes: Routes,
-  updateState: (key: keyof AppState, value: AppState[typeof key]) => void,
-  toast: {success: (message: string) => void; error: (message: string) => void},
+  updateState: UpdateState,
+  toast: Toast,
 ): PageResult<AcceptInvitationResultData> => {
   const path = window.location.pathname?.split('/');
   const token = path[path.length - 1];

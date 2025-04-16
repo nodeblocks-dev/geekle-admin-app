@@ -1,16 +1,16 @@
 import {ResetPasswordPage} from '../../components/ResetPassword';
-import {AppMiddleware, AppState} from '../../types';
-import {Routes} from '../../types/common';
+import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {useResetPasswordRequestPage} from './hook';
 
-export const ResetPasswordRequestPage = (
-  state: AppState,
-  middleware: AppMiddleware,
-  routes: Routes,
-  toast: {success: (message: string) => void; error: (message: string) => void},
-) => {
+export type ResetPasswordRequestPageProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+  toast: Toast;
+};
+
+export const ResetPasswordRequestPage = ({state, middleware, toast}: ResetPasswordRequestPageProps) => {
   const {
     data: {onResetPassword},
-  } = useResetPasswordRequestPage(state, middleware, routes, toast);
+  } = useResetPasswordRequestPage(state, middleware, toast);
   return <ResetPasswordPage onResetPassword={onResetPassword} />;
 };

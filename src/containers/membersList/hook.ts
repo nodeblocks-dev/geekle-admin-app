@@ -1,17 +1,16 @@
 import {successMessages} from '../../constants';
-import {AppMiddleware, AppState} from '../../types';
-import {Routes} from '../../types/common';
-import {getTotalPages} from '../../utils/common';
+import {routes} from '../../routes';
+import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
+import {getTotalPages} from '../../utils/common';
 import {ResultRender} from '../types';
 import {MembersListResultData} from './types';
 
 export const useMembersListPage = (
   state: AppState,
   middleware: AppMiddleware,
-  routes: Routes,
-  updateState: (key: keyof AppState, value: AppState[typeof key]) => void,
-  toast: {success: (message: string) => void; error: (message: string) => void},
+  updateState: UpdateState,
+  toast: Toast,
 ): ResultRender<MembersListResultData> => {
   const searchParams = new URLSearchParams(window.location.search);
   const page = searchParams.get('page') ? Number(searchParams.get('page')) : 1;

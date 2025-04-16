@@ -1,10 +1,14 @@
 import {SigninPage} from '../../components/Signin';
-import {AppMiddleware, AppState} from '../../types';
-import {Routes} from '../../types/common';
+import {AppMiddleware, AppState} from '../../types/common';
 import {useLoginPage} from './hook';
 
-export const LoginPage = (state: AppState, middleware: AppMiddleware, routes: Routes) => {
-  const loginPage = useLoginPage(state, middleware, routes);
+export type LoginPageProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+};
+
+export const LoginPage = ({state, middleware}: LoginPageProps) => {
+  const loginPage = useLoginPage(state, middleware);
 
   if (loginPage.type === 'render') {
     const {error, isLoading, onLogin, intendedUrl} = loginPage.data;
@@ -12,4 +16,5 @@ export const LoginPage = (state: AppState, middleware: AppMiddleware, routes: Ro
   }
 
   middleware.redirect(loginPage.url);
+  return null;
 };

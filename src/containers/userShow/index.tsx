@@ -1,14 +1,16 @@
 import {UserPage} from '../../components/UserPage';
-import {AppMiddleware, AppState} from '../../types';
+import {AppMiddleware, AppState} from '../../types/common';
 import {LoadingScreen} from '../../ui-kit/LoadingScreen';
 import {useUserShowPage} from './hook';
 
-export const UserShowPage = (
-  state: AppState,
-  middleware: AppMiddleware,
-  updateState: (key: keyof AppState, value: AppState[typeof key]) => void,
-  toast: {success: (message: string) => void; error: (message: string) => void},
-) => {
+export type UserShowPageProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+  updateState: (key: keyof AppState, value: AppState[typeof key]) => void;
+  toast: {success: (message: string) => void; error: (message: string) => void};
+};
+
+export const UserShowPage = ({state, middleware, updateState, toast}: UserShowPageProps) => {
   const {
     data: {user, attributes, categories, onLock, onUnlock},
   } = useUserShowPage(state, middleware, updateState, toast);

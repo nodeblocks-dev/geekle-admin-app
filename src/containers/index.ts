@@ -1,4 +1,5 @@
 export {AcceptInvitationPage} from './acceptInvitation';
+export {Effects} from './effects';
 export {ErrorPage} from './error';
 export {HomePage} from './home';
 export {LoginPage} from './login';
