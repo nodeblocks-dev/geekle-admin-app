@@ -2,7 +2,6 @@ import {MatchingAppDomain as BaseMatchingAppDomain} from '@nodeblocks/matching-a
 import React from 'react';
 import {toast, ToastContainer} from 'react-toastify';
 
-import {ClearErrors} from './components/ClearErrors';
 import {pageSize} from './constants';
 import {serviceEndpoints} from './constants/env';
 import {
@@ -154,14 +153,9 @@ function App() {
           await middleware.onActionLogout();
         };
 
-        const onClearErrors = () => {
-          updateState('errors', []);
-        };
-
         return (
           <React.Fragment>
-            <ClearErrors currentPage={state.currentPage} onClear={onClearErrors} />
-            {window && <Effects state={state} middleware={middleware} />}
+            {window && <Effects state={state} toast={toast} middleware={middleware} updateState={updateState} />}
             <ToastContainer
               position="top-center"
               autoClose={3000}

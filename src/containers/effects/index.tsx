@@ -1,11 +1,14 @@
-import {useEffect} from 'react';
+import {useEffect, useRef, useState} from 'react';
 
+import {successMessages} from '../../constants';
 import {routes} from '../../routes';
-import {AppMiddleware, AppState} from '../../types/common';
+import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
 
 type EffectsProps = {
   state: AppState;
   middleware: AppMiddleware;
+  updateState: UpdateState;
+  toast: Toast;
 };
 
 const ignoreErrosPaths = [
@@ -17,11 +20,30 @@ const ignoreErrosPaths = [
   'user_settings',
 ];
 
-export function Effects({state, middleware}: EffectsProps) {
+export function Effects({state, middleware, updateState, toast}: EffectsProps) {
+  const [page, setPage] = useState(state.currentPage);
+  const updateStateRef = useRef(updateState);
+  const success = toast.success;
   const errors = state.errors;
 
   useEffect(() => {
-    if (errors.length > 0 && !ignoreErrosPaths.includes(state.currentPage)) {
+    const path = window?.location?.pathname || '';
+    if (path.includes('settings/verify-change-email-success')) {
+      success(successMessages.VERIFY_EMAIL_SUCCESS);
+    }
+  }, [success]);
+
+  useEffect(() => {
+    if (errors?.length) {
+      updateStateRef.current('errors', []);
+    }
+    if (!errors?.length) {
+      setPage(state.currentPage);
+    }
+  }, [state.currentPage, errors]);
+
+  useEffect(() => {
+    if (errors.length > 0 && !ignoreErrosPaths.includes(page)) {
       //todo: fix type error
       //@ts-expect-error bad response typing
       const notFoundError = errors.find(({error}) => error?.response?.data?.code?.toLowerCase() === 'not_found');
@@ -33,7 +55,7 @@ export function Effects({state, middleware}: EffectsProps) {
         middleware.redirect(routes.errorPage('unexpected'));
       }
     }
-  }, [errors, middleware, state.currentPage]);
+  }, [errors, middleware, page]);
 
   return <></>;
 }
