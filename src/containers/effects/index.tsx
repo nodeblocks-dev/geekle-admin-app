@@ -34,13 +34,13 @@ export function Effects({state, middleware, updateState, toast}: EffectsProps) {
   }, [success]);
 
   useEffect(() => {
-    if (errors?.length) {
+    if (errors?.length && state.currentPage !== page) {
       updateStateRef.current('errors', []);
     }
-    if (!errors?.length) {
+    if (!errors?.length && state.currentPage !== page) {
       setPage(state.currentPage);
     }
-  }, [state.currentPage, errors]);
+  }, [state.currentPage, errors, page]);
 
   useEffect(() => {
     if (errors.length > 0 && !ignoreErrosPaths.includes(page)) {
