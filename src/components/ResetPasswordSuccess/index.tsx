@@ -14,7 +14,7 @@ export const ResetPasswordSuccessPage = ({onRedirect}: ResetPasswordSuccessPageP
         パスワードの再設定が完了しました
       </Typography>
       <Button width="full" fill="fill" onClick={onRedirect}>
-        求人一覧に戻る
+        ログイン画面に戻る
       </Button>
     </div>
   );
