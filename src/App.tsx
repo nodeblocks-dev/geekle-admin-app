@@ -149,8 +149,12 @@ function App() {
           middleware.redirect(route);
         };
 
-        const onLogout = async () => {
+        const onLogOut = async () => {
           await middleware.onActionLogout();
+          middleware.redirect(routes.logout);
+          updateState('loggedInUser', undefined);
+          updateState('sessionState', undefined);
+          updateState('pagination', undefined);
         };
 
         return (
@@ -174,7 +178,7 @@ function App() {
             <Navbar
               onBack={onBack}
               onRedirect={middleware.redirect}
-              onLogout={onLogout}
+              onLogout={onLogOut}
               onSuccessLogout={middleware.onSuccessLogout}
               email={state.loggedInUser?.email}
               name={state.loggedInUser?.name}
