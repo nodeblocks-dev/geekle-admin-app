@@ -1,16 +1,15 @@
 import {SignupPage} from '../../components/Signup';
-import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
+import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {useAcceptInvitationPage} from './hook';
 
 export type AcceptInvitationPageProps = {
   state: AppState;
   middleware: AppMiddleware;
-  updateState: UpdateState;
   toast: Toast;
 };
 
-export const AcceptInvitationPage = ({state, middleware, updateState, toast}: AcceptInvitationPageProps) => {
-  const acceptInvitationPage = useAcceptInvitationPage(state, middleware, updateState, toast);
+export const AcceptInvitationPage = ({state, middleware, toast}: AcceptInvitationPageProps) => {
+  const acceptInvitationPage = useAcceptInvitationPage(state, middleware, toast);
 
   if (acceptInvitationPage.type === 'render') {
     const {email, onAcceptInvitation, hasError, error} = acceptInvitationPage.data;

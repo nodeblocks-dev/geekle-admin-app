@@ -76,9 +76,7 @@ function App() {
             break;
           }
           case 'accept_invitation': {
-            Page = (
-              <AcceptInvitationPage state={state} middleware={middleware} updateState={updateState} toast={toast} />
-            );
+            Page = <AcceptInvitationPage state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'reset_password_request': {
