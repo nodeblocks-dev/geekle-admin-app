@@ -50,6 +50,7 @@ export const useUserSettingsPage = (
     const phoneValidationResult = new StringValidator({
       minLength: 6,
       maxLength: 15,
+      regex: /^(0[789]0-?\d{4}-?\d{4}|0[1-9]\d{0,3}-?\d{2,4}-?\d{4}|\+81-?\d{1,4}-?\d{2,4}-?\d{4})$/,
     }).validate(phone);
     if (!phoneValidationResult.isValid) {
       toast.error(phoneValidationResult.errors[0]);
