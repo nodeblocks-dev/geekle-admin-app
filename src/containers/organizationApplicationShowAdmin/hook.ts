@@ -1,5 +1,5 @@
 import {successMessages} from '../../constants';
-import { AppMiddleware, AppState } from '../../types/common';
+import {AppMiddleware, AppState} from '../../types/common';
 import {AuditStatus} from '../../types/organization';
 import {ResultRender} from '../types';
 import {OrganizationApplicationShowAdminResultData} from './types';
