@@ -15,12 +15,6 @@ export const useAcceptInvitationPage = (
   const token = path[path.length - 1];
   const invitationId = path[path.length - 2];
 
-  if (!token || !invitationId) {
-    return {
-      type: 'redirect',
-      url: routes.notFound,
-    };
-  }
 
   const searchParams = new URLSearchParams(window.location.search);
   const email = (searchParams.get('email') || '').replace(' ', '+');
