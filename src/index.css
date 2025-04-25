@@ -40,8 +40,8 @@ aside {
 }
 
 
-.text-bold-700 {
-    font-weight: 700 !important;
+#root .text-bold-700 {
+    font-weight: 700;
 }
 
 .nbb-navbar {

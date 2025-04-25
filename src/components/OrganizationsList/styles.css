@@ -15,8 +15,8 @@
     min-height: calc(100vh - var(--navbar-height));
 }
 
-.organization-list-custom-button {
-    border-bottom: 1px solid var(--color-border-low-emphasis) !important;
+#root .organization-list-custom-button {
+    border-bottom: 1px solid var(--color-border-low-emphasis);
     display: flex;
     justify-content: center;
     align-items: center;
