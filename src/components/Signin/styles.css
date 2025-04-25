@@ -9,6 +9,6 @@
     text-align: center;
 }
 
-.nbb-signin-title {
-    font-size: 25px !important;
+#root .nbb-signin-title {
+    font-size: 25px;
 }

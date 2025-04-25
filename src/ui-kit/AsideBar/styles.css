@@ -4,8 +4,8 @@
     }
  }
 
- .nbb-side-navigation {
-    z-index: 9 !important;
+ #root .nbb-side-navigation {
+    z-index: 9;
  }
  
  .nbb-side-navigation > .element-container {

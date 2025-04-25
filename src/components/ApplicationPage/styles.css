@@ -26,13 +26,13 @@
         background-color: var(--color-surface-secondary);
     }
 
-    .application-page-container {
+    #root .application-page-container {
         width: 920px;
         padding-bottom: 100px;
 
         .nbb-view-organization {
             span {
-                white-space: pre-wrap !important;
+                white-space: pre-wrap;
             }
         }
     }
@@ -41,16 +41,16 @@
         padding-left: 24px;
     }
 
-    .nbb-corp-tag {
-        font-size: 14px !important;
+    #root .nbb-corp-tag {
+        font-size: 14px;
     }
 
-    .nbb-corp-value {
-        font-size: 14px !important;
+    #root .nbb-corp-value {
+        font-size: 14px;
     }
 
-    .nbb-descriptionn-detail-title {
-        font-size: 18px !important;
+    #root .nbb-descriptionn-detail-title {
+        font-size: 18px;
     }
 
     .application-page-footer {

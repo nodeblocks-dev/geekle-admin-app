@@ -13,8 +13,8 @@
   width: 100%;
 }
 
-.nbb-signup-title {
-    font-size: 25px !important;
+#root .nbb-signup-title {
+    font-size: 25px;
 }
 
 .signup-password-fields {
