@@ -40,6 +40,10 @@ export const Navbar = ({
     onSuccessLogout(routes.login);
   };
 
+  const handleMainPage = () => {
+    onRedirect(routes.home);
+  };
+
   useEffect(() => {
     //todo: we need to fix menu component to close when clicking outside of the avatar and menu
     const handleClickOutside = (event: MouseEvent) => {
@@ -64,9 +68,11 @@ export const Navbar = ({
             <span className="material-symbols-outlined">arrow_back</span>
           </div>
         ) : (
-          <Typography className="text-bold-700" color="brand" type="heading" size="3XL">
-            Geekle
-          </Typography>
+          <div className="nav-logo-container" onClick={handleMainPage}>
+            <Typography className="text-bold-700" color="brand" type="heading" size="3XL">
+              Geekle
+            </Typography>
+          </div>
         )}
       </NavbarBlock.Left>
       {title && (

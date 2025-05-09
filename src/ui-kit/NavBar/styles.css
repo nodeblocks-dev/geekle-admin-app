@@ -1,7 +1,13 @@
-.nav-user-avatar {
-    cursor: pointer;
-}
-
-.nav-back-button {
-    cursor: pointer;
+#root .nbb-navbar {
+    .nav-user-avatar {
+        cursor: pointer;
+    }
+    
+    .nav-back-button {
+        cursor: pointer;
+    }
+    
+    .nav-logo-container {
+        cursor: pointer;
+    }
 }
