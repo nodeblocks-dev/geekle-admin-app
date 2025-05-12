@@ -4,15 +4,13 @@ export const formatCapitalRange = (value?: CapitalRange): string => {
   if (!value) return '-';
   switch (value) {
     case 'lt1000000':
-      return '100万未満';
-    case '1000000-3000000':
-      return '100万〜300万';
-    case '3000000-5000000':
-      return '300万〜500万';
-    case '5000000-10000000':
-      return '500万〜1,000万';
-    case 'gt10000000':
-      return '1,000万以上';
+      return '100万円以下';
+    case '1000000-9990000':
+      return '100万円 - 999万円';
+    case '10000000-99900000':
+      return '1000万円 - 9999万円';
+    case 'gt100000000':
+      return '1億円以上';
     default:
       return value;
   }
