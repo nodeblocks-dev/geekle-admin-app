@@ -1,9 +1,8 @@
 import {useState} from 'react';
 
-import {successMessages} from '../../constants';
+import {errorMessages, successMessages} from '../../constants';
 import {AppMiddleware, AppState} from '../../types/common';
 import {CustomUser} from '../../types/user';
-import {getErrorMessage} from '../../utils/common';
 import {PasswordValidator} from '../../utils/validation/passwordValidator';
 import {StringValidator} from '../../utils/validation/stringValidator';
 import {ResultRender} from '../types';
@@ -73,7 +72,7 @@ export const useUserSettingsPage = (
     if (res.ok) {
       toast.success(successMessages.NAME_CHANGED);
     } else {
-      toast.error(getErrorMessage(res.error));
+      toast.error(errorMessages.ERROR_NAME_CHANGE);
     }
   };
 
@@ -82,7 +81,7 @@ export const useUserSettingsPage = (
     if (res.ok) {
       toast.success(successMessages.EMAIL_CHANGED);
     } else {
-      toast.error(getErrorMessage(res.error));
+      toast.error(errorMessages.ERROR_EMAIL_CHANGE);
     }
   };
 
@@ -103,7 +102,7 @@ export const useUserSettingsPage = (
     if (res.ok) {
       toast.success(successMessages.PHONE_CHANGED);
     } else {
-      toast.error(getErrorMessage(res.error));
+      toast.error(errorMessages.ERROR_PHONE_CHANGE);
     }
   };
 
@@ -122,7 +121,7 @@ export const useUserSettingsPage = (
     if (res.ok) {
       toast.success(successMessages.PASSWORD_CHANGED);
     } else {
-      toast.error(getErrorMessage(res.error));
+      toast.error(errorMessages.ERROR_PASSWORD_CHANGE);
     }
   };
 

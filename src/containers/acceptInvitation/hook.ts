@@ -1,7 +1,6 @@
 import {errorMessages, successMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
-import {getErrorMessage} from '../../utils/common';
 import {PasswordValidator} from '../../utils/validation/passwordValidator';
 import {PageResult} from '../types';
 import {AcceptInvitationResultData} from './types';
@@ -44,7 +43,7 @@ export const useAcceptInvitationPage = (
       middleware.onSuccessLogin(routes.applications);
       toast.success(successMessages.ACCOUNT_CREATED);
     } else {
-      toast.error(getErrorMessage(res.error));
+      toast.error(errorMessages.ERROR_ACCEPTING_INVITATION);
     }
   };
 
