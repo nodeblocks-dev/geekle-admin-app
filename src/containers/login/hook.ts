@@ -13,7 +13,6 @@ export const useLoginPage = (state: AppState, middleware: AppMiddleware): PageRe
   }
   const onLogin = async (email: string, password: string) => {
     const result = await middleware.onActionLogin({email, password});
-    console.log('result', result);
     if (result?.ok) {
       middleware.onSuccessLogin(state.intendedUrl || routes.applications);
       return;
