@@ -21,27 +21,27 @@ export const useUserShowPage = (
 
   const onLock = async () => {
     const res = await middleware.onLockUser(user.id, true);
-    if (res) {
+    if (res.ok) {
       updateState('user', {
         ...user,
         isLocked: true,
       });
       toast.success(successMessages.USER_LOCKED(user.name));
     } else {
-      toast.error(getErrorMessage(state.errors));
+      toast.error(getErrorMessage(res.error));
     }
   };
 
   const onUnlock = async () => {
     const res = await middleware.onUnlockUser(user.id, true);
-    if (res) {
+    if (res.ok) {
       updateState('user', {
         ...user,
         isLocked: false,
       });
       toast.success(successMessages.USER_UNLOCKED(user.name));
     } else {
-      toast.error(getErrorMessage(state.errors));
+      toast.error(getErrorMessage(res.error));
     }
   };
 

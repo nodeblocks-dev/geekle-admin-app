@@ -17,16 +17,16 @@ export const useMembersListPage = (
 
   const onInvite = async (email: string) => {
     const res = await middleware.onCreateInvitation(email);
-    if (res) {
+    if (res.ok) {
       toast.success(successMessages.INVITATION_SENT);
       return;
     }
-    toast.error(getErrorMessage(state.errors));
+    toast.error(getErrorMessage(res.error));
   };
 
   const onLock = async (id: string, name: string) => {
     const res = await middleware.onLockUser(id);
-    if (res) {
+    if (res.ok) {
       updateState(
         'users',
         state.users?.map(user => {
@@ -41,13 +41,13 @@ export const useMembersListPage = (
       );
       toast.success(successMessages.USER_LOCKED(name));
     } else {
-      toast.error(getErrorMessage(state.errors));
+      toast.error(getErrorMessage(res.error));
     }
   };
 
   const onUnlock = async (id: string, name: string) => {
     const res = await middleware.onUnlockUser(id);
-    if (res) {
+    if (res.ok) {
       updateState(
         'users',
         state.users?.map(user => {
@@ -62,7 +62,7 @@ export const useMembersListPage = (
       );
       toast.success(successMessages.USER_UNLOCKED(name));
     } else {
-      toast.error(getErrorMessage(state.errors));
+      toast.error(getErrorMessage(res.error));
     }
   };
 

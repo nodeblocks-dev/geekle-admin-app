@@ -1,22 +1,21 @@
 import {successMessages} from '../../constants';
 import {routes} from '../../routes';
-import {AppMiddleware, AppState, Toast} from '../../types/common';
+import {AppMiddleware, Toast} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
 import {ResultRender} from '../types';
 import {ResetPasswordRequestResultData} from './types';
 
 export const useResetPasswordRequestPage = (
-  state: AppState,
   middleware: AppMiddleware,
   toast: Toast,
 ): ResultRender<ResetPasswordRequestResultData> => {
   const onResetPassword = async (email: string) => {
     const res = await middleware.onRequestPasswordChange(email);
-    if (res) {
+    if (res.ok) {
       toast.success(successMessages.PASSWORD_RESET_REQUESTED);
       middleware.redirect(routes.login);
     } else {
-      toast.error(getErrorMessage(state.errors));
+      toast.error(getErrorMessage(res.error));
     }
   };
 

@@ -29,7 +29,13 @@ export const useLoginPage = (state: AppState, middleware: AppMiddleware): PageRe
     type: 'render',
     data: {
       onLogin,
-      error: getErrorMessage(state.errors),
+      error: state.errors?.length
+        ? getErrorMessage({
+            code: state?.errors?.[0]?.code || '',
+            name: state?.errors?.[0]?.code || '',
+            message: state?.errors?.[0]?.message || '',
+          })
+        : '',
       isLoading: state.isLoading,
       intendedUrl: state.intendedUrl,
     },

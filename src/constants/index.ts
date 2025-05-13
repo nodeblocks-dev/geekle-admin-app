@@ -31,7 +31,6 @@ export const errorMessages = {
   ERROR_PHONE_CHANGE: '電話番号の変更に失敗しました',
   ERROR_EMAIL_CHANGE: 'メールアドレスの変更に失敗しました',
   ERROR_NAME_CHANGE: 'プロフィール名の変更に失敗しました',
-  PASSWORD_DOES_NOT_MEET_REQUIREMENTS: '数字とアルファベットを1文字以上含めてください',
 };
 
 export const successMessages = {

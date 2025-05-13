@@ -3,7 +3,6 @@ import {useState} from 'react';
 import {errorMessages, successMessages} from '../../constants';
 import {AppMiddleware, AppState} from '../../types/common';
 import {CustomUser} from '../../types/user';
-import {getErrorMessage} from '../../utils/common';
 import {PasswordValidator} from '../../utils/validation/passwordValidator';
 import {StringValidator} from '../../utils/validation/stringValidator';
 import {ResultRender} from '../types';
@@ -70,19 +69,19 @@ export const useUserSettingsPage = (
     const res = await middleware.onUpdateUser({
       name: name,
     });
-    if (res) {
+    if (res.ok) {
       toast.success(successMessages.NAME_CHANGED);
     } else {
-      toast.error(getErrorMessage(state.errors));
+      toast.error(errorMessages.ERROR_NAME_CHANGE);
     }
   };
 
   const onEmailChange = async (email: string) => {
     const res = await middleware.onChangeEmail(email);
-    if (res) {
+    if (res.ok) {
       toast.success(successMessages.EMAIL_CHANGED);
     } else {
-      toast.error(getErrorMessage(state.errors));
+      toast.error(errorMessages.ERROR_EMAIL_CHANGE);
     }
   };
 
@@ -100,10 +99,10 @@ export const useUserSettingsPage = (
     const res = await middleware.onUpdateUser({
       phoneNumber: phone,
     });
-    if (res) {
+    if (res.ok) {
       toast.success(successMessages.PHONE_CHANGED);
     } else {
-      toast.error(getErrorMessage(state.errors));
+      toast.error(errorMessages.ERROR_PHONE_CHANGE);
     }
   };
 
@@ -119,10 +118,9 @@ export const useUserSettingsPage = (
       password,
       id: user.id,
     });
-    if (res) {
+    if (res.ok) {
       toast.success(successMessages.PASSWORD_CHANGED);
     } else {
-      // TODO: set correct error after backend fix to return update password result
       toast.error(errorMessages.ERROR_PASSWORD_CHANGE);
     }
   };
