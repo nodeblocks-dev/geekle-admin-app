@@ -36,7 +36,7 @@ export const useAcceptInvitationPage = (
       token,
       typeId: '100',
     });
-    if (res) {
+    if (res.ok) {
       await middleware.onActionLogin({
         email: email,
         password: password,
