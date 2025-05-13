@@ -28,9 +28,7 @@ export const useResetPasswordSubmitPage = (
     if (res.ok) {
       middleware.redirect(routes.resetPasswordSuccess);
     } else {
-      // @ts-expect-error backend returns wrong type
-      // TODO: fix this after the error is fixed
-      toast.error(getErrorMessage([res.error.response.data]));
+      toast.error(getErrorMessage(res.error));
     }
   };
 

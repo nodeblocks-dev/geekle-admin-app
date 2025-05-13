@@ -44,7 +44,7 @@ export const useAcceptInvitationPage = (
       middleware.onSuccessLogin(routes.applications);
       toast.success(successMessages.ACCOUNT_CREATED);
     } else {
-      toast.error(getErrorMessage(state.errors));
+      toast.error(getErrorMessage(res.error));
     }
   };
 

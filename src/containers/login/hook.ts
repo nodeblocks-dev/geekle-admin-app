@@ -13,6 +13,7 @@ export const useLoginPage = (state: AppState, middleware: AppMiddleware): PageRe
   }
   const onLogin = async (email: string, password: string) => {
     const result = await middleware.onActionLogin({email, password});
+    console.log('result', result);
     if (result?.ok) {
       middleware.onSuccessLogin(state.intendedUrl || routes.applications);
       return;
@@ -29,7 +30,13 @@ export const useLoginPage = (state: AppState, middleware: AppMiddleware): PageRe
     type: 'render',
     data: {
       onLogin,
-      error: getErrorMessage(state.errors),
+      error: state.errors?.length
+        ? getErrorMessage({
+            code: state?.errors?.[0]?.code || '',
+            name: state?.errors?.[0]?.code || '',
+            message: state?.errors?.[0]?.message || '',
+          })
+        : '',
       isLoading: state.isLoading,
       intendedUrl: state.intendedUrl,
     },
