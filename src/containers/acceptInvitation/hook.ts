@@ -37,8 +37,12 @@ export const useAcceptInvitationPage = (
       typeId: '100',
     });
     if (res) {
+      await middleware.onActionLogin({
+        email: email,
+        password: password,
+      });
+      middleware.onSuccessLogin(routes.applications);
       toast.success(successMessages.ACCOUNT_CREATED);
-      middleware.redirect(routes.login);
     } else {
       toast.error(getErrorMessage(state.errors));
     }
