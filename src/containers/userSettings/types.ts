@@ -1,9 +1,19 @@
 import {CustomUser} from '../../types/user';
 
-export type UserSettingsResultData = {
-  onNameChange: (name: string) => Promise<void>;
-  onEmailChange: (email: string) => Promise<void>;
-  onPhoneChange: (phone: string) => Promise<void>;
+export type UserSettingsData = {
   onPasswordChange: (password: string, newPassword: string, repeatPassword: string) => Promise<void>;
-  user?: CustomUser;
+  user: CustomUser;
+  isModalOpen: ModalType | undefined;
+  showPassword: boolean;
+  setShowPassword: (showPassword: boolean) => void;
+  showNewPassword: boolean;
+  setShowNewPassword: (showNewPassword: boolean) => void;
+  showRepeatPassword: boolean;
+  setShowRepeatPassword: (showRepeatPassword: boolean) => void;
+  modalValue: string;
+  onSubmitCommonField: (value: string) => void;
+  handleCloseModal: () => void;
+  handleOpenModal: (modalType: ModalType) => void;
 };
+
+export type ModalType = 'name' | 'password' | 'email' | 'phone';
