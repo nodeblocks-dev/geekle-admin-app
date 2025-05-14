@@ -96,3 +96,8 @@ aside {
 [class*="_modal--title--size--large"] {
     font-size: 22px !important;
 }
+
+[class*="popover-member-id-"] {
+    padding: 0 !important;
+    min-width: auto !important;
+}
