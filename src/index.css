@@ -116,3 +116,7 @@ aside {
         }
     }
 }
+
+#root [class*="_menu--items_"]:hover {
+    background-color: var(--color-grey-50);
+}
