@@ -1,4 +1,15 @@
 #root .nbb-navbar {
+
+    @media screen and (max-width: 400px) {
+        column-gap: 0;
+        padding: 0 8px;
+    }
+
+    @media screen and (min-width: 1280px) {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
     .nav-user-avatar {
         cursor: pointer;
     }
