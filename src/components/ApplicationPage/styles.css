@@ -87,3 +87,15 @@
         margin-bottom: var(--spacing-l);
         padding: 0;
     }
+    .nav-back-button span, .members-list-nav-menu-dots {
+        display: inline-block;
+        align-items: center;
+        justify-content: center;
+        padding: 8px;
+        border-radius: 50%;
+        transition: background-color 0.3s;
+    
+        &:hover {
+            background-color: #C9D0DA80;
+        }
+    }
