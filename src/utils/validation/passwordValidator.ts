@@ -2,7 +2,7 @@ import {errorMessages, validationErrors} from '../../constants';
 import {StringValidator} from './stringValidator';
 
 export class PasswordValidator extends StringValidator {
-  constructor(repeatPassword: string) {
+  constructor(repeatPassword?: string) {
     super({
       minLength: {
         value: 8,
@@ -17,9 +17,10 @@ export class PasswordValidator extends StringValidator {
         message: validationErrors.PASSWORD_INVALID,
       },
     });
-    this.addRule({
-      validate: value => value === repeatPassword,
-      message: errorMessages.PASSWORD_NOT_MATCH,
-    });
+    if (repeatPassword)
+      this.addRule({
+        validate: value => value === repeatPassword,
+        message: errorMessages.PASSWORD_NOT_MATCH,
+      });
   }
 }

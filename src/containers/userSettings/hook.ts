@@ -3,10 +3,20 @@ import {useState} from 'react';
 import {errorMessages, successMessages} from '../../constants';
 import {AppMiddleware, AppState} from '../../types/common';
 import {CustomUser} from '../../types/user';
+import {IValidatorResult} from '../../utils/validation';
+import {validateEmail, validateName, validatePassword, validatePhone} from '../../utils/validation/common';
 import {PasswordValidator} from '../../utils/validation/passwordValidator';
 import {StringValidator} from '../../utils/validation/stringValidator';
 import {ResultRender} from '../types';
-import {ModalType, UserSettingsData} from './types';
+import {ModalType, UserSettingField, UserSettingFields, UserSettingsData} from './types';
+
+const validatorMap: Record<keyof Omit<UserSettingFields, 'repeatPassword'>, (value: string) => IValidatorResult> = {
+  name: validateName,
+  email: validateEmail,
+  phone: validatePhone,
+  password: validatePassword,
+  newPassword: validatePassword,
+};
 
 export const useUserSettingsPage = (
   state: AppState,
@@ -18,12 +28,31 @@ export const useUserSettingsPage = (
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showRepeatPassword, setShowRepeatPassword] = useState(false);
   const [modalValue, setModalValue] = useState('');
-
   const user = state.loggedInUser;
+
+  const [data, setData] = useState<UserSettingFields>({
+    name: user?.name ?? '',
+    email: user?.email ?? '',
+    phone: user?.phoneNumber ?? '',
+    password: '',
+    newPassword: '',
+    repeatPassword: '',
+  });
+  const [errors, setErrors] = useState<Record<UserSettingField, string>>({
+    name: '',
+    email: '',
+    phone: '',
+    password: '',
+    newPassword: '',
+    repeatPassword: '',
+  });
+
   if (!user) {
     return {
       type: 'render',
       data: {
+        data,
+        errors,
         user: undefined as unknown as CustomUser,
         onPasswordChange: async () => {},
         isModalOpen: undefined,
@@ -37,6 +66,7 @@ export const useUserSettingsPage = (
         onSubmitCommonField: () => {},
         handleCloseModal: () => {},
         handleOpenModal: () => {},
+        onInputChange: () => () => {},
       },
     };
   }
@@ -71,6 +101,7 @@ export const useUserSettingsPage = (
     });
     if (res.ok) {
       toast.success(successMessages.NAME_CHANGED);
+      handleCloseModal();
     } else {
       toast.error(errorMessages.ERROR_NAME_CHANGE);
     }
@@ -80,6 +111,7 @@ export const useUserSettingsPage = (
     const res = await middleware.onChangeEmail(email);
     if (res.ok) {
       toast.success(successMessages.EMAIL_CHANGED);
+      handleCloseModal();
     } else {
       toast.error(errorMessages.ERROR_EMAIL_CHANGE);
     }
@@ -101,6 +133,7 @@ export const useUserSettingsPage = (
     });
     if (res.ok) {
       toast.success(successMessages.PHONE_CHANGED);
+      handleCloseModal();
     } else {
       toast.error(errorMessages.ERROR_PHONE_CHANGE);
     }
@@ -118,11 +151,34 @@ export const useUserSettingsPage = (
       password,
       id: user.id,
     });
+
     if (res.ok) {
       toast.success(successMessages.PASSWORD_CHANGED);
+      handleCloseModal();
     } else {
       toast.error(errorMessages.ERROR_PASSWORD_CHANGE);
     }
+  };
+
+  const onInputChange = (name: UserSettingField) => (value: string) => {
+    setData(prev => ({...prev, [name]: value}));
+
+    if (name === 'repeatPassword') {
+      const validationResult = new PasswordValidator(data.newPassword).validate(value);
+      if (!validationResult.isValid) {
+        setErrors(prev => ({...prev, [name]: validationResult.errors[0]}));
+        return;
+      }
+      setErrors(prev => ({...prev, [name]: ''}));
+      return;
+    }
+
+    const validationResult = validatorMap[name](value);
+    if (!validationResult.isValid) {
+      setErrors(prev => ({...prev, [name]: validationResult.errors[0]}));
+      return;
+    }
+    setErrors(prev => ({...prev, [name]: ''}));
   };
 
   return {
@@ -141,6 +197,9 @@ export const useUserSettingsPage = (
       onSubmitCommonField,
       handleCloseModal,
       handleOpenModal,
+      onInputChange,
+      errors,
+      data,
     },
   };
 };

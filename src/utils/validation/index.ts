@@ -5,7 +5,7 @@ type IInvalidResult = {
 type IValidResult = {
   isValid: true;
 };
-type IValidatorResult = IInvalidResult | IValidResult;
+export type IValidatorResult = IInvalidResult | IValidResult;
 
 interface IValidator<T> {
   validate(value: T): IValidatorResult;

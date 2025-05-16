@@ -36,6 +36,9 @@ export const SettingsPage = ({
   showRepeatPassword,
   setShowRepeatPassword,
   handleOpenModal,
+  onInputChange,
+  errors,
+  data,
 }: UserSettingsData) => {
   const values = {
     プロフィール名: user.name,
@@ -90,25 +93,39 @@ export const SettingsPage = ({
           };
         }}
       </Settings>
-      <SettingsCommonFieldModal
-        isOpen={!!isModalOpen && isModalOpen !== 'password'}
-        onClose={handleCloseModal}
-        title={modalTexts.title[isModalOpen as keyof typeof modalTexts.title]}
-        label={modalTexts.label[isModalOpen as keyof typeof modalTexts.label]}
-        onSubmit={onSubmitCommonField}
-        defaultValue={modalValue}
-      />
-      <SettingsChangePasswordModal
-        isOpen={!!isModalOpen && isModalOpen === 'password'}
-        onClose={handleCloseModal}
-        onSubmit={onPasswordChange}
-        showPassword={showPassword}
-        setShowPassword={setShowPassword}
-        showNewPassword={showNewPassword}
-        setShowNewPassword={setShowNewPassword}
-        showRepeatPassword={showRepeatPassword}
-        setShowRepeatPassword={setShowRepeatPassword}
-      />
+      {!!isModalOpen && (
+        <React.Fragment>
+          <SettingsCommonFieldModal
+            isOpen={isModalOpen !== 'password'}
+            onClose={handleCloseModal}
+            title={modalTexts.title[isModalOpen as keyof typeof modalTexts.title]}
+            label={modalTexts.label[isModalOpen as keyof typeof modalTexts.label]}
+            onSubmit={onSubmitCommonField}
+            defaultValue={modalValue}
+            onInputChange={onInputChange(isModalOpen)}
+            error={errors[isModalOpen]}
+            value={data[isModalOpen]}
+          />
+          <SettingsChangePasswordModal
+            isOpen={isModalOpen === 'password'}
+            onClose={handleCloseModal}
+            onSubmit={onPasswordChange}
+            showPassword={showPassword}
+            setShowPassword={setShowPassword}
+            showNewPassword={showNewPassword}
+            setShowNewPassword={setShowNewPassword}
+            showRepeatPassword={showRepeatPassword}
+            setShowRepeatPassword={setShowRepeatPassword}
+            onInputChange={onInputChange}
+            password={data.password}
+            newPassword={data.newPassword}
+            repeatPassword={data.repeatPassword}
+            passwordError={errors.password}
+            newPasswordError={errors.newPassword}
+            repeatPasswordError={errors.repeatPassword}
+          />
+        </React.Fragment>
+      )}
     </React.Fragment>
   );
 };

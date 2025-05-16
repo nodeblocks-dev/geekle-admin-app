@@ -27,7 +27,7 @@ export const errorMessages = {
   ERROR_ACCEPTING_INVITATION: 'アカウント作成に失敗しました',
   INVITATION_NOT_FOUND: '招待が見つかりません',
   FAILED_LOGIN: 'ログインに失敗しました',
-  ERROR_PASSWORD_CHANGE: 'パスワードは8～24文字で、小文字のアルファベットと数字を含める必要があります。',
+  ERROR_PASSWORD_CHANGE: '現在のパスワードが正しくありません。',
   ERROR_PHONE_CHANGE: '電話番号の変更に失敗しました',
   ERROR_EMAIL_CHANGE: 'メールアドレスの変更に失敗しました',
   ERROR_NAME_CHANGE: 'プロフィール名の変更に失敗しました',

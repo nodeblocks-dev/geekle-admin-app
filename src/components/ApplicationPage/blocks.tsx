@@ -108,10 +108,15 @@ export const ApplicationStatusModal = ({
           },
         },
       ]}
-      size="L"
+      size="M"
       contentTitle={
-        <div>
-          <Icon icon={open === 'approval' ? 'check_circle' : 'cancel'} color="primary" />
+        <div className="_modal--header_">
+          <Icon
+            className="_modal--title--icon_"
+            icon={open === 'approval' ? 'check_circle' : 'cancel'}
+            color="primary"
+            iconSize="extra-large"
+          />
           <Typography size="3XL" type="heading">
             {open === 'approval'
               ? `${companyName}の\n利用承認を確定しますか？`
