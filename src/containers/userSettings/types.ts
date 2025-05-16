@@ -14,6 +14,20 @@ export type UserSettingsData = {
   onSubmitCommonField: (value: string) => void;
   handleCloseModal: () => void;
   handleOpenModal: (modalType: ModalType) => void;
+  onInputChange: (name: UserSettingField) => (value: string) => void;
+  errors: Record<UserSettingField, string>;
+  data: Record<UserSettingField, string>;
 };
 
 export type ModalType = 'name' | 'password' | 'email' | 'phone';
+
+export type UserSettingFields = {
+  name: string;
+  email: string;
+  phone: string;
+  password: string;
+  newPassword: string;
+  repeatPassword: string;
+};
+
+export type UserSettingField = keyof UserSettingFields;
