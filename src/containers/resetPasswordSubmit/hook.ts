@@ -11,6 +11,9 @@ export const useResetPasswordSubmitPage = (
   middleware: AppMiddleware,
   toast: Toast,
 ): ResultRender<ResetPasswordSubmitResultData> => {
+  const searchParams = new URLSearchParams(window.location.search);
+  const email = (searchParams.get('email') || '').replace(' ', '+');
+
   const onSubmitResetPassword = async (password: string, repeatPassword: string) => {
     if (!password || !repeatPassword) {
       toast.error(errorMessages.ALL_FIELDS_REQUIRED);
@@ -26,7 +29,8 @@ export const useResetPasswordSubmitPage = (
       token: state.resetPasswordToken,
     });
     if (res.ok) {
-      middleware.redirect(routes.resetPasswordSuccess);
+      await middleware.onActionLogin({email, password});
+      middleware.onSuccessLogin(routes.resetPasswordSuccess);
     } else {
       toast.error(getErrorMessage(res.error));
     }
