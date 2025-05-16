@@ -65,3 +65,25 @@
         bottom: 0;
         background-color: var(--color-surface-primary);
     }
+
+    body [class*="_modal--medium_"] {
+        width: 496px;
+        max-width: 496px;
+        padding: var(--spacing-xxl);
+    }
+    body [class*="_icon--size--x--large_"] {
+        font-size: 40px
+    }
+    body [class*="_modal--content--title_"] {
+        padding-bottom: 0;
+    }
+    body [class*="_modal--header_"] [class*="_modal--title--icon_"] {
+        margin-bottom: var(--spacing-xs);
+    }
+    body [class*="_modal--header_"] {
+        margin-bottom: var(--spacing-l);
+    }
+    body [class*="_modal--content_"][class*="_modal--content--size--medium_"] {
+        margin-bottom: var(--spacing-l);
+        padding: 0;
+    }
