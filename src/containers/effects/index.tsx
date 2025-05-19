@@ -33,7 +33,7 @@ export function Effects({state, middleware, updateState, toast}: EffectsProps) {
       if (expiredAt > new Date().getTime()) {
         toast.success(successMessages.VERIFY_EMAIL_SUCCESS);
       } else {
-        toast.error(errorMessages.VERIFY_EMAIL_ERROR);
+        toast.error(errorMessages.LINK_EXPIRED);
       }
     }
   }, [toast]);
