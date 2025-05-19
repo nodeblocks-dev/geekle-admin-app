@@ -4,6 +4,7 @@ import {type api} from '@basaldev/blocks-frontend-sdk';
 import {ListOrganizations} from '@nodeblocks/frontend-list-organization-block';
 
 import {customMessages, statuses} from '../../constants';
+import {routes} from '../../routes';
 import {AuditStatus} from '../../types/organization';
 import {AsideBar} from '../../ui-kit/AsideBar';
 import {formatDate} from '../../utils/dateFormatter';
@@ -82,7 +83,7 @@ export function ApplicationsList({
 }: ApplicationsListProps) {
   return (
     <div className="applications-list-wrapper">
-      <AsideBar isMenuOpen={isMenuOpen} onMenuOpen={onMenuOpen} />
+      <AsideBar isMenuOpen={isMenuOpen} onMenuOpen={onMenuOpen} currentPath={routes.applications} />
       <div className="applications-list-container">
         <ListOrganizations
           fieldOptions={{
