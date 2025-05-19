@@ -1,15 +1,18 @@
 #root .nbb-side-navigation {
     z-index: 9;
-    overflow: hidden;
     min-height: calc(100dvh - var(--navbar-height) - var(--footer-height));
     height: 100%;
+
+    &.closed {
+        min-width: 80px;
+    }
 
     button {
         padding: 16px;
         display: flex;
         justify-content: start;
         align-items: center;
-        padding-left: 23px;
+        padding-left: 28px;
      }
 
     .side-navigation-item {
@@ -20,8 +23,8 @@
         gap: 15px;
         font-size: 14px;
         font-weight: 600;
-        padding-left: 9px;
-        padding-right: 9px;
+        padding-left: 14px;
+        padding-right: 14px;
         width: calc(100% - 28px);
         border-radius: 8px;
         margin-right: 14px;
