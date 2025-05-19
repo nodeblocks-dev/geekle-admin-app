@@ -36,6 +36,7 @@ export const errorMessages = {
   ALREADY_EXISTS: 'メールアドレスはすでに存在します',
   NO_SINGLE_EMAIL_ADDRESS: 'メールアドレスが存在しません',
   PASSWORD_RESET_INVALID: 'パスワードの再設定に失敗しました',
+  LINK_EXPIRED: 'リンクが期限切れです。',
 };
 
 export const successMessages = {
