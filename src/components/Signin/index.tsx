@@ -8,9 +8,11 @@ import {routes} from '../../routes';
 
 export type LoginPageProps = {
   isLoading: boolean;
-  intendedUrl?: string;
-  error: string;
   onLogin: (email: string, password: string) => Promise<void>;
+  data: LoginFormData;
+  errors: LoginFormData;
+  isSubmitDisabled: boolean;
+  onInputChange: (value: string, name?: string) => void;
 };
 
 type LoginFormData = {
@@ -18,7 +20,7 @@ type LoginFormData = {
   password: string;
 };
 
-export function SigninPage({onLogin, isLoading, error}: LoginPageProps) {
+export function SigninPage({onLogin, isLoading, data, errors, isSubmitDisabled, onInputChange}: LoginPageProps) {
   const handleLoginSubmit = async (data: LoginFormData) => {
     const {email, password} = data;
     await onLogin(email, password);
@@ -39,11 +41,18 @@ export function SigninPage({onLogin, isLoading, error}: LoginPageProps) {
           EmailField: {
             label: 'メールアドレス',
             placeholder: 'メールアドレスを入力',
+            onChange: onInputChange,
+            // @ts-expect-error todo: fix backend types
+            value: data.email,
+            errorText: errors.email,
           },
           PasswordField: {
             label: 'パスワード',
             placeholder: 'パスワードを入力',
-            errorText: error ? error : undefined,
+            errorText: errors.password,
+            onChange: onInputChange,
+            // @ts-expect-error todo: fix backend types
+            value: data.password,
           },
           ResetPassword: {
             content: (
@@ -55,7 +64,7 @@ export function SigninPage({onLogin, isLoading, error}: LoginPageProps) {
             ),
           },
           LoginButton: {
-            disable: isLoading,
+            disable: isLoading || isSubmitDisabled,
             children: <React.Fragment>ログイン</React.Fragment>,
           },
         }}

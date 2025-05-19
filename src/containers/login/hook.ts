@@ -1,10 +1,26 @@
-import {routes} from '../../routes';
-import {AppMiddleware, AppState} from '../../types/common';
-import {getErrorMessage} from '../../utils/common';
-import {PageResult} from '../types';
-import {LoginResultData} from './types';
+import {useState} from 'react';
 
-export const useLoginPage = (state: AppState, middleware: AppMiddleware): PageResult<LoginResultData> => {
+import {routes} from '../../routes';
+import {AppMiddleware, AppState, Toast} from '../../types/common';
+import {getErrorMessage} from '../../utils/common';
+import {validateEmail, validateLoginPassword} from '../../utils/validation/common';
+import {PageResult} from '../types';
+import {LoginFormData, LoginResultData} from './types';
+
+export const useLoginPage = (state: AppState, middleware: AppMiddleware, toast: Toast): PageResult<LoginResultData> => {
+  const [data, setData] = useState<LoginFormData>({
+    email: '',
+    password: '',
+  });
+
+  const [errors, setErrors] = useState<LoginFormData>({
+    email: '',
+    password: '',
+  });
+
+  const isSubmitDisabled =
+    Object.values(data).some(value => value === '') || Object.values(errors).some(value => value !== '');
+
   if (middleware.isLoggedIn()) {
     return {
       type: 'redirect',
@@ -23,21 +39,50 @@ export const useLoginPage = (state: AppState, middleware: AppMiddleware): PageRe
     if (result?.error?.response?.data?.innerError?.code === 'user_is_locked') {
       middleware.redirect(routes.blocked);
       return;
+    } else {
+      // @ts-expect-error todo: fix backend types
+      const errorCode = result.error.response.data.code;
+      toast.error(getErrorMessage({code: errorCode, name: '', message: ''}));
     }
   };
+
+  const validateInput = (value: string, name: string) => {
+    let errorMessage = '';
+
+    if (name === 'email') {
+      const validationResult = validateEmail(value);
+      if (!validationResult.isValid) {
+        errorMessage = validationResult.errors[0] || '';
+      }
+    }
+
+    if (name === 'password') {
+      const validationResult = validateLoginPassword(value);
+      if (!validationResult.isValid) {
+        errorMessage = validationResult.errors[0] || '';
+      }
+    }
+
+    return errorMessage;
+  };
+
+  const onInputChange = (value: string, name?: string) => {
+    if (name) {
+      setData({...data, [name]: value});
+      const errorMessage = validateInput(value, name);
+      setErrors({...errors, [name]: errorMessage});
+    }
+  };
+
   return {
     type: 'render',
     data: {
       onLogin,
-      error: state.errors?.length
-        ? getErrorMessage({
-            code: state?.errors?.[0]?.code || '',
-            name: state?.errors?.[0]?.code || '',
-            message: state?.errors?.[0]?.message || '',
-          })
-        : '',
       isLoading: state.isLoading,
-      intendedUrl: state.intendedUrl,
+      data,
+      errors,
+      isSubmitDisabled,
+      onInputChange,
     },
   };
 };

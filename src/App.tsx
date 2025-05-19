@@ -72,11 +72,11 @@ function App() {
             break;
           }
           case 'login': {
-            Page = <LoginPage state={state} middleware={middleware} />;
+            Page = <LoginPage state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'accept_invitation': {
-            Page = <AcceptInvitationPage state={state} middleware={middleware} toast={toast} />;
+            Page = <AcceptInvitationPage middleware={middleware} toast={toast} />;
             break;
           }
           case 'reset_password_request': {

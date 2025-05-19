@@ -2,6 +2,8 @@ import {Button, InputText, Menu, MenuContainer, MenuItem, Modal, Typography} fro
 import {type api} from '@basaldev/blocks-frontend-sdk';
 import React, {useEffect, useState} from 'react';
 
+import {validateEmail} from '../../utils/validation/common';
+
 export type HeaderSectionProps = {
   onInvite: (email: string) => void;
 };
@@ -23,6 +25,8 @@ export type InviteMemberButtonProps = {
 
 export const InviteMemberButton = ({onInvite}: InviteMemberButtonProps) => {
   const [email, setEmail] = useState('');
+  const [error, setError] = useState('');
+
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const onToggleModal = () => {
@@ -31,11 +35,19 @@ export const InviteMemberButton = ({onInvite}: InviteMemberButtonProps) => {
 
   const handleChange = (value: string) => {
     setEmail(value);
+
+    setError('');
+    const validationResult = validateEmail(value);
+    if (!validationResult.isValid) {
+      setError(validationResult.errors[0] || '');
+    }
   };
 
   const onSubmit = () => {
     onInvite(email);
   };
+
+  const isSubmitDisabled = error !== '' || email === '';
 
   return (
     <React.Fragment>
@@ -69,13 +81,20 @@ export const InviteMemberButton = ({onInvite}: InviteMemberButtonProps) => {
               colorType: 'primary',
               size: 'M',
               textWeight: 'normal',
+              isDisabled: isSubmitDisabled,
             },
           },
         ]}
         size="L"
         content={
           <form onSubmit={onSubmit}>
-            <InputText label="メールアドレスで招待" placeholder="メールアドレスを入力" onChange={handleChange} />
+            <InputText
+              label="メールアドレスで招待"
+              placeholder="メールアドレスを入力"
+              onChange={handleChange}
+              errorText={error}
+              value={email}
+            />
           </form>
         }
       />

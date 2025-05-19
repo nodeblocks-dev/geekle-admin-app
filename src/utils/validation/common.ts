@@ -1,3 +1,4 @@
+import {errorMessages} from '../../constants';
 import {PasswordValidator} from './passwordValidator';
 import {StringValidator} from './stringValidator';
 
@@ -27,6 +28,13 @@ export const validatePhone = (value: string) => {
   }).validate(value);
 };
 
-export const validatePassword = (value: string) => {
-  return new PasswordValidator().validate(value);
+export const validatePassword = (value: string, repeatPassword?: string) => {
+  return new PasswordValidator(repeatPassword).validate(value);
+};
+
+export const validateLoginPassword = (value: string) => {
+  return new StringValidator({
+    minLength: {value: 1, message: errorMessages.PASSWORD_REQUIRED},
+    maxLength: {value: 100, message: 'パスワードは100文字以内で入力してください'},
+  }).validate(value);
 };
