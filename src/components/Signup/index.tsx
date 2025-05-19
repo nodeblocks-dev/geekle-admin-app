@@ -1,16 +1,28 @@
 import './styles.css';
 
 import SignUpBlock from '@nodeblocks/frontend-signup-block';
-import {NBError} from '@nodeblocks/matching-app-domain/dist/types';
-import React from 'react';
 
 import {EmailBlock, NameField, PasswordField} from './blocks';
 
 export type SignupPageProps = {
   email?: string;
   onAcceptInvitation: (name: string, password: string, repeatPassword: string) => Promise<void>;
-  hasError: boolean;
-  error: NBError;
+  showPassword: boolean;
+  showRepeatPassword: boolean;
+  onShowPasswordClick: () => void;
+  onShowRepeatPasswordClick: () => void;
+  isSubmitDisabled: boolean;
+  onInputChange: (value: string, name?: string) => void;
+  data: {
+    name: string;
+    password: string;
+    repeatPassword: string;
+  };
+  errors: {
+    name: string;
+    password: string;
+    repeatPassword: string;
+  };
 };
 
 type SignupFormData = {
@@ -19,7 +31,18 @@ type SignupFormData = {
   repeatPassword: string;
 };
 
-export const SignupPage = ({email = '-', onAcceptInvitation, hasError, error}: SignupPageProps) => {
+export const SignupPage = ({
+  email = '-',
+  onAcceptInvitation,
+  showPassword,
+  showRepeatPassword,
+  onShowPasswordClick,
+  onShowRepeatPasswordClick,
+  isSubmitDisabled,
+  onInputChange,
+  data,
+  errors,
+}: SignupPageProps) => {
   const handleSubmit = async (data: SignupFormData) => {
     const name = data.name;
     const password = data.password;
@@ -34,31 +57,43 @@ export const SignupPage = ({email = '-', onAcceptInvitation, hasError, error}: S
       showSignIn={false}
       onSignUp={handleSubmit}
       fieldOptions={{
-        PasswordField: {
-          label: 'パスワード',
-          placeholder: '',
-          name: 'password',
+        CustomPasswordField: {
+          password: data.password,
+          repeatPassword: data.repeatPassword,
+          showPassword: showPassword,
+          showRepeatPassword: showRepeatPassword,
+          onShowPasswordClick: onShowPasswordClick,
+          onShowRepeatPasswordClick: onShowRepeatPasswordClick,
+          onPasswordChange: onInputChange,
+          onRepeatPasswordChange: onInputChange,
+          passwordError: errors.password,
+          repeatPasswordError: errors.repeatPassword,
         },
         SignUpTitle: {
           content: 'アカウント作成',
         },
         RegisterButton: {
           children: 'アカウント作成',
+          disable: isSubmitDisabled,
+        },
+        CustomEmailField: {
+          email: email,
+        },
+        CustomNameField: {
+          onNameChange: onInputChange,
+          value: data.name,
+          nameError: errors.name,
         },
       }}
-      fieldOrder={['EmailField', 'PasswordField']}
+      fieldOrder={['CustomEmailField', 'CustomNameField', 'CustomPasswordField']}
     >
       {({defaultBlocks, fieldOrder}) => {
         return {
           blocks: {
             ...defaultBlocks,
-            EmailField: () => (
-              <React.Fragment>
-                <EmailBlock email={email} />
-                <NameField />
-              </React.Fragment>
-            ),
-            PasswordField: () => <PasswordField hasError={hasError} error={error} />,
+            CustomEmailField: EmailBlock,
+            CustomNameField: NameField,
+            CustomPasswordField: PasswordField,
           },
           fieldOrder: fieldOrder,
         };

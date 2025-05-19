@@ -21,7 +21,9 @@ export const useMembersListPage = (
       toast.success(successMessages.INVITATION_SENT);
       return;
     }
-    toast.error(getErrorMessage(res.error));
+    // @ts-expect-error todo: fix backend types
+    const {code, message} = res.error.response.data;
+    toast.error(getErrorMessage({code, message, name: 'InvitationError'}));
   };
 
   const onLock = async (id: string, name: string) => {

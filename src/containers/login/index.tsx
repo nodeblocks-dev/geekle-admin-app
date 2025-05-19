@@ -1,18 +1,28 @@
 import {SigninPage} from '../../components/Signin';
-import {AppMiddleware, AppState} from '../../types/common';
+import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {useLoginPage} from './hook';
 
 export type LoginPageProps = {
   state: AppState;
   middleware: AppMiddleware;
+  toast: Toast;
 };
 
-export const LoginPage = ({state, middleware}: LoginPageProps) => {
-  const loginPage = useLoginPage(state, middleware);
+export const LoginPage = ({state, middleware, toast}: LoginPageProps) => {
+  const loginPage = useLoginPage(state, middleware, toast);
 
   if (loginPage.type === 'render') {
-    const {error, isLoading, onLogin, intendedUrl} = loginPage.data;
-    return <SigninPage error={error} isLoading={isLoading} onLogin={onLogin} intendedUrl={intendedUrl} />;
+    const {isLoading, onLogin, data, errors, isSubmitDisabled, onInputChange} = loginPage.data;
+    return (
+      <SigninPage
+        isLoading={isLoading}
+        onLogin={onLogin}
+        data={data}
+        errors={errors}
+        isSubmitDisabled={isSubmitDisabled}
+        onInputChange={onInputChange}
+      />
+    );
   }
 
   middleware.redirect(loginPage.url);

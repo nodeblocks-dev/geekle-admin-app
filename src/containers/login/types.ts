@@ -1,6 +1,13 @@
 export type LoginResultData = {
-  error: string;
   isLoading: boolean;
   onLogin: (email: string, password: string) => Promise<void>;
-  intendedUrl?: string;
+  data: LoginFormData;
+  errors: LoginFormData;
+  isSubmitDisabled: boolean;
+  onInputChange: (value: string, name?: string) => void;
+};
+
+export type LoginFormData = {
+  email: string;
+  password: string;
 };
