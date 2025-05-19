@@ -33,6 +33,7 @@ export const errorMessages = {
   ERROR_NAME_CHANGE: 'プロフィール名の変更に失敗しました',
   PASSWORD_REQUIRED: 'パスワードを入力してください',
   LOGIN_ERROR: 'ログイン情報が正しくありません',
+  ALREADY_EXISTS: 'メールアドレスはすでに存在します',
 };
 
 export const successMessages = {
