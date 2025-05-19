@@ -17,14 +17,14 @@ export const useResetPasswordSubmitPage = (
   const searchParams = new URLSearchParams(window.location.search);
   const email = (searchParams.get('email') || '').replace(' ', '+');
   const expiredAt = Number(searchParams.get('expiredAt') || 0);
-  const isExpired = expiredAt > new Date().getTime();
+  const isValid = expiredAt > new Date().getTime();
 
   useEffect(() => {
-    if (isExpired) {
+    if (!isValid) {
       toast.error(errorMessages.LINK_EXPIRED);
       middleware.redirect(routes.login);
     }
-  }, [isExpired, middleware, toast]);
+  }, [isValid, middleware, toast]);
 
   const [data, setData] = useState({
     password: '',
