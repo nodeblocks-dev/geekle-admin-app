@@ -4,6 +4,7 @@ import {Button} from '@basaldev/blocks-frontend-framework';
 import {ListOrganizations} from '@nodeblocks/frontend-list-organization-block';
 
 import {statuses} from '../../constants';
+import {routes} from '../../routes';
 import {AuditStatus, CustomOrganization} from '../../types/organization';
 import {AsideBar} from '../../ui-kit/AsideBar';
 import {formatDate} from '../../utils/dateFormatter';
@@ -97,7 +98,7 @@ export function OrganizationsList({
 
   return (
     <div className="organizations-list-wrapper">
-      <AsideBar isMenuOpen={isMenuOpen} onMenuOpen={onMenuOpen} />
+      <AsideBar isMenuOpen={isMenuOpen} onMenuOpen={onMenuOpen} currentPath={routes.organizations} />
       <div className="organizations-list-container">
         <ListOrganizations<CustomOrganization>
           showTabs={false}

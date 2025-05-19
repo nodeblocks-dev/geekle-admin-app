@@ -9,26 +9,33 @@
         display: flex;
         justify-content: start;
         align-items: center;
-        padding-left: 24px;
+        padding-left: 23px;
      }
- }
- 
- #root .nbb-side-navigation > .element-container {
-     a {
+
+    .side-navigation-item {
         display: flex;
         flex-direction: row;
         justify-content: start;
         align-items: center;
-        width: 100%;
         gap: 15px;
         font-size: 14px;
         font-weight: 600;
- 
+        padding-left: 9px;
+        padding-right: 9px;
+        width: calc(100% - 28px);
+        border-radius: 8px;
+        margin-right: 14px;
+        margin-left: 14px;
+        
+        &.active {
+            background-color: rgba(187, 224, 254, 0.5);
+        }
+
         .material-symbols-outlined {
             font-size: 22px;
             font-weight: 400;
             color: var(--color-text-mid-emphasis);
-            padding-left: 8px;
         }
-     }
+    }
+     
  }

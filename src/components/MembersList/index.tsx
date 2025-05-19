@@ -3,6 +3,7 @@ import './styles.css';
 import {type api} from '@basaldev/blocks-frontend-sdk';
 import {ListUsers} from '@nodeblocks/frontend-list-users-block';
 
+import {routes} from '../../routes';
 import {AsideBar} from '../../ui-kit/AsideBar';
 import {HeaderSection, MemberActionMenu} from './blocks';
 
@@ -92,7 +93,7 @@ export const MembersList = ({
 
   return (
     <div className="members-list-wrapper">
-      <AsideBar isMenuOpen={isMenuOpen} onMenuOpen={onMenuOpen} />
+      <AsideBar isMenuOpen={isMenuOpen} onMenuOpen={onMenuOpen} currentPath={routes.members} />
       <div className="members-list-container">
         <ListUsers
           pagination={{

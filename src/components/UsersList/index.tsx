@@ -66,7 +66,7 @@ export const UsersList = ({isMenuOpen, onMenuOpen, members, onRedirect, paginati
 
   return (
     <div className="users-list-wrapper">
-      <AsideBar isMenuOpen={isMenuOpen} onMenuOpen={onMenuOpen} />
+      <AsideBar isMenuOpen={isMenuOpen} onMenuOpen={onMenuOpen} currentPath={routes.users} />
       <div className="users-list-container">
         <ListUsers
           pagination={{
