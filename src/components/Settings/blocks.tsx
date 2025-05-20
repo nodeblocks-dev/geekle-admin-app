@@ -30,6 +30,8 @@ export const SettingsCommonFieldModal = ({
     onSubmit(value);
   };
 
+  const isSubmitDisabled = !value || value === defaultValue || !!error;
+
   return (
     <Modal
       displayModal={isOpen}
@@ -55,7 +57,7 @@ export const SettingsCommonFieldModal = ({
             onClick: handleSubmit,
             variant: 'solid',
             colorType: 'primary',
-            isDisabled: !value || defaultValue === value,
+            isDisabled: isSubmitDisabled,
             size: 'M',
             textWeight: 'normal',
           },
