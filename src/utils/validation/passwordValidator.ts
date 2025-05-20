@@ -9,11 +9,11 @@ export class PasswordValidator extends StringValidator {
         message: validationErrors.PASSWORD_TOO_SHORT(8),
       },
       maxLength: {
-        value: 24,
-        message: validationErrors.PASSWORD_TOO_LONG(24),
+        value: 64,
+        message: validationErrors.PASSWORD_TOO_LONG(64),
       },
       regex: {
-        value: /^(?=.*[0-9])(?=.*[a-z])[a-zA-Z0-9!@#$%^&*()_+\-=]+$/,
+        value: /^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*()_+\-=])[a-zA-Z0-9!@#$%^&*()_+\-=]+$/,
         message: validationErrors.PASSWORD_INVALID,
       },
     });

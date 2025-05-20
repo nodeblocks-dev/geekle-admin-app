@@ -62,7 +62,7 @@ export const customMessages = {
 export const validationErrors = {
   PASSWORD_TOO_SHORT: (limit: number) => `パスワードは${limit}文字以上で入力してください`,
   PASSWORD_TOO_LONG: (limit: number) => `パスワードは${limit}文字以下で入力してください`,
-  PASSWORD_INVALID: '数字とアルファベットを1小文字以上含めてください',
+  PASSWORD_INVALID: '数字とアルファベットの小文字・大文字、特殊文字(!@#$%^&*()_+\\-=)を1文字以上含めてください',
   STRING_TOO_SHORT: (limit: number) => `文字数は${limit}文字以上で入力してください`,
   STRING_TOO_LONG: (limit: number) => `文字数は${limit}文字以下で入力してください`,
   INVALID_STRING: '文字列を入力してください',
