@@ -5,7 +5,7 @@ import {ListOrganizations} from '@nodeblocks/frontend-list-organization-block';
 
 import {customMessages, statuses} from '../../constants';
 import {routes} from '../../routes';
-import {AuditStatus} from '../../types/organization';
+import {AuditStatus, CustomOrganization} from '../../types/organization';
 import {AsideBar} from '../../ui-kit/AsideBar';
 import {formatDate} from '../../utils/dateFormatter';
 import {HeaderSection} from './blocks';
@@ -14,6 +14,24 @@ const columns = [
   {
     header: '企業名',
     accessorKey: 'name',
+    meta: {
+      shouldStretch: true,
+    },
+  },
+  {
+    header: '代表者名',
+    accessorFn: (row: CustomOrganization) => {
+      return row.customFields?.application_user_info?.contact_name;
+    },
+    meta: {
+      shouldStretch: true,
+    },
+  },
+  {
+    header: 'メールアドレス',
+    accessorFn: (row: CustomOrganization) => {
+      return row.customFields?.application_user_info?.contact_email_address;
+    },
     meta: {
       shouldStretch: true,
     },
