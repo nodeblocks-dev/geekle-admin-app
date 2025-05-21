@@ -4,7 +4,7 @@ export const formatCapitalRange = (value?: CapitalRange): string => {
   if (!value) return '-';
   switch (value) {
     case 'lt1000000':
-      return '100万円以下';
+      return '100万円未満';
     case '1000000-9990000':
       return '100万円 - 999万円';
     case '10000000-99990000':
