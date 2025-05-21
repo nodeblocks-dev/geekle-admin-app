@@ -10,5 +10,5 @@ export const getErrorMessage = (nbError: Error & {code?: string}) => {
 };
 
 export const getTotalPages = (total: number, pageSize: number) => {
-  return Math.ceil(total / pageSize);
+  return Math.ceil(total / pageSize) || 1;
 };
