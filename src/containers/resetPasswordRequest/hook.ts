@@ -1,10 +1,10 @@
 import {useState} from 'react';
 
-import {successMessages} from '../../constants';
+import {successMessages, validationErrors} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, Toast} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
-import {validateEmail} from '../../utils/validation/common';
+import {validateEmail} from '../../utils/validation';
 import {ResultRender} from '../types';
 import {ResetPasswordRequestResultData} from './types';
 
@@ -33,7 +33,7 @@ export const useResetPasswordRequestPage = (
     if (name == 'email') {
       const validationResult = validateEmail(value);
       if (!validationResult.isValid) {
-        errorMessage = validationResult.errors[0] || '';
+        errorMessage = validationResult.errorMessage || validationErrors.EMAIL_INVALID;
       }
     }
 

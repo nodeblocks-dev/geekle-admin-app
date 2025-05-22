@@ -3,7 +3,7 @@ import './styles.css';
 import {type api} from '@basaldev/blocks-frontend-sdk';
 import {ListOrganizations} from '@nodeblocks/frontend-list-organization-block';
 
-import {customMessages, statuses} from '../../constants';
+import {statuses} from '../../constants';
 import {routes} from '../../routes';
 import {AuditStatus, CustomOrganization} from '../../types/organization';
 import {AsideBar} from '../../ui-kit/AsideBar';
@@ -119,7 +119,7 @@ export function ApplicationsList({
                 onPageChange: pagination.onPageChange,
               },
               emptyState: {
-                message: customMessages.NO_APPLICATIONS,
+                message: '利用申請がありません。',
               },
             },
           }}

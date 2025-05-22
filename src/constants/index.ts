@@ -22,8 +22,6 @@ export const statuses: Record<AuditStatus, string> = {
 export const errorMessages = {
   COMMON_ERROR: 'エラーが発生しました',
   ERROR_CREATING_INVITATION: 'メールアドレスはすでに存在します',
-  PASSWORD_NOT_MATCH: 'パスワードが一致しません',
-  ALL_FIELDS_REQUIRED: 'すべての欄にご記入ください',
   ERROR_ACCEPTING_INVITATION: 'アカウント作成に失敗しました',
   INVITATION_NOT_FOUND: '招待が見つかりません',
   FAILED_LOGIN: 'ログインに失敗しました',
@@ -55,17 +53,23 @@ export const successMessages = {
   LOGOUT_SUCCESS: 'ログアウトしました',
 };
 
-export const customMessages = {
-  NO_APPLICATIONS: '利用申請がありません。',
-};
-
 export const validationErrors = {
+  ALL_FIELDS_REQUIRED: 'すべての欄にご記入ください',
   PASSWORD_TOO_SHORT: (limit: number) => `パスワードは${limit}文字以上で入力してください`,
   PASSWORD_TOO_LONG: (limit: number) => `パスワードは${limit}文字以下で入力してください`,
-  PASSWORD_INVALID: '数字とアルファベットの小文字・大文字、特殊文字(!@#$%^&*()_+\\-=)を1文字以上含めてください',
+  PASSWORD_INVALID: 'パスワードは小文字、大文字、数字、記特殊文字(!@#$%^&*()_+\\-=)を含めてください',
+  PASSWORD_NOT_MATCH: 'パスワードが一致しません',
   STRING_TOO_SHORT: (limit: number) => `文字数は${limit}文字以上で入力してください`,
   STRING_TOO_LONG: (limit: number) => `文字数は${limit}文字以下で入力してください`,
-  INVALID_STRING: '文字列を入力してください',
+  PASSWORD_REQUIRED: 'パスワードを入力してください',
+  NAME_TOO_LONG: (limit: number) => `名前は${limit}文字以内で入力してください`,
+  NAME_INVALID: '名前に無効な文字が含まれています',
+  NAME_REQUIRED: '名前を入力してください',
+  EMAIL_REQUIRED: 'メールアドレスを入力してください',
+  EMAIL_INVALID: '有効なメールアドレスを入力してください',
+  PHONE_NUMBER_REQUIRED: '電話番号を入力してください',
+  PHONE_NUMBER_INVALID: '有効な電話番号を入力してください',
+  REQUIRED_FIELD: '必須項目です',
 };
 
 export const pageSize = {
