@@ -2,7 +2,8 @@ import {Button, InputText, Menu, MenuContainer, MenuItem, Modal, Typography} fro
 import {type api} from '@basaldev/blocks-frontend-sdk';
 import React, {useEffect, useState} from 'react';
 
-import {validateEmail} from '../../utils/validation/common';
+import {validationErrors} from '../../constants';
+import {validateEmail} from '../../utils/validation';
 
 export type HeaderSectionProps = {
   onInvite: (email: string) => void;
@@ -39,7 +40,7 @@ export const InviteMemberButton = ({onInvite}: InviteMemberButtonProps) => {
     setError('');
     const validationResult = validateEmail(value);
     if (!validationResult.isValid) {
-      setError(validationResult.errors[0] || '');
+      setError(validationResult.errorMessage || validationErrors.EMAIL_INVALID);
     }
   };
 

@@ -1,11 +1,10 @@
 import {useEffect, useState} from 'react';
 
-import {errorMessages} from '../../constants';
+import {errorMessages, validationErrors} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
-import {validatePassword} from '../../utils/validation/common';
-import {PasswordValidator} from '../../utils/validation/passwordValidator';
+import {validatePassword} from '../../utils/validation';
 import {ResultRender} from '../types';
 import {ResetPasswordSubmitResultData} from './types';
 
@@ -44,14 +43,14 @@ export const useResetPasswordSubmitPage = (
     if (name === 'password') {
       const validationResult = validatePassword(value);
       if (!validationResult.isValid) {
-        errorMessage = validationResult.errors[0] || '';
+        errorMessage = validationResult.errorMessage || validationErrors.PASSWORD_INVALID;
       }
     }
 
     if (name === 'confirmPassword') {
       const validationResult = validatePassword(data.password, value);
       if (!validationResult.isValid) {
-        errorMessage = validationResult.errors[0] || '';
+        errorMessage = validationResult.errorMessage || validationErrors.PASSWORD_INVALID;
       }
     }
 
@@ -67,12 +66,12 @@ export const useResetPasswordSubmitPage = (
 
   const onSubmitResetPassword = async (password: string, repeatPassword: string) => {
     if (!password || !repeatPassword) {
-      toast.error(errorMessages.ALL_FIELDS_REQUIRED);
+      toast.error(validationErrors.ALL_FIELDS_REQUIRED);
       return;
     }
-    const passwordValidationResult = new PasswordValidator(repeatPassword).validate(password);
+    const passwordValidationResult = validatePassword(password, repeatPassword);
     if (!passwordValidationResult.isValid) {
-      toast.error(passwordValidationResult.errors[0]);
+      toast.error(passwordValidationResult.errorMessage || validationErrors.PASSWORD_INVALID);
       return;
     }
     const res = await middleware.onResetPasswordSubmit({

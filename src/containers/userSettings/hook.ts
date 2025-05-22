@@ -1,19 +1,16 @@
 import {useState} from 'react';
 
-import {errorMessages, successMessages} from '../../constants';
+import {errorMessages, successMessages, validationErrors} from '../../constants';
 import {AppMiddleware, AppState} from '../../types/common';
 import {CustomUser} from '../../types/user';
-import {IValidatorResult} from '../../utils/validation';
-import {validateEmail, validateName, validatePassword, validatePhone} from '../../utils/validation/common';
-import {PasswordValidator} from '../../utils/validation/passwordValidator';
-import {StringValidator} from '../../utils/validation/stringValidator';
+import {validateEmail, validateName, validatePassword, validatePhoneNumber} from '../../utils/validation';
 import {ResultRender} from '../types';
 import {ModalType, UserSettingField, UserSettingFields, UserSettingsData} from './types';
 
-const validatorMap: Record<keyof Omit<UserSettingFields, 'repeatPassword'>, (value: string) => IValidatorResult> = {
+const validatorMap = {
   name: validateName,
   email: validateEmail,
-  phone: validatePhone,
+  phone: validatePhoneNumber,
   password: validatePassword,
   newPassword: validatePassword,
 };
@@ -118,13 +115,9 @@ export const useUserSettingsPage = (
   };
 
   const onPhoneChange = async (phone: string) => {
-    const phoneValidationResult = new StringValidator({
-      minLength: 6,
-      maxLength: 15,
-      regex: /^(0[789]0-?\d{4}-?\d{4}|0[1-9]\d{0,3}-?\d{2,4}-?\d{4}|\+81-?\d{1,4}-?\d{2,4}-?\d{4})$/,
-    }).validate(phone);
+    const phoneValidationResult = validatePhoneNumber(phone);
     if (!phoneValidationResult.isValid) {
-      toast.error(phoneValidationResult.errors[0]);
+      toast.error(phoneValidationResult.errorMessage || validationErrors.PHONE_NUMBER_INVALID);
       return;
     }
 
@@ -140,9 +133,9 @@ export const useUserSettingsPage = (
   };
 
   const onPasswordChange = async (password: string, newPassword: string, repeatPassword: string) => {
-    const passwordValidationResult = new PasswordValidator(repeatPassword).validate(newPassword);
+    const passwordValidationResult = validatePassword(newPassword, repeatPassword);
     if (!passwordValidationResult.isValid) {
-      toast.error(passwordValidationResult.errors[0] || '');
+      toast.error(passwordValidationResult.errorMessage || validationErrors.PASSWORD_INVALID);
       return;
     }
 
@@ -164,9 +157,9 @@ export const useUserSettingsPage = (
     setData(prev => ({...prev, [name]: value}));
 
     if (name === 'repeatPassword') {
-      const validationResult = new PasswordValidator(data.newPassword).validate(value);
+      const validationResult = validatePassword(data.newPassword, value);
       if (!validationResult.isValid) {
-        setErrors(prev => ({...prev, [name]: validationResult.errors[0]}));
+        setErrors(prev => ({...prev, [name]: validationResult.errorMessage || validationErrors.PASSWORD_INVALID}));
         return;
       }
       setErrors(prev => ({...prev, [name]: ''}));
@@ -175,7 +168,7 @@ export const useUserSettingsPage = (
 
     const validationResult = validatorMap[name](value);
     if (!validationResult.isValid) {
-      setErrors(prev => ({...prev, [name]: validationResult.errors[0]}));
+      setErrors(prev => ({...prev, [name]: validationResult.errorMessage || validationErrors.PASSWORD_INVALID}));
       return;
     }
     setErrors(prev => ({...prev, [name]: ''}));

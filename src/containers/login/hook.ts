@@ -1,9 +1,10 @@
 import {useState} from 'react';
 
+import {validationErrors} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
-import {validateEmail, validateLoginPassword} from '../../utils/validation/common';
+import {validateEmail, validateLoginPassword} from '../../utils/validation';
 import {PageResult} from '../types';
 import {LoginFormData, LoginResultData} from './types';
 
@@ -52,14 +53,14 @@ export const useLoginPage = (state: AppState, middleware: AppMiddleware, toast: 
     if (name === 'email') {
       const validationResult = validateEmail(value);
       if (!validationResult.isValid) {
-        errorMessage = validationResult.errors[0] || '';
+        errorMessage = validationResult.errorMessage || validationErrors.EMAIL_INVALID;
       }
     }
 
     if (name === 'password') {
       const validationResult = validateLoginPassword(value);
       if (!validationResult.isValid) {
-        errorMessage = validationResult.errors[0] || '';
+        errorMessage = validationResult.errorMessage || validationErrors.PASSWORD_INVALID;
       }
     }
 
