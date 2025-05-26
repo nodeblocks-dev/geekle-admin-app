@@ -51,8 +51,8 @@ function App() {
     <MatchingAppDomain
       applicationType={['admin']}
       serviceEndpoints={serviceEndpoints.domain}
-      logoutRedirectUrl="/login"
-      notLoggedInRedirect="/login"
+      logoutRedirectUrl={routes.login}
+      notLoggedInRedirect={routes.login}
       defaultWizardPage="base-info"
       sessionType="local_storage"
       loggedInRedirectUrl={routes.applications}
