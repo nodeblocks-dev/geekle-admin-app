@@ -5,10 +5,14 @@ import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
 import {validateEmail, validateLoginPassword} from '../../utils/validation';
-import {PageResult} from '../types';
+import {ResultRender} from '../types';
 import {LoginFormData, LoginResultData} from './types';
 
-export const useLoginPage = (state: AppState, middleware: AppMiddleware, toast: Toast): PageResult<LoginResultData> => {
+export const useLoginPage = (
+  state: AppState,
+  middleware: AppMiddleware,
+  toast: Toast,
+): ResultRender<LoginResultData> => {
   const [data, setData] = useState<LoginFormData>({
     email: '',
     password: '',
@@ -22,12 +26,6 @@ export const useLoginPage = (state: AppState, middleware: AppMiddleware, toast: 
   const isSubmitDisabled =
     Object.values(data).some(value => value === '') || Object.values(errors).some(value => value !== '');
 
-  if (middleware.isLoggedIn()) {
-    return {
-      type: 'redirect',
-      url: state.intendedUrl || routes.applications,
-    };
-  }
   const onLogin = async (email: string, password: string) => {
     const result = await middleware.onActionLogin({email, password});
     if (result?.ok) {
