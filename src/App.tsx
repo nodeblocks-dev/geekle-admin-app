@@ -37,6 +37,8 @@ const invertNavBarPages = [
   'user_settings',
 ];
 
+const disableLogout = ['login'] as const;
+
 const onBackRedirect = {
   organization_application_show_admin: routes.applications,
   organization_show_admin: routes.organizations,
@@ -184,7 +186,8 @@ function App() {
               title={title}
             />
             <main className={cx('main-container', invertNavBarPages.includes(state.currentPage) ? 'white' : 'gray')}>
-              {(state.isLoading || state.currentPage === 'launch_screen') && <LoadingScreen />}
+              {!disableLogout.includes(state.currentPage as (typeof disableLogout)[number]) &&
+                (state.isLoading || state.currentPage === 'launch_screen') && <LoadingScreen />}
               {Page}
             </main>
           </React.Fragment>
