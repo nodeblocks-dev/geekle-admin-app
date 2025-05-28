@@ -40,7 +40,7 @@ export function ApplicationPage({organization, onApprove, onReject}: Application
       value: organization.addressLine1 || '-',
     },
     {
-      key: '代表者名',
+      key: '担当者氏名',
       value: organization.customFields?.application_user_info.contact_name || '-',
     },
     {

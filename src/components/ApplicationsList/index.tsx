@@ -19,7 +19,7 @@ const columns = [
     },
   },
   {
-    header: '代表者名',
+    header: '担当者氏名',
     accessorFn: (row: CustomOrganization) => {
       return row.customFields?.application_user_info?.contact_name;
     },
