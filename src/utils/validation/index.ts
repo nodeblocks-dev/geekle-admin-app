@@ -24,8 +24,12 @@ export const validateName = (value: string): ValidationResult => {
 
 export const validateEmail = (value: string): ValidationResult => {
   // Empty check
-  if (!value.trim()) {
+  if (!value || !value.trim()) {
     return {isValid: false, errorMessage: validationErrors.EMAIL_REQUIRED};
+  }
+
+  if (value.length > limits.email.maxLength) {
+    return {isValid: false, errorMessage: validationErrors.STRING_TOO_LONG(limits.email.maxLength)};
   }
 
   // Email regex
@@ -42,7 +46,7 @@ export const validateEmail = (value: string): ValidationResult => {
 
 export const validatePhoneNumber = (value: string): ValidationResult => {
   // Empty check
-  if (!value.trim()) {
+  if (!value || !value.trim()) {
     return {isValid: false, errorMessage: validationErrors.PHONE_NUMBER_REQUIRED};
   }
 
