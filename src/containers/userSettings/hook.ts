@@ -3,7 +3,13 @@ import {useState} from 'react';
 import {errorMessages, successMessages, validationErrors} from '../../constants';
 import {AppMiddleware, AppState} from '../../types/common';
 import {CustomUser} from '../../types/user';
-import {validateEmail, validateName, validatePassword, validatePhoneNumber} from '../../utils/validation';
+import {
+  validateEmail,
+  validateLoginPassword,
+  validateName,
+  validatePassword,
+  validatePhoneNumber,
+} from '../../utils/validation';
 import {ResultRender} from '../types';
 import {ModalType, UserSettingField, UserSettingFields, UserSettingsData} from './types';
 
@@ -11,7 +17,7 @@ const validatorMap = {
   name: validateName,
   email: validateEmail,
   phone: validatePhoneNumber,
-  password: validatePassword,
+  password: validateLoginPassword,
   newPassword: validatePassword,
 };
 
