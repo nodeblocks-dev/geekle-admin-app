@@ -75,6 +75,14 @@ aside {
 }
 
 #root button[role="tab"][type="button"] {
+
+    width: auto;
+    height: 56px;
+    padding: 0 24px;
+    min-width: 182px;
+    font-size: 14px;
+    font-weight: 400;
+
     @media screen and (max-width: 1280px) {
         width: 150px;
         box-sizing: border-box;
