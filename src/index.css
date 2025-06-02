@@ -75,7 +75,6 @@ aside {
 }
 
 #root button[role="tab"][type="button"] {
-
     width: auto;
     height: 56px;
     padding: 0 24px;
@@ -93,6 +92,10 @@ aside {
     @media screen and (max-width: 768px) {
         padding: 0 4px;
         width: 70px;
+    }
+
+    &:hover {
+        background-color: var(--color-feedback-mid-emphasis);
     }
 }
 /* fix focus color on all inputs */
