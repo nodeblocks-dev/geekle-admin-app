@@ -40,8 +40,8 @@ export const errorMessages = {
 export const successMessages = {
   ACCOUNT_CREATED: 'アカウント作成が完了しました',
   INVITATION_SENT: '招待メールの送信が完了しました',
-  REJECT_APPLICATION: (organizationName: string) => `${organizationName}を却下しました`,
-  APPROVE_APPLICATION: (organizationName: string) => `${organizationName}を承認しました`,
+  REJECT_APPLICATION: (organizationName: string) => `${organizationName}の申請を却下しました`,
+  APPROVE_APPLICATION: (organizationName: string) => `${organizationName}を申請を承認しました`,
   USER_UNLOCKED: (name: string) => `${name}の利用を再開しました。`,
   USER_LOCKED: (name: string) => `${name}の利用を停止しました。`,
   NAME_CHANGED: '氏名の変更が完了しました。',
