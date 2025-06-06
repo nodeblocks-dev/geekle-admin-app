@@ -1,5 +1,5 @@
 import NoIcon from '../assets/no_icon.png';
-import NoImage from '../assets/no_image.png';
+import NoImage from '../assets/no_image.svg';
 import {AuditStatus} from '../types/organization';
 
 export const NoImageUrl = NoImage;
