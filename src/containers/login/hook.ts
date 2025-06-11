@@ -4,7 +4,7 @@ import {validationErrors} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
-import {validateEmail, validateLoginPassword} from '../../utils/validation';
+import {validateEmailOnBlur, validateEmailOnChange, validateLoginPassword} from '../../utils/validation';
 import {ResultRender} from '../types';
 import {LoginFormData, LoginResultData} from './types';
 
@@ -49,7 +49,7 @@ export const useLoginPage = (
     let errorMessage = '';
 
     if (name === 'email') {
-      const validationResult = validateEmail(value);
+      const validationResult = validateEmailOnChange(value);
       if (!validationResult.isValid) {
         errorMessage = validationResult.errorMessage || validationErrors.EMAIL_INVALID;
       }
@@ -65,12 +65,30 @@ export const useLoginPage = (
     return errorMessage;
   };
 
+  const validateInputOnBlur = (value: string, name: string) => {
+    let errorMessage = '';
+
+    if (name === 'email') {
+      const validationResult = validateEmailOnBlur(value);
+      if (!validationResult.isValid) {
+        errorMessage = validationResult.errorMessage || '';
+      }
+    }
+
+    return errorMessage;
+  };
+
   const onInputChange = (value: string, name?: string) => {
     if (name) {
       setData({...data, [name]: value});
       const errorMessage = validateInput(value, name);
       setErrors({...errors, [name]: errorMessage});
     }
+  };
+
+  const onInputBlur = (value: string, name: string) => {
+    const errorMessage = validateInputOnBlur(value, name);
+    setErrors({...errors, [name]: errorMessage});
   };
 
   return {
@@ -82,6 +100,7 @@ export const useLoginPage = (
       errors,
       isSubmitDisabled,
       onInputChange,
+      onInputBlur,
     },
   };
 };
