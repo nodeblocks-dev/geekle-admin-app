@@ -2,6 +2,21 @@
     background-color: var(--color-surface-primary);
     margin-top: 35px;
     width: 100%;
+
+    form {
+
+        >:first-child {
+            gap: var(--spacing-l)
+        }
+
+        button[type="submit"] {
+            font-weight: bold;
+            font-size: var(--text-md);
+            span:not(.loading-icon) {
+                display: none;
+            }
+        }
+    }
 }
 
 .nbb-signin-forgot-password {

@@ -11,7 +11,7 @@ export type LoginPageProps = {
 export const LoginPage = ({state, middleware, toast}: LoginPageProps) => {
   const loginPage = useLoginPage(state, middleware, toast);
 
-  const {isLoading, onLogin, data, errors, isSubmitDisabled, onInputChange} = loginPage.data;
+  const {isLoading, onLogin, data, errors, isSubmitDisabled, onInputChange, onInputBlur} = loginPage.data;
   return (
     <SigninPage
       isLoading={isLoading}
@@ -20,6 +20,7 @@ export const LoginPage = ({state, middleware, toast}: LoginPageProps) => {
       errors={errors}
       isSubmitDisabled={isSubmitDisabled}
       onInputChange={onInputChange}
+      onInputBlur={onInputBlur}
     />
   );
 };

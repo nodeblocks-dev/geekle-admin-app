@@ -5,6 +5,7 @@ export type LoginResultData = {
   errors: LoginFormData;
   isSubmitDisabled: boolean;
   onInputChange: (value: string, name?: string) => void;
+  onInputBlur: (value: string, name: string) => void;
 };
 
 export type LoginFormData = {
