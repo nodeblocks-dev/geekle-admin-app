@@ -3,7 +3,7 @@ import {type api} from '@basaldev/blocks-frontend-sdk';
 import React, {useEffect, useState} from 'react';
 
 import {validationErrors} from '../../constants';
-import {validateEmail} from '../../utils/validation';
+import {validateEmailOnBlur, validateEmailOnChange} from '../../utils/validation';
 
 export type HeaderSectionProps = {
   onInvite: (email: string) => void;
@@ -38,7 +38,7 @@ export const InviteMemberButton = ({onInvite}: InviteMemberButtonProps) => {
     setEmail(value);
 
     setError('');
-    const validationResult = validateEmail(value);
+    const validationResult = validateEmailOnChange(value);
     if (!validationResult.isValid) {
       setError(validationResult.errorMessage || validationErrors.EMAIL_INVALID);
     }
@@ -48,7 +48,25 @@ export const InviteMemberButton = ({onInvite}: InviteMemberButtonProps) => {
     onInvite(email);
   };
 
+  const validateInputOnBlur = (value: string, name: string) => {
+    let errorMessage = '';
+
+    if (name === 'email') {
+      const validationResult = validateEmailOnBlur(value);
+      if (!validationResult.isValid) {
+        errorMessage = validationResult.errorMessage || '';
+      }
+    }
+
+    return errorMessage;
+  };
+
   const isSubmitDisabled = error !== '' || email === '';
+
+  const onInputBlur = ({target: {name, value}}: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const errorMessage = validateInputOnBlur(value, name);
+    setError(errorMessage);
+  };
 
   return (
     <React.Fragment>
@@ -95,6 +113,8 @@ export const InviteMemberButton = ({onInvite}: InviteMemberButtonProps) => {
               onChange={handleChange}
               errorText={error}
               value={email}
+              onBlur={onInputBlur}
+              name="email"
             />
           </form>
         }
