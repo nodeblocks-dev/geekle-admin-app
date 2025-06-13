@@ -46,7 +46,6 @@ export function ResetPasswordSubmitPage({
           placeholder: '新しいパスワードを入力',
           onChange: onInputChange,
           errorText: errors.password,
-          // @ts-expect-error todo: fix backend types
           value: data.password,
         },
         ConfirmPasswordField: {
@@ -54,7 +53,6 @@ export function ResetPasswordSubmitPage({
           placeholder: '新しいパスワードを再入力',
           onChange: onInputChange,
           errorText: errors.confirmPassword,
-          // @ts-expect-error todo: fix backend types
           value: data.confirmPassword,
         },
         ResetPasswordButton: {
