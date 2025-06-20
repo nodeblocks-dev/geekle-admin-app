@@ -111,6 +111,10 @@ export function OrganizationsList({
                 totalPages: pagination.totalPages,
                 onPageChange: pagination.onPageChange,
               },
+              emptyState: {
+                icon: 'maps_home_work',
+                message: '利用中の企業はまだありません',
+              },
             },
           }}
           columns={columns}

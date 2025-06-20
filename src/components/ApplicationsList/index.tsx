@@ -90,6 +90,25 @@ export interface ApplicationsListProps {
   onRowClick: (id: string) => void;
 }
 
+const emptyMessageStage = {
+  [AuditStatus.WAITING_FOR_REVIEW]: {
+    icon: 'approval',
+    message: '審査が必要な利用申請はありません',
+  },
+  [AuditStatus.APPROVED]: {
+    icon: 'approval',
+    message: '承認済みの利用申請はありません',
+  },
+  [AuditStatus.REJECTED]: {
+    icon: 'approval',
+    message: '却下された利用申請はありません',
+  },
+  all: {
+    icon: 'approval',
+    message: '利用申請はまだありません',
+  },
+};
+
 export function ApplicationsList({
   organizations,
   isMenuOpen,
@@ -119,7 +138,8 @@ export function ApplicationsList({
                 onPageChange: pagination.onPageChange,
               },
               emptyState: {
-                message: '利用申請がありません。',
+                icon: emptyMessageStage[tab as keyof typeof emptyMessageStage].icon,
+                message: emptyMessageStage[tab as keyof typeof emptyMessageStage].message,
               },
             },
           }}

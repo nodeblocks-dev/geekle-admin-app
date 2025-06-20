@@ -103,6 +103,10 @@ export const MembersList = ({
           }}
           columns={columns}
           data={members}
+          emptyDataView={{
+            icon: 'person',
+            message: 'メンバーはまだありません',
+          }}
         >
           {({defaultBlocks}) => {
             const blocks = {

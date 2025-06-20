@@ -78,6 +78,10 @@ export const UsersList = ({isMenuOpen, onMenuOpen, members, onRedirect, paginati
           data={members}
           columns={columns}
           onNavigate={onRowClick}
+          emptyDataView={{
+            icon: 'computer',
+            message: 'ユーザーはまだありません',
+          }}
         >
           {({defaultBlocks}) => {
             const blocks = {
