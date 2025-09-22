@@ -1,6 +1,6 @@
-import './styles.css';
+import "./styles.css";
 
-import {ResetPassword} from '@nodeblocks/frontend-reset-password-block';
+import { ResetPassword } from "@nodeblocks/frontend-reset-password-block";
 
 type FormValues = {
   password: string;
@@ -39,24 +39,24 @@ export function ResetPasswordSubmitPage({
       onResetPassword={handleSubmitResetPassword}
       fieldOptions={{
         Title: {
-          content: 'パスワードの再設定',
+          content: "パスワードの再設定",
         },
         PasswordField: {
-          label: '新しいパスワード',
-          placeholder: '新しいパスワードを入力',
+          label: "新しいパスワード",
+          placeholder: "新しいパスワードを入力",
           onChange: onInputChange,
           errorText: errors.password,
           value: data.password,
         },
         ConfirmPasswordField: {
-          label: '新しいパスワードを再入力',
-          placeholder: '新しいパスワードを再入力',
+          label: "新しいパスワードを再入力",
+          placeholder: "新しいパスワードを再入力",
           onChange: onInputChange,
           errorText: errors.confirmPassword,
           value: data.confirmPassword,
         },
         ResetPasswordButton: {
-          children: '送信',
+          children: "送信",
           disable: isSubmitDisabled,
         },
       }}

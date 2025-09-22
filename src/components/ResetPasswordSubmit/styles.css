@@ -1,13 +1,13 @@
 #root .nbb-reset-password {
-    margin-top: 35px;
-    background-color: var(--color-surface-primary);
-    width: 496px;
-    border-radius: 12px;
-    padding: 48px 40px 48px 40px;
+  margin-top: 35px;
+  background-color: var(--color-surface-primary);
+  width: 496px;
+  border-radius: 12px;
+  padding: 48px 40px 48px 40px;
 
-    .nbb-title {
-        font-size: 25px;
-        font-weight: 600;
-        text-align: center;
-    }
+  .nbb-title {
+    font-size: 25px;
+    font-weight: 600;
+    text-align: center;
+  }
 }

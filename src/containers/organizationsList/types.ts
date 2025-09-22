@@ -1,5 +1,5 @@
-import {Pagination} from '../../types/common';
-import {CustomOrganization} from '../../types/organization';
+import { Pagination } from "../../types/common";
+import { CustomOrganization } from "../../types/organization";
 
 export type OrganizationListResultData = {
   isLoading: boolean;

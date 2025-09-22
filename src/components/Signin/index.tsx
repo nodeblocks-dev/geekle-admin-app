@@ -1,11 +1,11 @@
-import './styles.css';
+import "./styles.css";
 
-import {Typography} from '@basaldev/blocks-frontend-framework';
-import {SignIn as SignInBlock} from '@nodeblocks/frontend-signin-block';
-import React from 'react';
+import { Typography } from "@basaldev/blocks-frontend-framework";
+import { SignIn as SignInBlock } from "@nodeblocks/frontend-signin-block";
+import React from "react";
 
-import {routes} from '../../routes';
-import {LoadingIcon} from '../../ui-kit/LoadingIcon';
+import { routes } from "../../routes";
+import { LoadingIcon } from "../../ui-kit/LoadingIcon";
 
 export type LoginPageProps = {
   isLoading: boolean;
@@ -32,14 +32,19 @@ export function SigninPage({
   onInputBlur,
 }: LoginPageProps) {
   const handleLoginSubmit = async (data: LoginFormData) => {
-    const {email, password} = data;
+    const { email, password } = data;
     await onLogin(email, password);
   };
 
   return (
-    <SignInBlock onSubmit={handleLoginSubmit} onChange={() => {}} data={data} className="sign-in-block">
+    <SignInBlock
+      onSubmit={handleLoginSubmit}
+      onChange={() => {}}
+      data={data}
+      className="sign-in-block"
+    >
       {/* eslint-disable-next-line */}
-      {({defaultBlocks: {gotoSignUp: _, ...defaultBlocks}, defaultBlockOrder}) => {
+      {({ defaultBlocks: { gotoSignUp: _, ...defaultBlocks }, defaultBlockOrder }) => {
         return {
           blocks: {
             ...defaultBlocks,
@@ -51,7 +56,7 @@ export function SigninPage({
                 onChange={onInputChange}
                 value={data.email}
                 errorText={errors.email}
-                onBlur={({target}) => onInputBlur(target.value, target.name)}
+                onBlur={({ target }) => onInputBlur(target.value, target.name)}
                 isRequired={false}
               />
             ),

@@ -1,12 +1,12 @@
-import './styles.css';
+import "./styles.css";
 
-import {ViewOrganization} from '@nodeblocks/frontend-view-organization-block';
-import React from 'react';
+import { ViewOrganization } from "@nodeblocks/frontend-view-organization-block";
+import React from "react";
 
-import {statuses} from '../../constants';
-import {AuditStatus, CustomOrganization} from '../../types/organization';
-import {formatCapitalRange} from '../../utils/organizationFormatter';
-import {ApplicationPageFooter, HeaderBlock} from './blocks';
+import { statuses } from "../../constants";
+import { AuditStatus, CustomOrganization } from "../../types/organization";
+import { formatCapitalRange } from "../../utils/organizationFormatter";
+import { ApplicationPageFooter, HeaderBlock } from "./blocks";
 
 export type ApplicationPageProps = {
   organization: CustomOrganization;
@@ -14,54 +14,54 @@ export type ApplicationPageProps = {
   onReject: () => void;
 };
 
-export function ApplicationPage({organization, onApprove, onReject}: ApplicationPageProps) {
+export function ApplicationPage({ organization, onApprove, onReject }: ApplicationPageProps) {
   const clientInfo = [
     {
-      key: '担当者氏名',
-      value: organization.customFields?.application_user_info.contact_name || '',
+      key: "担当者氏名",
+      value: organization.customFields?.application_user_info.contact_name || "",
     },
     {
-      key: '担当者メールアドレス',
-      value: organization.customFields?.application_user_info.contact_email_address || '',
+      key: "担当者メールアドレス",
+      value: organization.customFields?.application_user_info.contact_email_address || "",
     },
     {
-      key: '担当者電話番号',
-      value: organization.customFields?.application_user_info.contact_phone_number || '',
+      key: "担当者電話番号",
+      value: organization.customFields?.application_user_info.contact_phone_number || "",
     },
   ];
 
   const companyInfo = [
     {
-      key: '会社名',
-      value: organization.name || '-',
+      key: "会社名",
+      value: organization.name || "-",
     },
     {
-      key: '本社所在地',
-      value: organization.addressLine1 || '-',
+      key: "本社所在地",
+      value: organization.addressLine1 || "-",
     },
     {
-      key: '担当者氏名',
-      value: organization.customFields?.application_user_info.contact_name || '-',
+      key: "担当者氏名",
+      value: organization.customFields?.application_user_info.contact_name || "-",
     },
     {
-      key: '資本金',
-      value: `${formatCapitalRange(organization.customFields?.capital_range) || '-'}`,
+      key: "資本金",
+      value: `${formatCapitalRange(organization.customFields?.capital_range) || "-"}`,
     },
     {
-      key: '従業員数',
-      value: `${organization.size || '-'}`,
+      key: "従業員数",
+      value: `${organization.size || "-"}`,
     },
     {
-      key: '業種',
-      value: organization.customFields?.industry || '-',
+      key: "業種",
+      value: organization.customFields?.industry || "-",
     },
     {
-      key: 'ホームページ',
-      value: organization.url || '-',
+      key: "ホームページ",
+      value: organization.url || "-",
     },
     {
-      key: '募集予定のポジション概要',
-      value: organization.customFields?.upcoming_hiring_positions || '-',
+      key: "募集予定のポジション概要",
+      value: organization.customFields?.upcoming_hiring_positions || "-",
     },
   ];
 
@@ -69,16 +69,16 @@ export function ApplicationPage({organization, onApprove, onReject}: Application
     <React.Fragment>
       <div className="application-page-container">
         <HeaderBlock
-          companyName={organization?.name || ''}
-          companyStatus={statuses[organization.auditStatus as keyof typeof statuses] || ''}
-          color={organization.auditStatus === 'approved' ? 'blue' : 'gray'}
+          companyName={organization?.name || ""}
+          companyStatus={statuses[organization.auditStatus as keyof typeof statuses] || ""}
+          color={organization.auditStatus === "approved" ? "blue" : "gray"}
         />
         <ViewOrganization
           gap="6XS"
-          blockOrder={['corporateInformation', 'aboutCompany']}
-          defaultTagIcon={'hide_source'}
+          blockOrder={["corporateInformation", "aboutCompany"]}
+          defaultTagIcon={"hide_source"}
         >
-          {({defaultBlocks, blockOrder}) => {
+          {({ defaultBlocks, blockOrder }) => {
             //todo: fix type
             // eslint-disable-next-line @typescript-eslint/ban-ts-comment
             //@ts-ignore
@@ -88,9 +88,9 @@ export function ApplicationPage({organization, onApprove, onReject}: Application
                   ...defaultInfoBlock,
                   props: {
                     ...defaultInfoBlock.props,
-                    icon: '',
+                    icon: "",
                     data: clientInfo,
-                    label: '担当者情報',
+                    label: "担当者情報",
                   },
                 }
               : {};
@@ -100,9 +100,9 @@ export function ApplicationPage({organization, onApprove, onReject}: Application
                   ...defaultInfoBlock,
                   props: {
                     ...defaultInfoBlock.props,
-                    icon: '',
+                    icon: "",
                     data: companyInfo,
-                    label: '会社情報',
+                    label: "会社情報",
                   },
                 }
               : {};
@@ -119,7 +119,11 @@ export function ApplicationPage({organization, onApprove, onReject}: Application
         </ViewOrganization>
       </div>
       {organization.auditStatus === AuditStatus.WAITING_FOR_REVIEW && (
-        <ApplicationPageFooter companyName={organization.name || '-'} onApprove={onApprove} onReject={onReject} />
+        <ApplicationPageFooter
+          companyName={organization.name || "-"}
+          onApprove={onApprove}
+          onReject={onReject}
+        />
       )}
     </React.Fragment>
   );

@@ -1,4 +1,4 @@
-import {CustomOrganization} from '../../types/organization';
+import { CustomOrganization } from "../../types/organization";
 
 export type OrganizationApplicationShowAdminResultData = {
   onApprove: () => Promise<void>;

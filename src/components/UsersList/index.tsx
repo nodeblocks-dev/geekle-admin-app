@@ -1,12 +1,12 @@
-import './styles.css';
+import "./styles.css";
 
-import {type api} from '@basaldev/blocks-frontend-sdk';
-import {ListUsers} from '@nodeblocks/frontend-list-users-block';
+import { type api } from "@basaldev/blocks-frontend-sdk";
+import { ListUsers } from "@nodeblocks/frontend-list-users-block";
 
-import {routes} from '../../routes';
-import {AsideBar} from '../../ui-kit/AsideBar';
-import {formatDate} from '../../utils/dateFormatter';
-import {HeaderSection} from './blocks';
+import { routes } from "../../routes";
+import { AsideBar } from "../../ui-kit/AsideBar";
+import { formatDate } from "../../utils/dateFormatter";
+import { HeaderSection } from "./blocks";
 
 export type UsersListProps = {
   isMenuOpen: boolean;
@@ -26,8 +26,8 @@ const columns = [
       return row.name;
     },
     props: {
-      header: '氏名',
-      accessorKey: 'name',
+      header: "氏名",
+      accessorKey: "name",
       meta: {
         shouldStretch: true,
       },
@@ -38,8 +38,8 @@ const columns = [
       return formatDate(row.createdAt);
     },
     props: {
-      header: '登録日',
-      accessorKey: 'createdAt',
+      header: "登録日",
+      accessorKey: "createdAt",
       meta: {
         shouldStretch: true,
       },
@@ -47,11 +47,11 @@ const columns = [
   },
   {
     accessor: (row: api.UserResponse) => {
-      return row.isLocked ? '利用停止中' : '利用中';
+      return row.isLocked ? "利用停止中" : "利用中";
     },
     props: {
-      header: 'ステータス',
-      accessorKey: 'isLocked',
+      header: "ステータス",
+      accessorKey: "isLocked",
       meta: {
         shouldStretch: true,
       },
@@ -59,7 +59,13 @@ const columns = [
   },
 ];
 
-export const UsersList = ({isMenuOpen, onMenuOpen, members, onRedirect, pagination}: UsersListProps) => {
+export const UsersList = ({
+  isMenuOpen,
+  onMenuOpen,
+  members,
+  onRedirect,
+  pagination,
+}: UsersListProps) => {
   const onRowClick = (id: string) => {
     onRedirect(`${routes.users}/${id}`);
   };
@@ -74,16 +80,16 @@ export const UsersList = ({isMenuOpen, onMenuOpen, members, onRedirect, paginati
             totalPages: pagination.totalPages,
             onPageChange: pagination.onPageChange,
           }}
-          rowHref={row => row.id}
+          rowHref={(row) => row.id}
           data={members}
           columns={columns}
           onNavigate={onRowClick}
           emptyDataView={{
-            icon: 'computer',
-            message: 'ユーザーはまだありません',
+            icon: "computer",
+            message: "ユーザーはまだありません",
           }}
         >
-          {({defaultBlocks}) => {
+          {({ defaultBlocks }) => {
             const blocks = {
               ...defaultBlocks,
               Title: () => <HeaderSection />,

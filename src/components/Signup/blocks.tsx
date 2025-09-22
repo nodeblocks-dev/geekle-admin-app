@@ -1,11 +1,11 @@
-import {Typography} from '@basaldev/blocks-frontend-framework';
-import {TextFormField} from '@nodeblocks/frontend-signup-block';
+import { Typography } from "@basaldev/blocks-frontend-framework";
+import { TextFormField } from "@nodeblocks/frontend-signup-block";
 
 export type EmailBlockProps = {
   email: string;
 };
 
-export const EmailBlock = ({email}: EmailBlockProps) => {
+export const EmailBlock = ({ email }: EmailBlockProps) => {
   return (
     <div className="signup-email-block">
       <Typography size="S" weight="bold" color="mid-emphasis">
@@ -24,7 +24,7 @@ type NameFieldProps = {
   nameError: string;
 };
 
-export const NameField = ({onNameChange, value, nameError}: NameFieldProps) => {
+export const NameField = ({ onNameChange, value, nameError }: NameFieldProps) => {
   return (
     <div className="signup-password-fields">
       <TextFormField

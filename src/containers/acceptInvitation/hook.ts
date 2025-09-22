@@ -1,56 +1,56 @@
-import {useState} from 'react';
+import { useState } from "react";
 
-import {errorMessages, successMessages, validationErrors} from '../../constants';
-import {routes} from '../../routes';
-import {AppMiddleware, Toast} from '../../types/common';
-import {validateName, validatePassword} from '../../utils/validation';
-import {PageResult} from '../types';
-import {AcceptInvitationResultData, SignupFormData} from './types';
+import { errorMessages, successMessages, validationErrors } from "../../constants";
+import { routes } from "../../routes";
+import { AppMiddleware, Toast } from "../../types/common";
+import { validateName, validatePassword } from "../../utils/validation";
+import { PageResult } from "../types";
+import { AcceptInvitationResultData, SignupFormData } from "./types";
 
 export const useAcceptInvitationPage = (
   middleware: AppMiddleware,
-  toast: Toast,
+  toast: Toast
 ): PageResult<AcceptInvitationResultData> => {
-  const path = window.location.pathname?.split('/');
+  const path = window.location.pathname?.split("/");
   const token = path[path.length - 1];
   const invitationId = path[path.length - 2];
 
   const searchParams = new URLSearchParams(window.location.search);
-  const email = (searchParams.get('email') || '').replace(' ', '+');
+  const email = (searchParams.get("email") || "").replace(" ", "+");
 
   const [showPassword, setShowPassword] = useState(false);
   const [showRepeatPassword, setShowRepeatPassword] = useState(false);
 
   const [data, setData] = useState<SignupFormData>({
-    name: '',
-    password: '',
-    repeatPassword: '',
+    name: "",
+    password: "",
+    repeatPassword: "",
   });
 
   const [errors, setErrors] = useState<SignupFormData>({
-    name: '',
-    password: '',
-    repeatPassword: '',
+    name: "",
+    password: "",
+    repeatPassword: "",
   });
 
   function validateInput(value: string, name?: string) {
-    let errorMessage = '';
+    let errorMessage = "";
 
-    if (name === 'name') {
+    if (name === "name") {
       const validationResult = validateName(value);
       if (!validationResult.isValid) {
         errorMessage = validationResult.errorMessage || validationErrors.NAME_INVALID;
       }
     }
 
-    if (name === 'password') {
+    if (name === "password") {
       const validationResult = validatePassword(value);
       if (!validationResult.isValid) {
         errorMessage = validationResult.errorMessage || validationErrors.PASSWORD_INVALID;
       }
     }
 
-    if (name === 'repeatPassword') {
+    if (name === "repeatPassword") {
       const validationResult = validatePassword(data.password, value);
       if (!validationResult.isValid) {
         errorMessage = validationResult.errorMessage || validationErrors.PASSWORD_INVALID;
@@ -61,10 +61,10 @@ export const useAcceptInvitationPage = (
   }
 
   function onInputChange(value: string, name?: string) {
-    if (name) setData({...data, [name]: value});
+    if (name) setData({ ...data, [name]: value });
 
     const errorMessage = validateInput(value, name);
-    if (name) setErrors({...errors, [name]: errorMessage});
+    if (name) setErrors({ ...errors, [name]: errorMessage });
   }
 
   function onShowPasswordClick() {
@@ -76,7 +76,8 @@ export const useAcceptInvitationPage = (
   }
 
   const isSubmitDisabled =
-    Object.values(data).some(value => value === '') || Object.values(errors).some(value => value !== '');
+    Object.values(data).some((value) => value === "") ||
+    Object.values(errors).some((value) => value !== "");
 
   const onAcceptInvitation = async (name: string, password: string, repeatPassword: string) => {
     if (!name || !password || !repeatPassword) {
@@ -101,7 +102,7 @@ export const useAcceptInvitationPage = (
       name,
       password,
       token,
-      typeId: '100',
+      typeId: "100",
     });
     if (res.ok) {
       await middleware.onActionLogin({
@@ -116,7 +117,7 @@ export const useAcceptInvitationPage = (
   };
 
   return {
-    type: 'render',
+    type: "render",
     data: {
       onAcceptInvitation,
       email,

@@ -1,101 +1,102 @@
-    .application-header-wrapper {
-       display: flex;
-       flex-direction: row;
-       justify-content: space-between;
-       width: 100%;
-       padding: 48px 16px 0 16px;
-       align-items: center;
-    }
+.application-header-wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+  padding: 48px 16px 0 16px;
+  align-items: center;
+}
 
-    .application-status-block {
-        padding: 8px 16px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 296px;
-        height: 50px;
-        border-radius: 8px;
-        margin-top: 10px;
-    }
+.application-status-block {
+  padding: 8px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 296px;
+  height: 50px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
 
-    .application-status-block.blue {
-        background-color: var(--color-primary-25);
-    }
+.application-status-block.blue {
+  background-color: var(--color-primary-25);
+}
 
-    .application-status-block.gray {
-        background-color: var(--color-surface-secondary);
-    }
+.application-status-block.gray {
+  background-color: var(--color-surface-secondary);
+}
 
-    #root .application-page-container {
-        width: 920px;
-        padding-bottom: 100px;
+#root .application-page-container {
+  width: 920px;
+  padding-bottom: 100px;
 
-        .nbb-view-organization {
-            span {
-                white-space: pre-wrap;
-            }
-        }
+  .nbb-view-organization {
+    span {
+      white-space: pre-wrap;
     }
+  }
+}
 
-    .nbb-descriptionn-detail-value {
-        padding-left: 24px;
-    }
+.nbb-descriptionn-detail-value {
+  padding-left: 24px;
+}
 
-    #root .nbb-corp-tag {
-        font-size: 14px;
-    }
+#root .nbb-corp-tag {
+  font-size: 14px;
+}
 
-    #root .nbb-corp-value {
-        font-size: 14px;
-    }
+#root .nbb-corp-value {
+  font-size: 14px;
+}
 
-    #root .nbb-descriptionn-detail-title {
-        font-size: 18px;
-    }
+#root .nbb-descriptionn-detail-title {
+  font-size: 18px;
+}
 
-    .application-page-footer {
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
-        width: 100%;
-        padding: 24px;
-        gap: 16px;
-        position: fixed;
-        bottom: 0;
-        background-color: var(--color-surface-primary);
-        box-shadow: 0 -4px 10px 0px rgba(0, 0, 0, 0.15);
-    }
+.application-page-footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  width: 100%;
+  padding: 24px;
+  gap: 16px;
+  position: fixed;
+  bottom: 0;
+  background-color: var(--color-surface-primary);
+  box-shadow: 0 -4px 10px 0px rgba(0, 0, 0, 0.15);
+}
 
-    body [class*="_modal--medium_"] {
-        width: 496px;
-        max-width: 496px;
-        padding: var(--spacing-xxl);
-    }
-    body [class*="_icon--size--x--large_"] {
-        font-size: 40px
-    }
-    body [class*="_modal--content--title_"] {
-        padding-bottom: 0;
-    }
-    body [class*="_modal--header_"] [class*="_modal--title--icon_"] {
-        margin-bottom: var(--spacing-xs);
-    }
-    body [class*="_modal--header_"] {
-        margin-bottom: var(--spacing-l);
-    }
-    body [class*="_modal--content_"][class*="_modal--content--size--medium_"] {
-        margin-bottom: var(--spacing-l);
-        padding: 0;
-    }
-    .nav-back-button span, .members-list-nav-menu-dots {
-        display: inline-block;
-        align-items: center;
-        justify-content: center;
-        padding: 8px;
-        border-radius: 50%;
-        transition: background-color 0.3s;
-    
-        &:hover {
-            background-color: #C9D0DA80;
-        }
-    }
+body [class*="_modal--medium_"] {
+  width: 496px;
+  max-width: 496px;
+  padding: var(--spacing-xxl);
+}
+body [class*="_icon--size--x--large_"] {
+  font-size: 40px;
+}
+body [class*="_modal--content--title_"] {
+  padding-bottom: 0;
+}
+body [class*="_modal--header_"] [class*="_modal--title--icon_"] {
+  margin-bottom: var(--spacing-xs);
+}
+body [class*="_modal--header_"] {
+  margin-bottom: var(--spacing-l);
+}
+body [class*="_modal--content_"][class*="_modal--content--size--medium_"] {
+  margin-bottom: var(--spacing-l);
+  padding: 0;
+}
+.nav-back-button span,
+.members-list-nav-menu-dots {
+  display: inline-block;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background-color 0.3s;
+
+  &:hover {
+    background-color: #c9d0da80;
+  }
+}

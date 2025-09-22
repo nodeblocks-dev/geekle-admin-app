@@ -1,13 +1,13 @@
-import './styles.css';
+import "./styles.css";
 
-import {ViewOrganization} from '@nodeblocks/frontend-view-organization-block';
-import {Attribute, Category} from '@nodeblocks/matching-app-domain/dist/types/catalog';
-import React, {useMemo} from 'react';
+import { ViewOrganization } from "@nodeblocks/frontend-view-organization-block";
+import { Attribute, Category } from "@nodeblocks/matching-app-domain/dist/types/catalog";
+import React, { useMemo } from "react";
 
-import {compensationAmountValues, compensationTypeValues} from '../../constants';
-import {CustomUser, UserCustomFields} from '../../types/user';
-import {formatDate} from '../../utils/dateFormatter';
-import {HeaderBlock, UserPageFooter} from './blocks';
+import { compensationAmountValues, compensationTypeValues } from "../../constants";
+import { CustomUser, UserCustomFields } from "../../types/user";
+import { formatDate } from "../../utils/dateFormatter";
+import { HeaderBlock, UserPageFooter } from "./blocks";
 
 export type UserPageProps = {
   user: CustomUser;
@@ -17,20 +17,20 @@ export type UserPageProps = {
   onUnlock: () => void;
 };
 
-export function UserPage({user, attributes, categories, onLock, onUnlock}: UserPageProps) {
+export function UserPage({ user, attributes, categories, onLock, onUnlock }: UserPageProps) {
   const customFields = user.customFields as UserCustomFields;
   // Helper function to get skill display names by group
   const getSkillsByGroup = useMemo(() => {
     if (!customFields?.skills || !attributes.length) return {};
 
-    const skillsAttribute = attributes.find(attr => attr.name === 'skills');
+    const skillsAttribute = attributes.find((attr) => attr.name === "skills");
     if (!skillsAttribute) return {};
 
     const skillsMap: Record<string, string[]> = {};
 
     // Group skills by their groupName
-    customFields?.skills?.forEach(skillKey => {
-      const skillItem = skillsAttribute.items?.find(item => item.key === skillKey);
+    customFields?.skills?.forEach((skillKey) => {
+      const skillItem = skillsAttribute.items?.find((item) => item.key === skillKey);
       if (!skillItem?.groupName) return;
       if (skillItem) {
         if (!skillsMap[skillItem?.groupName]) {
@@ -45,31 +45,31 @@ export function UserPage({user, attributes, categories, onLock, onUnlock}: UserP
 
   // Format years of experience
   const formatYearsExperience = useMemo(() => {
-    if (!customFields?.years_experience) return '-';
+    if (!customFields?.years_experience) return "-";
 
     const yearsExp = customFields.years_experience;
     const entries = Object.entries(yearsExp)
       .filter(([, years]) => years !== null)
       .map(([category, years]) => {
-        const categoryObj = categories.find(cat => cat.name === category);
+        const categoryObj = categories.find((cat) => cat.name === category);
         const categoryName = categoryObj ? categoryObj.description : category;
 
-        let yearsText = '';
+        let yearsText = "";
         switch (years) {
-          case 'lt1':
-            yearsText = '1年';
+          case "lt1":
+            yearsText = "1年";
             break;
-          case '1-3':
-            yearsText = '1-3年';
+          case "1-3":
+            yearsText = "1-3年";
             break;
-          case '3-5':
-            yearsText = '3-5年';
+          case "3-5":
+            yearsText = "3-5年";
             break;
-          case '5-10':
-            yearsText = '5-10年';
+          case "5-10":
+            yearsText = "5-10年";
             break;
-          case 'gt10':
-            yearsText = '10年';
+          case "gt10":
+            yearsText = "10年";
             break;
           default:
             yearsText = years;
@@ -78,16 +78,19 @@ export function UserPage({user, attributes, categories, onLock, onUnlock}: UserP
         return `${categoryName} (${yearsText})`;
       });
 
-    return entries.join('　、');
+    return entries.join("　、");
   }, [customFields?.years_experience, categories]);
 
   const formatCompensation = useMemo(() => {
-    if (!customFields?.compensation_type || !customFields?.compensation_amount) return {amount: '-'};
+    if (!customFields?.compensation_type || !customFields?.compensation_amount)
+      return { amount: "-" };
 
-    const compensationType = compensationTypeValues?.find(type => type.value === customFields.compensation_type)?.label;
+    const compensationType = compensationTypeValues?.find(
+      (type) => type.value === customFields.compensation_type
+    )?.label;
     const compensationAmount = compensationAmountValues[
       customFields.compensation_type as keyof typeof compensationAmountValues
-    ]?.find(amount => amount.value === customFields.compensation_amount)?.label;
+    ]?.find((amount) => amount.value === customFields.compensation_amount)?.label;
 
     return {
       amount: compensationAmount,
@@ -97,63 +100,63 @@ export function UserPage({user, attributes, categories, onLock, onUnlock}: UserP
 
   const clientInfo = [
     {
-      key: '氏名',
-      value: `${user.name}\n${customFields?.katakana_name || ''}`,
+      key: "氏名",
+      value: `${user.name}\n${customFields?.katakana_name || ""}`,
     },
     {
-      key: '住所',
-      value: `${user.addressLine3 || ''}\n${user.addressLine2 || ''}${user.addressLine1 || ''}`,
+      key: "住所",
+      value: `${user.addressLine3 || ""}\n${user.addressLine2 || ""}${user.addressLine1 || ""}`,
     },
     {
-      key: '連絡先電話番号',
-      value: user.phoneNumber || '-',
+      key: "連絡先電話番号",
+      value: user.phoneNumber || "-",
     },
     {
-      key: '職歴',
+      key: "職歴",
       value: formatYearsExperience,
     },
     {
-      key: 'フロントエンド技術',
-      value: getSkillsByGroup['frontend']?.join(', ') || '-',
+      key: "フロントエンド技術",
+      value: getSkillsByGroup["frontend"]?.join(", ") || "-",
     },
     {
-      key: 'バックエンド技術',
-      value: getSkillsByGroup['backend']?.join(', ') || '-',
+      key: "バックエンド技術",
+      value: getSkillsByGroup["backend"]?.join(", ") || "-",
     },
     {
-      key: 'データベース技術',
-      value: getSkillsByGroup['database']?.join(', ') || '-',
+      key: "データベース技術",
+      value: getSkillsByGroup["database"]?.join(", ") || "-",
     },
     {
-      key: 'DevOpsツール',
-      value: getSkillsByGroup['devops']?.join(', ') || '-',
+      key: "DevOpsツール",
+      value: getSkillsByGroup["devops"]?.join(", ") || "-",
     },
     {
-      key: 'クラウドプラットフォーム',
-      value: getSkillsByGroup['cloud_platform']?.join(', ') || '-',
+      key: "クラウドプラットフォーム",
+      value: getSkillsByGroup["cloud_platform"]?.join(", ") || "-",
     },
     {
-      key: 'セキュリティ',
-      value: getSkillsByGroup['security']?.join(', ') || '-',
+      key: "セキュリティ",
+      value: getSkillsByGroup["security"]?.join(", ") || "-",
     },
     {
-      key: 'データサイエンス',
-      value: getSkillsByGroup['data_science']?.join(', ') || '-',
+      key: "データサイエンス",
+      value: getSkillsByGroup["data_science"]?.join(", ") || "-",
     },
     {
-      key: 'モバイルアプリ',
-      value: getSkillsByGroup['mobile_app']?.join(', ') || '-',
+      key: "モバイルアプリ",
+      value: getSkillsByGroup["mobile_app"]?.join(", ") || "-",
     },
     {
-      key: 'テスト/QA',
-      value: getSkillsByGroup['test_qa']?.join(', ') || '-',
+      key: "テスト/QA",
+      value: getSkillsByGroup["test_qa"]?.join(", ") || "-",
     },
     {
-      key: '希望報酬タイプ',
+      key: "希望報酬タイプ",
       value: formatCompensation.type,
     },
     {
-      key: '希望報酬額',
+      key: "希望報酬額",
       value: formatCompensation.amount,
     },
   ];
@@ -161,9 +164,17 @@ export function UserPage({user, attributes, categories, onLock, onUnlock}: UserP
   return (
     <React.Fragment>
       <div className="user-page-container">
-        <HeaderBlock name={user?.name || ''} isLocked={!!user.isLocked} color={user.isLocked ? 'gray' : 'white'} />
-        <ViewOrganization gap="6XS" blockOrder={['corporateInformation']} defaultTagIcon={'hide_source'}>
-          {({defaultBlocks, blockOrder}) => {
+        <HeaderBlock
+          name={user?.name || ""}
+          isLocked={!!user.isLocked}
+          color={user.isLocked ? "gray" : "white"}
+        />
+        <ViewOrganization
+          gap="6XS"
+          blockOrder={["corporateInformation"]}
+          defaultTagIcon={"hide_source"}
+        >
+          {({ defaultBlocks, blockOrder }) => {
             //todo: fix type
             // eslint-disable-next-line @typescript-eslint/ban-ts-comment
             //@ts-ignore
@@ -173,7 +184,7 @@ export function UserPage({user, attributes, categories, onLock, onUnlock}: UserP
                   ...defaultInfoBlock,
                   props: {
                     ...defaultInfoBlock.props,
-                    icon: '',
+                    icon: "",
                     data: clientInfo,
                     label: `登録日 : ${formatDate(user.createdAt)}`,
                   },
@@ -190,7 +201,12 @@ export function UserPage({user, attributes, categories, onLock, onUnlock}: UserP
           }}
         </ViewOrganization>
       </div>
-      <UserPageFooter name={user?.name} isLocked={!!user.isLocked} onLock={onLock} onUnlock={onUnlock} />
+      <UserPageFooter
+        name={user?.name}
+        isLocked={!!user.isLocked}
+        onLock={onLock}
+        onUnlock={onUnlock}
+      />
     </React.Fragment>
   );
 }

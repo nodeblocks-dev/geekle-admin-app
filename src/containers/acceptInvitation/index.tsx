@@ -1,16 +1,16 @@
-import {SignupPage} from '../../components/Signup';
-import {AppMiddleware, Toast} from '../../types/common';
-import {useAcceptInvitationPage} from './hook';
+import { SignupPage } from "../../components/Signup";
+import { AppMiddleware, Toast } from "../../types/common";
+import { useAcceptInvitationPage } from "./hook";
 
 export type AcceptInvitationPageProps = {
   middleware: AppMiddleware;
   toast: Toast;
 };
 
-export const AcceptInvitationPage = ({middleware, toast}: AcceptInvitationPageProps) => {
+export const AcceptInvitationPage = ({ middleware, toast }: AcceptInvitationPageProps) => {
   const acceptInvitationPage = useAcceptInvitationPage(middleware, toast);
 
-  if (acceptInvitationPage.type === 'render') {
+  if (acceptInvitationPage.type === "render") {
     const {
       email,
       onAcceptInvitation,

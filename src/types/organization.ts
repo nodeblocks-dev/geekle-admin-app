@@ -1,6 +1,6 @@
-import {type api} from '@basaldev/blocks-frontend-sdk';
+import { type api } from "@basaldev/blocks-frontend-sdk";
 
-export type CapitalRange = 'lt1000000' | '1000000-9990000' | '10000000-99990000' | 'gt100000000';
+export type CapitalRange = "lt1000000" | "1000000-9990000" | "10000000-99990000" | "gt100000000";
 
 export type ApplicationUserInfo = {
   contact_name: string;
@@ -10,13 +10,13 @@ export type ApplicationUserInfo = {
 };
 
 export type SubscriptionStatus =
-  | 'trialing'
-  | 'active'
-  | 'canceled'
-  | 'incomplete'
-  | 'incomplete_expired'
-  | 'past_due'
-  | 'unpaid';
+  | "trialing"
+  | "active"
+  | "canceled"
+  | "incomplete"
+  | "incomplete_expired"
+  | "past_due"
+  | "unpaid";
 
 export type OrganizationCustomFields = {
   capital_range: CapitalRange;
@@ -40,10 +40,10 @@ export type OrganizationCustomFields = {
 export type CustomOrganization = api.OrganizationResponse<OrganizationCustomFields>;
 
 export enum AuditStatus {
-  WAITING_FOR_REVIEW = 'waiting_for_review',
-  APPROVED = 'approved',
-  REJECTED = 'rejected',
-  IN_REVIEW = 'in_review',
-  CHANGE_REQUESTED = 'change_requested',
-  WAITING_FOR_CHANGE_REVIEW = 'waiting_for_change_review',
+  WAITING_FOR_REVIEW = "waiting_for_review",
+  APPROVED = "approved",
+  REJECTED = "rejected",
+  IN_REVIEW = "in_review",
+  CHANGE_REQUESTED = "change_requested",
+  WAITING_FOR_CHANGE_REVIEW = "waiting_for_change_review",
 }

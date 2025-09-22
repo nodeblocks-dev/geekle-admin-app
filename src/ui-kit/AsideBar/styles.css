@@ -1,55 +1,54 @@
 #root .nbb-side-navigation {
-    z-index: 9;
-    min-height: calc(100dvh - var(--navbar-height) - var(--footer-height));
-    height: 100%;
+  z-index: 9;
+  min-height: calc(100dvh - var(--navbar-height) - var(--footer-height));
+  height: 100%;
 
-    &.closed {
-        min-width: 80px;
+  &.closed {
+    min-width: 80px;
+  }
+
+  .nbb-hidden-when-closed {
+    width: 0;
+    flex-grow: 1;
+    overflow: hidden;
+  }
+
+  button {
+    padding: 16px;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    padding-left: 28px;
+  }
+
+  .side-navigation-item {
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+    gap: 15px;
+    font-size: 14px;
+    font-weight: 600;
+    padding-left: 14px;
+    padding-right: 14px;
+    width: calc(100% - 28px);
+    border-radius: 8px;
+    margin-right: 14px;
+    margin-left: 14px;
+
+    &.active {
+      background-color: rgba(187, 224, 254, 0.5);
     }
 
-    .nbb-hidden-when-closed {
-        width: 0;
-        flex-grow: 1;
-        overflow: hidden;
+    &:hover {
+      transition: background-color 0.3s;
+      background-color: #c9d0da80;
     }
 
-    button {
-        padding: 16px;
-        display: flex;
-        justify-content: start;
-        align-items: center;
-        padding-left: 28px;
-     }
-
-    .side-navigation-item {
-        display: flex;
-        flex-direction: row;
-        justify-content: start;
-        align-items: center;
-        gap: 15px;
-        font-size: 14px;
-        font-weight: 600;
-        padding-left: 14px;
-        padding-right: 14px;
-        width: calc(100% - 28px);
-        border-radius: 8px;
-        margin-right: 14px;
-        margin-left: 14px;
-        
-        &.active {
-            background-color: rgba(187, 224, 254, 0.5);
-        }
-
-        &:hover {
-            transition: background-color 0.3s;
-            background-color: #C9D0DA80;
-        }
-
-        .material-symbols-outlined {
-            font-size: 22px;
-            font-weight: 400;
-            color: var(--color-text-mid-emphasis);
-        }
+    .material-symbols-outlined {
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--color-text-mid-emphasis);
     }
-     
- }
+  }
+}

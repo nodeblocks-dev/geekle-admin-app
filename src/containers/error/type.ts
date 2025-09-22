@@ -1,4 +1,4 @@
 export type ErrorPageResultData = {
-  status: 'blocked' | 'unexpected' | 'notFound';
+  status: "blocked" | "unexpected" | "notFound";
   redirectUrl: string;
 };

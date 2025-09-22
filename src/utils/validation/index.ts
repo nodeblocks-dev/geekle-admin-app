@@ -1,5 +1,5 @@
-import {validationErrors} from '../../constants';
-import {limits} from '../../constants/validation';
+import { validationErrors } from "../../constants";
+import { limits } from "../../constants/validation";
 
 export type ValidationResult = {
   isValid: boolean;
@@ -9,7 +9,7 @@ export type ValidationResult = {
 export const validateName = (value: string): ValidationResult => {
   // Empty check
   if (!value || !value.trim()) {
-    return {isValid: false, errorMessage: validationErrors.NAME_REQUIRED};
+    return { isValid: false, errorMessage: validationErrors.NAME_REQUIRED };
   }
 
   if (value.length > limits.textInput.maxLength) {
@@ -19,17 +19,20 @@ export const validateName = (value: string): ValidationResult => {
     };
   }
 
-  return {isValid: true};
+  return { isValid: true };
 };
 
 export const validateEmail = (value: string): ValidationResult => {
   // Empty check
   if (!value || !value.trim()) {
-    return {isValid: false, errorMessage: validationErrors.EMAIL_REQUIRED};
+    return { isValid: false, errorMessage: validationErrors.EMAIL_REQUIRED };
   }
 
   if (value.length > limits.email.maxLength) {
-    return {isValid: false, errorMessage: validationErrors.STRING_TOO_LONG(limits.email.maxLength)};
+    return {
+      isValid: false,
+      errorMessage: validationErrors.STRING_TOO_LONG(limits.email.maxLength),
+    };
   }
 
   // Email regex
@@ -41,7 +44,7 @@ export const validateEmail = (value: string): ValidationResult => {
       errorMessage: validationErrors.EMAIL_INVALID,
     };
   }
-  return {isValid: true};
+  return { isValid: true };
 };
 
 export const validateEmailOnChange = (value: string): ValidationResult => {
@@ -53,7 +56,7 @@ export const validateEmailOnChange = (value: string): ValidationResult => {
     };
   }
 
-  return {isValid: true};
+  return { isValid: true };
 };
 
 export const validateEmailOnBlur = (value: string): ValidationResult => {
@@ -63,7 +66,10 @@ export const validateEmailOnBlur = (value: string): ValidationResult => {
 export const validatePhoneNumber = (value: string): ValidationResult => {
   // Empty check
   if (!value || !value.trim()) {
-    return {isValid: false, errorMessage: validationErrors.PHONE_NUMBER_REQUIRED};
+    return {
+      isValid: false,
+      errorMessage: validationErrors.PHONE_NUMBER_REQUIRED,
+    };
   }
 
   // Phone number regex - Japanese format
@@ -77,54 +83,70 @@ export const validatePhoneNumber = (value: string): ValidationResult => {
     };
   }
 
-  return {isValid: true};
+  return { isValid: true };
 };
 
 export const validateRequired = (value: string): ValidationResult => {
   // Empty check
   if (!value || !value.trim()) {
-    return {isValid: false, errorMessage: validationErrors.REQUIRED_FIELD};
+    return { isValid: false, errorMessage: validationErrors.REQUIRED_FIELD };
   }
 
-  return {isValid: true};
+  return { isValid: true };
 };
 
 export const validatePassword = (value: string, repeatPassword?: string): ValidationResult => {
   // Empty check
   if (!value || !value.trim()) {
-    return {isValid: false, errorMessage: validationErrors.PASSWORD_REQUIRED};
+    return { isValid: false, errorMessage: validationErrors.PASSWORD_REQUIRED };
   }
 
   // Minimum length of 8 characters
   if (value.length < 8) {
-    return {isValid: false, errorMessage: validationErrors.PASSWORD_TOO_SHORT(8)};
+    return {
+      isValid: false,
+      errorMessage: validationErrors.PASSWORD_TOO_SHORT(8),
+    };
   }
 
   // Maximum length of 64 characters
   if (value.length > 64) {
-    return {isValid: false, errorMessage: validationErrors.PASSWORD_TOO_LONG(64)};
+    return {
+      isValid: false,
+      errorMessage: validationErrors.PASSWORD_TOO_LONG(64),
+    };
   }
 
   // Check if repeat password matches
   if (repeatPassword && value !== repeatPassword) {
-    return {isValid: false, errorMessage: validationErrors.PASSWORD_NOT_MATCH};
+    return {
+      isValid: false,
+      errorMessage: validationErrors.PASSWORD_NOT_MATCH,
+    };
   }
   // Check if password contains at least one lowercase one uppercase letter, special character and one number
-  if (!/^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*()_+\-=])[a-zA-Z0-9!@#$%^&*()_+\-=]{8,64}$/.test(value)) {
+  if (
+    !/^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*()_+\-=])[a-zA-Z0-9!@#$%^&*()_+\-=]{8,64}$/.test(
+      value
+    )
+  ) {
     return {
       isValid: false,
       errorMessage: validationErrors.PASSWORD_INVALID,
     };
   }
 
-  return {isValid: true};
+  return { isValid: true };
 };
 
 export const validateLoginPassword = (value: string): ValidationResult => {
   // Maximum length of 100 characters
   if (value.length > 100) {
-    return {isValid: false, errorMessage: validationErrors.PASSWORD_TOO_LONG(100)};
+    return {
+      isValid: false,
+      errorMessage: validationErrors.PASSWORD_TOO_LONG(100),
+    };
   }
 
-  return {isValid: true};
+  return { isValid: true };
 };

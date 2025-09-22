@@ -1,24 +1,24 @@
-import './styles.css';
+import "./styles.css";
 
-import {Button, Typography} from '@basaldev/blocks-frontend-framework';
-import {Settings} from '@nodeblocks/frontend-settings-block';
-import React from 'react';
+import { Button, Typography } from "@basaldev/blocks-frontend-framework";
+import { Settings } from "@nodeblocks/frontend-settings-block";
+import React from "react";
 
-import {UserSettingsData} from '../../containers/userSettings/types';
-import {SettingsChangePasswordModal, SettingsCommonFieldModal} from './blocks';
+import { UserSettingsData } from "../../containers/userSettings/types";
+import { SettingsChangePasswordModal, SettingsCommonFieldModal } from "./blocks";
 
 const modalTexts = {
   title: {
-    name: '氏名を編集',
-    password: 'パスワードを編集',
-    email: 'メールアドレスを編集',
-    phone: '電話番号を編集',
+    name: "氏名を編集",
+    password: "パスワードを編集",
+    email: "メールアドレスを編集",
+    phone: "電話番号を編集",
   },
   label: {
-    name: '氏名',
-    password: 'パスワード',
-    email: 'メールアドレス',
-    phone: '電話番号',
+    name: "氏名",
+    password: "パスワード",
+    email: "メールアドレス",
+    phone: "電話番号",
   },
 };
 
@@ -44,7 +44,7 @@ export const SettingsPage = ({
     氏名: user.name,
     メールアドレス: user.email,
     電話番号: user.phoneNumber,
-    パスワード: '・・・・・・・・・・',
+    パスワード: "・・・・・・・・・・",
   };
 
   return (
@@ -52,33 +52,33 @@ export const SettingsPage = ({
       <Settings
         items={[
           {
-            icon: 'abc',
-            title: '氏名',
-            onClick: () => handleOpenModal('name'),
+            icon: "abc",
+            title: "氏名",
+            onClick: () => handleOpenModal("name"),
           },
           {
-            icon: 'abc',
-            title: 'メールアドレス',
-            onClick: () => handleOpenModal('email'),
+            icon: "abc",
+            title: "メールアドレス",
+            onClick: () => handleOpenModal("email"),
           },
           {
-            icon: 'abc',
-            title: '電話番号',
-            onClick: () => handleOpenModal('phone'),
+            icon: "abc",
+            title: "電話番号",
+            onClick: () => handleOpenModal("phone"),
           },
           {
-            icon: 'abc',
-            title: 'パスワード',
-            onClick: () => handleOpenModal('password'),
+            icon: "abc",
+            title: "パスワード",
+            onClick: () => handleOpenModal("password"),
           },
         ]}
         title=""
       >
-        {({defaultBlocks}) => {
+        {({ defaultBlocks }) => {
           return {
             blocks: {
               ...defaultBlocks,
-              SettingsRow: ({onClick, children}) => {
+              SettingsRow: ({ onClick, children }) => {
                 return (
                   <div className="settings-row">
                     <Typography size="S" weight="bold">
@@ -96,7 +96,7 @@ export const SettingsPage = ({
       {!!isModalOpen && (
         <React.Fragment>
           <SettingsCommonFieldModal
-            isOpen={isModalOpen !== 'password'}
+            isOpen={isModalOpen !== "password"}
             onClose={handleCloseModal}
             title={modalTexts.title[isModalOpen as keyof typeof modalTexts.title]}
             label={modalTexts.label[isModalOpen as keyof typeof modalTexts.label]}
@@ -107,7 +107,7 @@ export const SettingsPage = ({
             value={data[isModalOpen]}
           />
           <SettingsChangePasswordModal
-            isOpen={isModalOpen === 'password'}
+            isOpen={isModalOpen === "password"}
             onClose={handleCloseModal}
             onSubmit={onPasswordChange}
             showPassword={showPassword}
