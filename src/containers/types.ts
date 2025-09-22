@@ -1,10 +1,10 @@
 export interface ResultRender<T> {
-  type: "render";
+  type: 'render';
   data: T;
 }
 
 export interface ResultRedirect {
-  type: "redirect";
+  type: 'redirect';
   url: string;
 }
 

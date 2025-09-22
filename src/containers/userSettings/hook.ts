@@ -1,17 +1,17 @@
-import { useState } from "react";
+import {useState} from 'react';
 
-import { errorMessages, successMessages, validationErrors } from "../../constants";
-import { AppMiddleware, AppState } from "../../types/common";
-import { CustomUser } from "../../types/user";
+import {errorMessages, successMessages, validationErrors} from '../../constants';
+import {AppMiddleware, AppState} from '../../types/common';
+import {CustomUser} from '../../types/user';
 import {
   validateEmail,
   validateLoginPassword,
   validateName,
   validatePassword,
   validatePhoneNumber,
-} from "../../utils/validation";
-import { ResultRender } from "../types";
-import { ModalType, UserSettingField, UserSettingFields, UserSettingsData } from "./types";
+} from '../../utils/validation';
+import {ResultRender} from '../types';
+import {ModalType, UserSettingField, UserSettingFields, UserSettingsData} from './types';
 
 const validatorMap = {
   name: validateName,
@@ -24,38 +24,35 @@ const validatorMap = {
 export const useUserSettingsPage = (
   state: AppState,
   middleware: AppMiddleware,
-  toast: {
-    success: (message: string) => void;
-    error: (message: string) => void;
-  }
+  toast: {success: (message: string) => void; error: (message: string) => void},
 ): ResultRender<UserSettingsData> => {
   const [isModalOpen, setIsModalOpen] = useState<ModalType | undefined>(undefined);
   const [showPassword, setShowPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showRepeatPassword, setShowRepeatPassword] = useState(false);
-  const [modalValue, setModalValue] = useState("");
+  const [modalValue, setModalValue] = useState('');
   const user = state.loggedInUser;
 
   const [data, setData] = useState<UserSettingFields>({
-    name: user?.name ?? "",
-    email: user?.email ?? "",
-    phone: user?.phoneNumber ?? "",
-    password: "",
-    newPassword: "",
-    repeatPassword: "",
+    name: user?.name ?? '',
+    email: user?.email ?? '',
+    phone: user?.phoneNumber ?? '',
+    password: '',
+    newPassword: '',
+    repeatPassword: '',
   });
   const [errors, setErrors] = useState<Record<UserSettingField, string>>({
-    name: "",
-    email: "",
-    phone: "",
-    password: "",
-    newPassword: "",
-    repeatPassword: "",
+    name: '',
+    email: '',
+    phone: '',
+    password: '',
+    newPassword: '',
+    repeatPassword: '',
   });
 
   if (!user) {
     return {
-      type: "render",
+      type: 'render',
       data: {
         data,
         errors,
@@ -68,7 +65,7 @@ export const useUserSettingsPage = (
         setShowNewPassword: () => {},
         showRepeatPassword: false,
         setShowRepeatPassword: () => {},
-        modalValue: "",
+        modalValue: '',
         onSubmitCommonField: () => {},
         handleCloseModal: () => {},
         handleOpenModal: () => {},
@@ -78,19 +75,19 @@ export const useUserSettingsPage = (
   }
 
   const onSubmitCommonField = (value: string) => {
-    if (isModalOpen === "name") {
+    if (isModalOpen === 'name') {
       onNameChange(value);
-    } else if (isModalOpen === "email") {
+    } else if (isModalOpen === 'email') {
       onEmailChange(value);
-    } else if (isModalOpen === "phone") {
+    } else if (isModalOpen === 'phone') {
       onPhoneChange(value);
     }
   };
 
   const handleOpenModal = (modalType: ModalType) => {
-    if (modalType === "phone") setModalValue(user.phoneNumber ?? "");
-    if (modalType === "email") setModalValue(user.email ?? "");
-    if (modalType === "name") setModalValue(user.name ?? "");
+    if (modalType === 'phone') setModalValue(user.phoneNumber ?? '');
+    if (modalType === 'email') setModalValue(user.email ?? '');
+    if (modalType === 'name') setModalValue(user.name ?? '');
     setIsModalOpen(modalType);
   };
 
@@ -141,11 +138,7 @@ export const useUserSettingsPage = (
     }
   };
 
-  const onPasswordChange = async (
-    password: string,
-    newPassword: string,
-    repeatPassword: string
-  ) => {
+  const onPasswordChange = async (password: string, newPassword: string, repeatPassword: string) => {
     const passwordValidationResult = validatePassword(newPassword, repeatPassword);
     if (!passwordValidationResult.isValid) {
       toast.error(passwordValidationResult.errorMessage || validationErrors.PASSWORD_INVALID);
@@ -167,34 +160,28 @@ export const useUserSettingsPage = (
   };
 
   const onInputChange = (name: UserSettingField) => (value: string) => {
-    setData((prev) => ({ ...prev, [name]: value }));
+    setData(prev => ({...prev, [name]: value}));
 
-    if (name === "repeatPassword") {
+    if (name === 'repeatPassword') {
       const validationResult = validatePassword(data.newPassword, value);
       if (!validationResult.isValid) {
-        setErrors((prev) => ({
-          ...prev,
-          [name]: validationResult.errorMessage || validationErrors.PASSWORD_INVALID,
-        }));
+        setErrors(prev => ({...prev, [name]: validationResult.errorMessage || validationErrors.PASSWORD_INVALID}));
         return;
       }
-      setErrors((prev) => ({ ...prev, [name]: "" }));
+      setErrors(prev => ({...prev, [name]: ''}));
       return;
     }
 
     const validationResult = validatorMap[name](value);
     if (!validationResult.isValid) {
-      setErrors((prev) => ({
-        ...prev,
-        [name]: validationResult.errorMessage || validationErrors.PASSWORD_INVALID,
-      }));
+      setErrors(prev => ({...prev, [name]: validationResult.errorMessage || validationErrors.PASSWORD_INVALID}));
       return;
     }
-    setErrors((prev) => ({ ...prev, [name]: "" }));
+    setErrors(prev => ({...prev, [name]: ''}));
   };
 
   return {
-    type: "render",
+    type: 'render',
     data: {
       user,
       onPasswordChange,

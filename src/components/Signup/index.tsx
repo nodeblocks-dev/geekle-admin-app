@@ -1,8 +1,8 @@
-import "./styles.css";
+import './styles.css';
 
-import SignUpBlock from "@nodeblocks/frontend-signup-block";
+import SignUpBlock from '@nodeblocks/frontend-signup-block';
 
-import { EmailBlock, NameField, PasswordField } from "./blocks";
+import {EmailBlock, NameField, PasswordField} from './blocks';
 
 export type SignupPageProps = {
   email?: string;
@@ -32,7 +32,7 @@ type SignupFormData = {
 };
 
 export const SignupPage = ({
-  email = "-",
+  email = '-',
   onAcceptInvitation,
   showPassword,
   showRepeatPassword,
@@ -70,10 +70,10 @@ export const SignupPage = ({
           repeatPasswordError: errors.repeatPassword,
         },
         SignUpTitle: {
-          content: "アカウント作成",
+          content: 'アカウント作成',
         },
         RegisterButton: {
-          children: "アカウント作成",
+          children: 'アカウント作成',
           disable: isSubmitDisabled,
         },
         CustomEmailField: {
@@ -85,9 +85,9 @@ export const SignupPage = ({
           nameError: errors.name,
         },
       }}
-      fieldOrder={["CustomEmailField", "CustomNameField", "CustomPasswordField"]}
+      fieldOrder={['CustomEmailField', 'CustomNameField', 'CustomPasswordField']}
     >
-      {({ defaultBlocks, fieldOrder }) => {
+      {({defaultBlocks, fieldOrder}) => {
         return {
           blocks: {
             ...defaultBlocks,

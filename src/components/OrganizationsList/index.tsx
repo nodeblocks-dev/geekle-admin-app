@@ -1,25 +1,25 @@
-import "./styles.css";
+import './styles.css';
 
-import { Button } from "@basaldev/blocks-frontend-framework";
-import { ListOrganizations } from "@nodeblocks/frontend-list-organization-block";
+import {Button} from '@basaldev/blocks-frontend-framework';
+import {ListOrganizations} from '@nodeblocks/frontend-list-organization-block';
 
-import { statuses } from "../../constants";
-import { routes } from "../../routes";
-import { AuditStatus, CustomOrganization } from "../../types/organization";
-import { AsideBar } from "../../ui-kit/AsideBar";
-import { formatDate } from "../../utils/dateFormatter";
-import { HeaderSection } from "./blocks";
+import {statuses} from '../../constants';
+import {routes} from '../../routes';
+import {AuditStatus, CustomOrganization} from '../../types/organization';
+import {AsideBar} from '../../ui-kit/AsideBar';
+import {formatDate} from '../../utils/dateFormatter';
+import {HeaderSection} from './blocks';
 
 const initColumns = [
   {
-    header: "企業名",
-    accessorKey: "name",
+    header: '企業名',
+    accessorKey: 'name',
     meta: {
       shouldStretch: true,
     },
   },
   {
-    header: "申請日",
+    header: '申請日',
     accessorFn: (row: CustomOrganization) => {
       return formatDate(row.createdAt);
     },
@@ -28,7 +28,7 @@ const initColumns = [
     },
   },
   {
-    header: "利用開始日",
+    header: '利用開始日',
     accessorFn: (row: CustomOrganization) => {
       return formatDate(row.customFields?.application_approval_date);
     },
@@ -37,7 +37,7 @@ const initColumns = [
     },
   },
   {
-    header: "ステータス",
+    header: 'ステータス',
     accessorFn: (row: CustomOrganization) => {
       return statuses[row.auditStatus as keyof typeof statuses];
     },
@@ -72,12 +72,12 @@ export function OrganizationsList({
   const columns = [
     ...initColumns,
     {
-      header: "",
-      id: "actions",
+      header: '',
+      id: 'actions',
       meta: {
         shouldStretch: true,
       },
-      cell: ({ row }: { row: { original: CustomOrganization } }) => {
+      cell: ({row}: {row: {original: CustomOrganization}}) => {
         const id = row.original.id;
         const name = row.original.name;
         if (!id || !name) return <td className="organization-list-custom-button" />;
@@ -85,7 +85,7 @@ export function OrganizationsList({
           return <td className="organization-list-custom-button" />;
 
         return (
-          <td className="organization-list-custom-button" onClick={(e) => e.stopPropagation()}>
+          <td className="organization-list-custom-button" onClick={e => e.stopPropagation()}>
             <Button onClick={() => onActionClick(id)}>
               <span className="material-symbols-outlined">gavel</span>
               利用申請を確認
@@ -98,17 +98,13 @@ export function OrganizationsList({
 
   return (
     <div className="organizations-list-wrapper">
-      <AsideBar
-        isMenuOpen={isMenuOpen}
-        onMenuOpen={onMenuOpen}
-        currentPath={routes.organizations}
-      />
+      <AsideBar isMenuOpen={isMenuOpen} onMenuOpen={onMenuOpen} currentPath={routes.organizations} />
       <div className="organizations-list-container">
         <ListOrganizations<CustomOrganization>
           showTabs={false}
           fieldOptions={{
             ContentSection: {
-              rowHref: (row) => row.id,
+              rowHref: row => row.id,
               onNavigate: onRowClick,
               pagination: {
                 currentPage: pagination.currentPage,
@@ -116,15 +112,15 @@ export function OrganizationsList({
                 onPageChange: pagination.onPageChange,
               },
               emptyState: {
-                icon: "maps_home_work",
-                message: "利用中の企業はまだありません",
+                icon: 'maps_home_work',
+                message: '利用中の企業はまだありません',
               },
             },
           }}
           columns={columns}
           data={organizations}
         >
-          {({ defaultBlocks, fieldOptions }) => {
+          {({defaultBlocks, fieldOptions}) => {
             const blocks = {
               ...defaultBlocks,
               HeaderSection: HeaderSection,

@@ -1,17 +1,10 @@
-import "./styles.css";
+import './styles.css';
 
-import {
-  Avatar,
-  Menu,
-  MenuContainer,
-  MenuItem,
-  MenuItemHeader,
-  Typography,
-} from "@basaldev/blocks-frontend-framework";
-import { Navbar as NavbarBlock } from "@nodeblocks/frontend-navbar-block";
-import { useEffect, useState } from "react";
+import {Avatar, Menu, MenuContainer, MenuItem, MenuItemHeader, Typography} from '@basaldev/blocks-frontend-framework';
+import {Navbar as NavbarBlock} from '@nodeblocks/frontend-navbar-block';
+import {useEffect, useState} from 'react';
 
-import { routes } from "../../routes";
+import {routes} from '../../routes';
 
 export type NavbarProps = {
   email?: string;
@@ -25,7 +18,7 @@ export type NavbarProps = {
 
 export const Navbar = ({
   email,
-  name = "no name",
+  name = 'no name',
   title,
   onRedirect,
   onLogout,
@@ -55,24 +48,20 @@ export const Navbar = ({
     //todo: we need to fix menu component to close when clicking outside of the avatar and menu
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as HTMLElement;
-      if (
-        isMenuOpen &&
-        !target.closest(".nav-user-avatar") &&
-        !target.closest(".popover-nav-user-avatar")
-      ) {
+      if (isMenuOpen && !target.closest('.nav-user-avatar') && !target.closest('.popover-nav-user-avatar')) {
         setIsMenuOpen(false);
       }
     };
 
-    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener('mousedown', handleClickOutside);
 
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener('mousedown', handleClickOutside);
     };
   }, [isMenuOpen]);
 
   return (
-    <NavbarBlock backgroundColor={title ? "secondary" : "primary"}>
+    <NavbarBlock backgroundColor={title ? 'secondary' : 'primary'}>
       <NavbarBlock.Left>
         {title ? (
           <div className="nav-back-button" onClick={onBack}>
@@ -125,7 +114,7 @@ export const Navbar = ({
               onMenuOpenUpdate={function Ua() {}}
               onNavigate={function Ua() {}}
               size="wide"
-              anchorToClassName={"nav-user-avatar"}
+              anchorToClassName={'nav-user-avatar'}
             />
           </MenuContainer>
         </NavbarBlock.Right>

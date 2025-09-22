@@ -1,6 +1,6 @@
-import { ResetPasswordSubmitPage as ResetPasswordSubmitBasePage } from "../../components/ResetPasswordSubmit";
-import { AppMiddleware, AppState, Toast } from "../../types/common";
-import { useResetPasswordSubmitPage } from "./hook";
+import {ResetPasswordSubmitPage as ResetPasswordSubmitBasePage} from '../../components/ResetPasswordSubmit';
+import {AppMiddleware, AppState, Toast} from '../../types/common';
+import {useResetPasswordSubmitPage} from './hook';
 
 export type ResetPasswordSubmitPageProps = {
   state: AppState;
@@ -8,13 +8,9 @@ export type ResetPasswordSubmitPageProps = {
   toast: Toast;
 };
 
-export const ResetPasswordSubmitPage = ({
-  state,
-  middleware,
-  toast,
-}: ResetPasswordSubmitPageProps) => {
+export const ResetPasswordSubmitPage = ({state, middleware, toast}: ResetPasswordSubmitPageProps) => {
   const {
-    data: { onSubmitResetPassword, data, errors, isSubmitDisabled, onInputChange },
+    data: {onSubmitResetPassword, data, errors, isSubmitDisabled, onInputChange},
   } = useResetPasswordSubmitPage(state, middleware, toast);
   return (
     <ResetPasswordSubmitBasePage

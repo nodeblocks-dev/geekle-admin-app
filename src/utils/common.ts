@@ -1,6 +1,6 @@
-import { errorMessages } from "../constants";
+import {errorMessages} from '../constants';
 
-export const getErrorMessage = (nbError: Error & { code?: string }) => {
+export const getErrorMessage = (nbError: Error & {code?: string}) => {
   const errorCode =
     // @ts-expect-error todo: fix backend types
     nbError?.code || nbError?.response?.data?.innerError?.code || nbError?.response?.data?.code;

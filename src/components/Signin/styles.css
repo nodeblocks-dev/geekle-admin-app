@@ -1,28 +1,29 @@
 .sign-in-block {
-  background-color: var(--color-surface-primary);
-  margin-top: 35px;
-  width: 100%;
+    background-color: var(--color-surface-primary);
+    margin-top: 35px;
+    width: 100%;
 
-  form {
-    > :first-child {
-      gap: var(--spacing-l);
-    }
+    form {
 
-    button[type="submit"] {
-      font-weight: bold;
-      font-size: var(--text-md);
-      span:not(.loading-icon) {
-        display: none;
-      }
+        >:first-child {
+            gap: var(--spacing-l)
+        }
+
+        button[type="submit"] {
+            font-weight: bold;
+            font-size: var(--text-md);
+            span:not(.loading-icon) {
+                display: none;
+            }
+        }
     }
-  }
 }
 
 .nbb-signin-forgot-password {
-  color: var(--color-text-link);
-  text-align: center;
+    color: var(--color-text-link);
+    text-align: center;
 }
 
 #root .nbb-signin-title {
-  font-size: 25px;
+    font-size: 25px;
 }

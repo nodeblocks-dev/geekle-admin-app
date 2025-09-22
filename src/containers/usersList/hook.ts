@@ -1,18 +1,15 @@
-import { routes } from "../../routes";
-import { AppMiddleware, AppState } from "../../types/common";
-import { getTotalPages } from "../../utils/common";
-import { ResultRender } from "../types";
-import { UsersListResultData } from "./types";
+import {routes} from '../../routes';
+import {AppMiddleware, AppState} from '../../types/common';
+import {getTotalPages} from '../../utils/common';
+import {ResultRender} from '../types';
+import {UsersListResultData} from './types';
 
-export const useUsersListPage = (
-  state: AppState,
-  middleware: AppMiddleware
-): ResultRender<UsersListResultData> => {
+export const useUsersListPage = (state: AppState, middleware: AppMiddleware): ResultRender<UsersListResultData> => {
   const searchParams = new URLSearchParams(window.location.search);
-  const page = searchParams.get("page") ? Number(searchParams.get("page")) : 1;
+  const page = searchParams.get('page') ? Number(searchParams.get('page')) : 1;
 
   return {
-    type: "render",
+    type: 'render',
     data: {
       members: state.users || [],
       isMenuOpen: state.isMenuOpen,
@@ -20,10 +17,7 @@ export const useUsersListPage = (
       onRedirect: middleware.redirect,
       pagination: {
         currentPage: page,
-        totalPages: getTotalPages(
-          state.pagination?.users?.total || 0,
-          state.pageSize?.usersList || 0
-        ),
+        totalPages: getTotalPages(state.pagination?.users?.total || 0, state.pageSize?.usersList || 0),
         onPageChange: (page: number) => middleware.redirect(`${routes.users}?page=${page}`),
       },
     },

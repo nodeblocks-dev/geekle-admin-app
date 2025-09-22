@@ -1,15 +1,15 @@
-import { Button, Modal, Typography } from "@basaldev/blocks-frontend-framework";
-import { useState } from "react";
+import {Button, Modal, Typography} from '@basaldev/blocks-frontend-framework';
+import {useState} from 'react';
 
-import cx from "../../utils/cx";
+import cx from '../../utils/cx';
 
 export type HeaderBlockProps = {
   name: string;
   isLocked: boolean;
-  color: "white" | "gray";
+  color: 'white' | 'gray';
 };
 
-export const HeaderBlock = ({ name, isLocked, color }: HeaderBlockProps) => {
+export const HeaderBlock = ({name, isLocked, color}: HeaderBlockProps) => {
   return (
     <div className="user-header-wrapper">
       <Typography weight="bold" size="2XL" type="heading">
@@ -21,8 +21,8 @@ export const HeaderBlock = ({ name, isLocked, color }: HeaderBlockProps) => {
             ステータス
           </Typography>
         </div>
-        <div className={cx("user-status-block", color)}>
-          <Typography size="S">{isLocked ? "利用停止" : "利用中"}</Typography>
+        <div className={cx('user-status-block', color)}>
+          <Typography size="S">{isLocked ? '利用停止' : '利用中'}</Typography>
         </div>
       </div>
     </div>
@@ -36,15 +36,15 @@ export type UserPageFooterProps = {
   onUnlock: () => void;
 };
 
-export const UserPageFooter = ({ name, isLocked, onLock, onUnlock }: UserPageFooterProps) => {
+export const UserPageFooter = ({name, isLocked, onLock, onUnlock}: UserPageFooterProps) => {
   const [isModalOpen, setIsModalOpen] = useState<ModalType>(undefined);
 
   const handleLockModal = () => {
-    setIsModalOpen("lock");
+    setIsModalOpen('lock');
   };
 
   const handleUnlockModal = () => {
-    setIsModalOpen("unlock");
+    setIsModalOpen('unlock');
   };
 
   const handleCloseModal = () => {
@@ -54,8 +54,8 @@ export const UserPageFooter = ({ name, isLocked, onLock, onUnlock }: UserPageFoo
   return (
     <div className="user-page-footer">
       <Button width="XL" onClick={isLocked ? handleUnlockModal : handleLockModal}>
-        <span className="material-symbols-outlined">{isLocked ? "restart_alt" : "block"}</span>
-        {isLocked ? "利用再会" : "利用停止"}
+        <span className="material-symbols-outlined">{isLocked ? 'restart_alt' : 'block'}</span>
+        {isLocked ? '利用再会' : '利用停止'}
       </Button>
       <MemberActionModal
         open={isModalOpen}
@@ -68,7 +68,7 @@ export const UserPageFooter = ({ name, isLocked, onLock, onUnlock }: UserPageFoo
   );
 };
 
-type ModalType = "lock" | "unlock" | undefined;
+type ModalType = 'lock' | 'unlock' | undefined;
 
 export type MemberActionModalProps = {
   open: ModalType;
@@ -78,13 +78,7 @@ export type MemberActionModalProps = {
   onUnlock: () => void;
 };
 
-export const MemberActionModal = ({
-  open,
-  onClose,
-  name,
-  onLock,
-  onUnlock,
-}: MemberActionModalProps) => {
+export const MemberActionModal = ({open, onClose, name, onLock, onUnlock}: MemberActionModalProps) => {
   const handleLock = () => {
     onLock();
     onClose();
@@ -97,28 +91,28 @@ export const MemberActionModal = ({
   return (
     <Modal
       displayModal={open !== undefined}
-      title={open === "lock" ? `${name}の利用を停止しますか？` : `${name}の利用を再開しますか？`}
+      title={open === 'lock' ? `${name}の利用を停止しますか？` : `${name}の利用を再開しますか？`}
       contentFill="fill0"
       headerAlign="center"
       contentAlign="center"
       actionItems={[
         {
-          actionItemType: "modalButtonPair",
-          layout: "horizontal",
+          actionItemType: 'modalButtonPair',
+          layout: 'horizontal',
           button2: {
-            label: "キャンセル",
+            label: 'キャンセル',
             onClick: onClose,
-            variant: "outline",
-            size: "M",
-            textWeight: "normal",
+            variant: 'outline',
+            size: 'M',
+            textWeight: 'normal',
           },
           button1: {
-            label: open === "lock" ? "利用停止" : "利用再開",
-            onClick: open === "lock" ? handleLock : handleUnlock,
-            variant: "solid",
-            colorType: open === "lock" ? "danger" : "primary",
-            size: "M",
-            textWeight: "normal",
+            label: open === 'lock' ? '利用停止' : '利用再開',
+            onClick: open === 'lock' ? handleLock : handleUnlock,
+            variant: 'solid',
+            colorType: open === 'lock' ? 'danger' : 'primary',
+            size: 'M',
+            textWeight: 'normal',
           },
         },
       ]}

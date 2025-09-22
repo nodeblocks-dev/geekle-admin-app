@@ -1,12 +1,12 @@
-import { Button, Typography } from "@basaldev/blocks-frontend-framework";
+import {Button, Typography} from '@basaldev/blocks-frontend-framework';
 
-import cx from "../../utils/cx";
-import { formatDate } from "../../utils/dateFormatter";
+import cx from '../../utils/cx';
+import {formatDate} from '../../utils/dateFormatter';
 
 export type HeaderBlockProps = {
   companyName: string;
   companyStatus: string;
-  color: "blue" | "gray";
+  color: 'blue' | 'gray';
   applicationDate: string;
   approvalDate?: string;
   onViewOrganization: () => void;
@@ -21,7 +21,7 @@ export const HeaderBlock = ({
   onViewOrganization,
 }: HeaderBlockProps) => {
   return (
-    <div className={"organization-header-container"}>
+    <div className={'organization-header-container'}>
       <div className="organization-header-row">
         <Typography weight="bold" size="2XL" type="heading">
           {companyName}
@@ -32,7 +32,7 @@ export const HeaderBlock = ({
               ステータス
             </Typography>
           </div>
-          <div className={cx("organization-status-block", color)}>
+          <div className={cx('organization-status-block', color)}>
             <Typography size="S">{companyStatus}</Typography>
           </div>
         </div>
@@ -43,7 +43,7 @@ export const HeaderBlock = ({
             申請日 : {formatDate(applicationDate)}
           </Typography>
           <Typography size="S" color="low-emphasis">
-            承認日 : {approvalDate ? formatDate(approvalDate) : "-"}
+            承認日 : {approvalDate ? formatDate(approvalDate) : '-'}
           </Typography>
         </div>
         {approvalDate && (
@@ -56,7 +56,7 @@ export const HeaderBlock = ({
   );
 };
 
-export const ImageBlock = ({ imageUrl }: { imageUrl: string }) => {
+export const ImageBlock = ({imageUrl}: {imageUrl: string}) => {
   return (
     <div className="product-image-block">
       <Typography weight="bold" size="S" color="low-emphasis">
@@ -67,7 +67,7 @@ export const ImageBlock = ({ imageUrl }: { imageUrl: string }) => {
   );
 };
 
-export const LogoBlock = ({ logoUrl }: { logoUrl: string }) => {
+export const LogoBlock = ({logoUrl}: {logoUrl: string}) => {
   return (
     <div className="product-logo-block">
       <Typography weight="bold" size="S" color="low-emphasis">

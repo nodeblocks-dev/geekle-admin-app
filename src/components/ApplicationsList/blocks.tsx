@@ -1,4 +1,4 @@
-import { Typography } from "@basaldev/blocks-frontend-framework";
+import {Typography} from '@basaldev/blocks-frontend-framework';
 
 export const HeaderSection = () => {
   return (

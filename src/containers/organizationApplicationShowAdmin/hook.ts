@@ -1,18 +1,18 @@
-import { successMessages } from "../../constants";
-import { AppMiddleware, AppState } from "../../types/common";
-import { AuditStatus } from "../../types/organization";
-import { ResultRender } from "../types";
-import { OrganizationApplicationShowAdminResultData } from "./types";
+import {successMessages} from '../../constants';
+import {AppMiddleware, AppState} from '../../types/common';
+import {AuditStatus} from '../../types/organization';
+import {ResultRender} from '../types';
+import {OrganizationApplicationShowAdminResultData} from './types';
 
 export const useOrganizationApplicationShowAdminPage = (
   state: AppState,
   middleware: AppMiddleware,
-  toast: { success: (message: string) => void }
+  toast: {success: (message: string) => void},
 ): ResultRender<OrganizationApplicationShowAdminResultData> => {
   const organization = state.organization;
   if (!organization) {
     return {
-      type: "render",
+      type: 'render',
       data: {
         organization,
         onApprove: async () => {},
@@ -21,7 +21,7 @@ export const useOrganizationApplicationShowAdminPage = (
     };
   }
 
-  const orgId = organization.id || "";
+  const orgId = organization.id || '';
   const onApprove = async () => {
     await middleware.onUpdateOrganization({
       orgId,
@@ -29,7 +29,7 @@ export const useOrganizationApplicationShowAdminPage = (
         auditStatus: AuditStatus.APPROVED,
       },
     });
-    toast.success(successMessages.APPROVE_APPLICATION(state.organization?.name || ""));
+    toast.success(successMessages.APPROVE_APPLICATION(state.organization?.name || ''));
   };
 
   const onReject = async () => {
@@ -39,11 +39,11 @@ export const useOrganizationApplicationShowAdminPage = (
         auditStatus: AuditStatus.REJECTED,
       },
     });
-    toast.success(successMessages.REJECT_APPLICATION(state.organization?.name || ""));
+    toast.success(successMessages.REJECT_APPLICATION(state.organization?.name || ''));
   };
 
   return {
-    type: "render",
+    type: 'render',
     data: {
       onApprove,
       onReject,

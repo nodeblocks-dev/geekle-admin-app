@@ -1,16 +1,16 @@
-import { useState } from "react";
+import {useState} from 'react';
 
-import { successMessages, validationErrors } from "../../constants";
-import { routes } from "../../routes";
-import { AppMiddleware, Toast } from "../../types/common";
-import { getErrorMessage } from "../../utils/common";
-import { validateEmailOnBlur, validateEmailOnChange } from "../../utils/validation";
-import { ResultRender } from "../types";
-import { ResetPasswordRequestResultData } from "./types";
+import {successMessages, validationErrors} from '../../constants';
+import {routes} from '../../routes';
+import {AppMiddleware, Toast} from '../../types/common';
+import {getErrorMessage} from '../../utils/common';
+import {validateEmailOnBlur, validateEmailOnChange} from '../../utils/validation';
+import {ResultRender} from '../types';
+import {ResetPasswordRequestResultData} from './types';
 
 export const useResetPasswordRequestPage = (
   middleware: AppMiddleware,
-  toast: Toast
+  toast: Toast,
 ): ResultRender<ResetPasswordRequestResultData> => {
   const onResetPassword = async (email: string) => {
     const res = await middleware.onRequestPasswordChange(email);
@@ -19,18 +19,18 @@ export const useResetPasswordRequestPage = (
       middleware.redirect(routes.login);
     } else {
       // @ts-expect-error todo: change type
-      const { code, message } = res.error.response.data;
-      toast.error(getErrorMessage({ code, message, name: "resetPasswordRequest" }));
+      const {code, message} = res.error.response.data;
+      toast.error(getErrorMessage({code, message, name: 'resetPasswordRequest'}));
     }
   };
 
-  const [data, setData] = useState<{ email: string }>({ email: "" });
-  const [errors, setErrors] = useState<{ email: string }>({ email: "" });
+  const [data, setData] = useState<{email: string}>({email: ''});
+  const [errors, setErrors] = useState<{email: string}>({email: ''});
 
   const validateInput = (value: string, name?: string) => {
-    let errorMessage = "";
+    let errorMessage = '';
 
-    if (name == "email") {
+    if (name == 'email') {
       const validationResult = validateEmailOnChange(value);
       if (!validationResult.isValid) {
         errorMessage = validationResult.errorMessage || validationErrors.EMAIL_INVALID;
@@ -42,19 +42,19 @@ export const useResetPasswordRequestPage = (
 
   const onInputChange = (value: string, name?: string) => {
     if (name) {
-      setData({ ...data, [name]: value });
+      setData({...data, [name]: value});
       const errorMessage = validateInput(value, name);
-      setErrors({ ...errors, [name]: errorMessage });
+      setErrors({...errors, [name]: errorMessage});
     }
   };
 
   const validateInputOnBlur = (value: string, name: string) => {
-    let errorMessage = "";
+    let errorMessage = '';
 
-    if (name === "email") {
+    if (name === 'email') {
       const validationResult = validateEmailOnBlur(value);
       if (!validationResult.isValid) {
-        errorMessage = validationResult.errorMessage || "";
+        errorMessage = validationResult.errorMessage || '';
       }
     }
 
@@ -62,18 +62,15 @@ export const useResetPasswordRequestPage = (
   };
 
   const isSubmitDisabled =
-    Object.values(errors).some((error) => error !== "") ||
-    Object.values(data).some((value) => value === "");
+    Object.values(errors).some(error => error !== '') || Object.values(data).some(value => value === '');
 
-  const onInputBlur = ({
-    target: { name, value },
-  }: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const onInputBlur = ({target: {name, value}}: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const errorMessage = validateInputOnBlur(value, name);
-    setErrors({ ...errors, [name]: errorMessage });
+    setErrors({...errors, [name]: errorMessage});
   };
 
   return {
-    type: "render",
+    type: 'render',
     data: {
       onResetPassword,
       data,

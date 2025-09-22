@@ -1,17 +1,17 @@
-import { routes } from "../../routes";
-import { AppMiddleware, AppState } from "../../types/common";
-import { AuditStatus } from "../../types/organization";
-import { getTotalPages } from "../../utils/common";
-import { ResultRender } from "../types";
-import { OrganizationApplicationsListResultData } from "./types";
+import {routes} from '../../routes';
+import {AppMiddleware, AppState} from '../../types/common';
+import {AuditStatus} from '../../types/organization';
+import {getTotalPages} from '../../utils/common';
+import {ResultRender} from '../types';
+import {OrganizationApplicationsListResultData} from './types';
 
 export const useOrganizationApplicationsListPage = (
   state: AppState,
-  middleware: AppMiddleware
+  middleware: AppMiddleware,
 ): ResultRender<OrganizationApplicationsListResultData> => {
   const searchParams = new URLSearchParams(window.location.search);
-  const page = searchParams.get("page") ? Number(searchParams.get("page")) : 1;
-  const tab = (searchParams.get("tab") as AuditStatus) || AuditStatus.WAITING_FOR_REVIEW;
+  const page = searchParams.get('page') ? Number(searchParams.get('page')) : 1;
+  const tab = (searchParams.get('tab') as AuditStatus) || AuditStatus.WAITING_FOR_REVIEW;
 
   const onTabChange = (tab: string) => {
     middleware.redirect(`${routes.applications}?tab=${tab}`);
@@ -22,7 +22,7 @@ export const useOrganizationApplicationsListPage = (
   };
 
   return {
-    type: "render",
+    type: 'render',
     data: {
       tab,
       onTabChange,
@@ -35,10 +35,9 @@ export const useOrganizationApplicationsListPage = (
         currentPage: page,
         totalPages: getTotalPages(
           state.pagination?.organizations?.total || 0,
-          state.pageSize?.organizationApplicationList || 0
+          state.pageSize?.organizationApplicationList || 0,
         ),
-        onPageChange: (page: number) =>
-          middleware.redirect(`${routes.applications}?page=${page}&tab=${tab}`),
+        onPageChange: (page: number) => middleware.redirect(`${routes.applications}?page=${page}&tab=${tab}`),
       },
     },
   };

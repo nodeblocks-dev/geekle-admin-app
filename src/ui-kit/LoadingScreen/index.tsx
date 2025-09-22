@@ -1,4 +1,4 @@
-import { LoadingPage } from "@basaldev/blocks-frontend-framework";
+import {LoadingPage} from '@basaldev/blocks-frontend-framework';
 
 export const LoadingScreen = () => {
   return (

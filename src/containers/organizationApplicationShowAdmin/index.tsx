@@ -1,12 +1,12 @@
-import { ApplicationPage } from "../../components/ApplicationPage";
-import { AppMiddleware, AppState } from "../../types/common";
-import { LoadingScreen } from "../../ui-kit/LoadingScreen";
-import { useOrganizationApplicationShowAdminPage } from "./hook";
+import {ApplicationPage} from '../../components/ApplicationPage';
+import {AppMiddleware, AppState} from '../../types/common';
+import {LoadingScreen} from '../../ui-kit/LoadingScreen';
+import {useOrganizationApplicationShowAdminPage} from './hook';
 
 export type OrganizationApplicationShowAdminPageProps = {
   state: AppState;
   middleware: AppMiddleware;
-  toast: { success: (message: string) => void };
+  toast: {success: (message: string) => void};
 };
 
 export const OrganizationApplicationShowAdminPage = ({
@@ -15,7 +15,7 @@ export const OrganizationApplicationShowAdminPage = ({
   toast,
 }: OrganizationApplicationShowAdminPageProps) => {
   const {
-    data: { organization, onApprove, onReject },
+    data: {organization, onApprove, onReject},
   } = useOrganizationApplicationShowAdminPage(state, middleware, toast);
   if (!organization) {
     return <LoadingScreen />;

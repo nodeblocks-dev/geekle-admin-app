@@ -16,23 +16,21 @@
  * cx('text-white', { 'bg-red-500': isError, 'bg-blue-500': !isError })
  * // => 'text-white bg-red-500' or 'text-white bg-blue-500'
  */
-export function cx(
-  ...classes: (string | boolean | undefined | null | { [key: string]: boolean })[]
-): string {
+export function cx(...classes: (string | boolean | undefined | null | {[key: string]: boolean})[]): string {
   return classes
     .flat()
     .filter(Boolean)
-    .map((entry) => {
-      if (typeof entry === "string") return entry;
-      if (entry && typeof entry === "object") {
+    .map(entry => {
+      if (typeof entry === 'string') return entry;
+      if (entry && typeof entry === 'object') {
         return Object.entries(entry)
           .filter(([, value]) => Boolean(value))
           .map(([key]) => key)
-          .join(" ");
+          .join(' ');
       }
-      return "";
+      return '';
     })
-    .join(" ")
+    .join(' ')
     .trim();
 }
 

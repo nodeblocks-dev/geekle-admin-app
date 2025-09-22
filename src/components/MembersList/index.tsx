@@ -1,11 +1,11 @@
-import "./styles.css";
+import './styles.css';
 
-import { type api } from "@basaldev/blocks-frontend-sdk";
-import { ListUsers } from "@nodeblocks/frontend-list-users-block";
+import {type api} from '@basaldev/blocks-frontend-sdk';
+import {ListUsers} from '@nodeblocks/frontend-list-users-block';
 
-import { routes } from "../../routes";
-import { AsideBar } from "../../ui-kit/AsideBar";
-import { HeaderSection, MemberActionMenu } from "./blocks";
+import {routes} from '../../routes';
+import {AsideBar} from '../../ui-kit/AsideBar';
+import {HeaderSection, MemberActionMenu} from './blocks';
 
 export type MembersListProps = {
   userId: string;
@@ -28,8 +28,8 @@ const initColumns = [
       return row.name;
     },
     props: {
-      header: "氏名",
-      accessorKey: "name",
+      header: '氏名',
+      accessorKey: 'name',
       meta: {
         shouldStretch: true,
       },
@@ -40,8 +40,8 @@ const initColumns = [
       return row.email;
     },
     props: {
-      header: "メールアドレス",
-      accessorKey: "email",
+      header: 'メールアドレス',
+      accessorKey: 'email',
       meta: {
         shouldStretch: true,
       },
@@ -49,10 +49,10 @@ const initColumns = [
   },
   {
     accessor: (row: api.UserResponse) => {
-      return row.isLocked ? "利用停止中" : "利用中";
+      return row.isLocked ? '利用停止中' : '利用中';
     },
     props: {
-      header: "ステータス",
+      header: 'ステータス',
       meta: {
         shouldStretch: true,
       },
@@ -73,19 +73,17 @@ export const MembersList = ({
   const columns = [
     ...initColumns,
     {
-      accessor: () => "",
+      accessor: () => '',
       props: {
-        header: "",
-        id: "actions",
+        header: '',
+        id: 'actions',
         meta: {
           shouldStretch: true,
         },
-        cell: ({ row }: { row: { original: api.UserResponse } }) => {
+        cell: ({row}: {row: {original: api.UserResponse}}) => {
           return (
             <td className="members-list-custom-button">
-              {userId !== row.original.id && (
-                <MemberActionMenu row={row} onLock={onLock} onUnlock={onUnlock} />
-              )}
+              {userId !== row.original.id && <MemberActionMenu row={row} onLock={onLock} onUnlock={onUnlock} />}
             </td>
           );
         },
@@ -106,11 +104,11 @@ export const MembersList = ({
           columns={columns}
           data={members}
           emptyDataView={{
-            icon: "person",
-            message: "メンバーはまだありません",
+            icon: 'person',
+            message: 'メンバーはまだありません',
           }}
         >
-          {({ defaultBlocks }) => {
+          {({defaultBlocks}) => {
             const blocks = {
               ...defaultBlocks,
               Title: () => <HeaderSection onInvite={onInvite} />,

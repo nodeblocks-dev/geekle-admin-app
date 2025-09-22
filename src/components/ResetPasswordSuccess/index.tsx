@@ -1,12 +1,12 @@
-import "./styles.css";
+import './styles.css';
 
-import { Button, Typography } from "@basaldev/blocks-frontend-framework";
+import {Button, Typography} from '@basaldev/blocks-frontend-framework';
 
 export type ResetPasswordSuccessPageProps = {
   onRedirect: () => void;
 };
 
-export const ResetPasswordSuccessPage = ({ onRedirect }: ResetPasswordSuccessPageProps) => {
+export const ResetPasswordSuccessPage = ({onRedirect}: ResetPasswordSuccessPageProps) => {
   return (
     <div className="nbb-reset-password-success">
       <span className="material-symbols-outlined check-circle">check_circle</span>

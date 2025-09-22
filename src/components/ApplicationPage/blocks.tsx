@@ -1,17 +1,17 @@
-import { Button, Icon, Modal, Typography } from "@basaldev/blocks-frontend-framework";
-import { useState } from "react";
+import {Button, Icon, Modal, Typography} from '@basaldev/blocks-frontend-framework';
+import {useState} from 'react';
 
-import cx from "../../utils/cx";
+import cx from '../../utils/cx';
 
 export type HeaderBlockProps = {
   companyName: string;
   companyStatus: string;
-  color: "blue" | "gray";
+  color: 'blue' | 'gray';
 };
 
-export const HeaderBlock = ({ companyName, companyStatus, color }: HeaderBlockProps) => {
+export const HeaderBlock = ({companyName, companyStatus, color}: HeaderBlockProps) => {
   return (
-    <div className={"application-header-wrapper"}>
+    <div className={'application-header-wrapper'}>
       <Typography weight="bold" size="2XL" type="heading">
         {companyName}
       </Typography>
@@ -21,7 +21,7 @@ export const HeaderBlock = ({ companyName, companyStatus, color }: HeaderBlockPr
             ステータス
           </Typography>
         </div>
-        <div className={cx("application-status-block", color)}>
+        <div className={cx('application-status-block', color)}>
           <Typography size="S">{companyStatus}</Typography>
         </div>
       </div>
@@ -29,7 +29,7 @@ export const HeaderBlock = ({ companyName, companyStatus, color }: HeaderBlockPr
   );
 };
 
-type ModalType = "approval" | "reject" | undefined;
+type ModalType = 'approval' | 'reject' | undefined;
 
 export type ApplicationPageFooterProps = {
   companyName: string;
@@ -37,11 +37,7 @@ export type ApplicationPageFooterProps = {
   onReject: () => void;
 };
 
-export const ApplicationPageFooter = ({
-  companyName,
-  onApprove,
-  onReject,
-}: ApplicationPageFooterProps) => {
+export const ApplicationPageFooter = ({companyName, onApprove, onReject}: ApplicationPageFooterProps) => {
   const [isModalOpen, setIsModalOpen] = useState<ModalType>(undefined);
   return (
     <div className="application-page-footer">
@@ -52,10 +48,10 @@ export const ApplicationPageFooter = ({
         onApprove={onApprove}
         onReject={onReject}
       />
-      <Button width="XL" onClick={() => setIsModalOpen("reject")}>
+      <Button width="XL" onClick={() => setIsModalOpen('reject')}>
         却下
       </Button>
-      <Button width="XL" fill="fill" onClick={() => setIsModalOpen("approval")}>
+      <Button width="XL" fill="fill" onClick={() => setIsModalOpen('approval')}>
         承認
       </Button>
     </div>
@@ -93,22 +89,22 @@ export const ApplicationStatusModal = ({
       contentAlign="center"
       actionItems={[
         {
-          actionItemType: "modalButtonPair",
-          layout: "horizontal",
+          actionItemType: 'modalButtonPair',
+          layout: 'horizontal',
           button2: {
-            label: "キャンセル",
+            label: 'キャンセル',
             onClick: onClose,
-            variant: "outline",
-            size: "M",
-            textWeight: "normal",
+            variant: 'outline',
+            size: 'M',
+            textWeight: 'normal',
           },
           button1: {
-            label: open === "approval" ? "承認を確定" : "却下を確定",
-            onClick: open === "approval" ? handleApprove : handleReject,
-            variant: "solid",
-            colorType: open === "approval" ? "primary" : "danger",
-            size: "M",
-            textWeight: "normal",
+            label: open === 'approval' ? '承認を確定' : '却下を確定',
+            onClick: open === 'approval' ? handleApprove : handleReject,
+            variant: 'solid',
+            colorType: open === 'approval' ? 'primary' : 'danger',
+            size: 'M',
+            textWeight: 'normal',
           },
         },
       ]}
@@ -117,12 +113,12 @@ export const ApplicationStatusModal = ({
         <div className="_modal--header_">
           <Icon
             className="_modal--title--icon_"
-            icon={open === "approval" ? "check_circle" : "cancel"}
+            icon={open === 'approval' ? 'check_circle' : 'cancel'}
             color="primary"
             iconSize="extra-large"
           />
           <Typography size="3XL" type="heading">
-            {open === "approval"
+            {open === 'approval'
               ? `${companyName}の\n利用承認を確定しますか？`
               : `${companyName}の\n却下を確定しますか？`}
           </Typography>
@@ -131,9 +127,9 @@ export const ApplicationStatusModal = ({
       content={
         <div>
           <Typography>
-            {open === "approval"
-              ? "承認を確定すると、申請者に\nアカウント作成の案内メールが送信されます。"
-              : "却下を確定すると、申請者にメールが送信されます。"}
+            {open === 'approval'
+              ? '承認を確定すると、申請者に\nアカウント作成の案内メールが送信されます。'
+              : '却下を確定すると、申請者にメールが送信されます。'}
           </Typography>
         </div>
       }

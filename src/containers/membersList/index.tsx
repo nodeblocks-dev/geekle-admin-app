@@ -1,6 +1,6 @@
-import { MembersList } from "../../components/MembersList";
-import { AppMiddleware, AppState, Toast, UpdateState } from "../../types/common";
-import { useMembersListPage } from "./hook";
+import {MembersList} from '../../components/MembersList';
+import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
+import {useMembersListPage} from './hook';
 
 export type MembersListPageProps = {
   state: AppState;
@@ -9,14 +9,9 @@ export type MembersListPageProps = {
   toast: Toast;
 };
 
-export const MembersListPage = ({
-  state,
-  middleware,
-  updateState,
-  toast,
-}: MembersListPageProps) => {
+export const MembersListPage = ({state, middleware, updateState, toast}: MembersListPageProps) => {
   const {
-    data: { members, isMenuOpen, onMenuOpen, onInvite, onLock, onUnlock, pagination, userId },
+    data: {members, isMenuOpen, onMenuOpen, onInvite, onLock, onUnlock, pagination, userId},
   } = useMembersListPage(state, middleware, updateState, toast);
 
   return (

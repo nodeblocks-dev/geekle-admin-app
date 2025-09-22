@@ -1,7 +1,7 @@
-import { InputText, Modal, Typography } from "@basaldev/blocks-frontend-framework";
+import {InputText, Modal, Typography} from '@basaldev/blocks-frontend-framework';
 
-import { UserSettingField } from "../../containers/userSettings/types";
-import { routes } from "../../routes";
+import {UserSettingField} from '../../containers/userSettings/types';
+import {routes} from '../../routes';
 
 export type ApplicationStatusModalProps = {
   isOpen: boolean;
@@ -42,24 +42,24 @@ export const SettingsCommonFieldModal = ({
       actionItemsAlign="right"
       actionItems={[
         {
-          actionItemType: "modalButtonPair",
-          layout: "horizontal",
-          actionItemsLayout: "largeAlignRight",
+          actionItemType: 'modalButtonPair',
+          layout: 'horizontal',
+          actionItemsLayout: 'largeAlignRight',
           button2: {
-            label: "閉じる",
+            label: '閉じる',
             onClick: onClose,
-            variant: "outline",
-            size: "M",
-            textWeight: "normal",
+            variant: 'outline',
+            size: 'M',
+            textWeight: 'normal',
           },
           button1: {
-            label: "保存",
+            label: '保存',
             onClick: handleSubmit,
-            variant: "solid",
-            colorType: "primary",
+            variant: 'solid',
+            colorType: 'primary',
             isDisabled: isSubmitDisabled,
-            size: "M",
-            textWeight: "normal",
+            size: 'M',
+            textWeight: 'normal',
           },
         },
       ]}
@@ -141,24 +141,24 @@ export const SettingsChangePasswordModal = ({
       actionItemsAlign="right"
       actionItems={[
         {
-          actionItemType: "modalButtonPair",
-          layout: "horizontal",
-          actionItemsLayout: "largeAlignRight",
+          actionItemType: 'modalButtonPair',
+          layout: 'horizontal',
+          actionItemsLayout: 'largeAlignRight',
           button2: {
-            label: "閉じる",
+            label: '閉じる',
             onClick: onClose,
-            variant: "outline",
-            size: "M",
-            textWeight: "normal",
+            variant: 'outline',
+            size: 'M',
+            textWeight: 'normal',
           },
           button1: {
-            label: "保存",
+            label: '保存',
             onClick: handleSubmit,
-            variant: "solid",
-            colorType: "primary",
+            variant: 'solid',
+            colorType: 'primary',
             isDisabled: isSubmitDisabled,
-            size: "M",
-            textWeight: "normal",
+            size: 'M',
+            textWeight: 'normal',
           },
         },
       ]}
@@ -168,7 +168,7 @@ export const SettingsChangePasswordModal = ({
           <div>
             <InputText
               label="現在のパスワード"
-              onChange={onInputChange("password")}
+              onChange={onInputChange('password')}
               showPassword={showPassword}
               onShowPasswordClick={handleShowOldPassword}
               inputType="password"
@@ -182,7 +182,7 @@ export const SettingsChangePasswordModal = ({
 
           <InputText
             label="新しいパスワード"
-            onChange={onInputChange("newPassword")}
+            onChange={onInputChange('newPassword')}
             showPassword={showNewPassword}
             onShowPasswordClick={handleShowNewPassword}
             inputType="password"
@@ -191,7 +191,7 @@ export const SettingsChangePasswordModal = ({
           />
           <InputText
             label="新しいパスワードを再入力"
-            onChange={onInputChange("repeatPassword")}
+            onChange={onInputChange('repeatPassword')}
             showPassword={showRepeatPassword}
             onShowPasswordClick={handleShowRepeatPassword}
             inputType="password"

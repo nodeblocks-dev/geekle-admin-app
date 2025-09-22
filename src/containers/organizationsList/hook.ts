@@ -1,15 +1,15 @@
-import { routes } from "../../routes";
-import { AppMiddleware, AppState } from "../../types/common";
-import { getTotalPages } from "../../utils/common";
-import { ResultRender } from "../types";
-import { OrganizationListResultData } from "./types";
+import {routes} from '../../routes';
+import {AppMiddleware, AppState} from '../../types/common';
+import {getTotalPages} from '../../utils/common';
+import {ResultRender} from '../types';
+import {OrganizationListResultData} from './types';
 
 export const useOrganizationsListPage = (
   state: AppState,
-  middleware: AppMiddleware
+  middleware: AppMiddleware,
 ): ResultRender<OrganizationListResultData> => {
   const searchParams = new URLSearchParams(window.location.search);
-  const page = searchParams.get("page") ? Number(searchParams.get("page")) : 1;
+  const page = searchParams.get('page') ? Number(searchParams.get('page')) : 1;
 
   const onActionClick = (id: string) => {
     middleware.redirect(`${routes.applications}/${id}`);
@@ -20,7 +20,7 @@ export const useOrganizationsListPage = (
   };
 
   return {
-    type: "render",
+    type: 'render',
     data: {
       onRowClick,
       onActionClick,
@@ -32,7 +32,7 @@ export const useOrganizationsListPage = (
         currentPage: page,
         totalPages: getTotalPages(
           state.pagination?.organizations?.total || 0,
-          state.pageSize?.organizationApplicationList || 0
+          state.pageSize?.organizationApplicationList || 0,
         ),
         onPageChange: (page: number) => middleware.redirect(`${routes.organizations}?page=${page}`),
       },

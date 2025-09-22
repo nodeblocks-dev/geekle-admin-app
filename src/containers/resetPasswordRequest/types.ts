@@ -1,4 +1,4 @@
-import { FocusEventHandler } from "react";
+import {FocusEventHandler} from 'react';
 
 export type ResetPasswordRequestResultData = {
   onResetPassword: (email: string) => Promise<void>;

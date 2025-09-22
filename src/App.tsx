@@ -1,9 +1,9 @@
-import { MatchingAppDomain as BaseMatchingAppDomain } from "@nodeblocks/matching-app-domain";
-import React from "react";
-import { toast, ToastContainer } from "react-toastify";
+import {MatchingAppDomain as BaseMatchingAppDomain} from '@nodeblocks/matching-app-domain';
+import React from 'react';
+import {toast, ToastContainer} from 'react-toastify';
 
-import { pageSize, successMessages } from "./constants";
-import { serviceEndpoints } from "./constants/env";
+import {pageSize, successMessages} from './constants';
+import {serviceEndpoints} from './constants/env';
 import {
   AcceptInvitationPage,
   Effects,
@@ -21,23 +21,23 @@ import {
   UserSettingsPage,
   UserShowPage,
   UsersListPage,
-} from "./containers";
-import { routes } from "./routes";
-import { OrganizationCustomFields } from "./types/organization";
-import { UserCustomFields } from "./types/user";
-import { LoadingScreen } from "./ui-kit/LoadingScreen";
-import { Navbar } from "./ui-kit/NavBar";
-import cx from "./utils/cx";
+} from './containers';
+import {routes} from './routes';
+import {OrganizationCustomFields} from './types/organization';
+import {UserCustomFields} from './types/user';
+import {LoadingScreen} from './ui-kit/LoadingScreen';
+import {Navbar} from './ui-kit/NavBar';
+import cx from './utils/cx';
 
 const invertNavBarPages = [
-  "organization_application_show_admin",
-  "organization_show_admin",
-  "user_show",
-  "notFound",
-  "user_settings",
+  'organization_application_show_admin',
+  'organization_show_admin',
+  'user_show',
+  'notFound',
+  'user_settings',
 ];
 
-const disableLogout = ["login"] as const;
+const disableLogout = ['login'] as const;
 
 const onBackRedirect = {
   organization_application_show_admin: routes.applications,
@@ -46,18 +46,12 @@ const onBackRedirect = {
   user_settings: routes.applications,
 };
 
-const MatchingAppDomain = BaseMatchingAppDomain<
-  unknown,
-  OrganizationCustomFields,
-  unknown,
-  unknown,
-  UserCustomFields
->;
+const MatchingAppDomain = BaseMatchingAppDomain<unknown, OrganizationCustomFields, unknown, unknown, UserCustomFields>;
 
 function App() {
   return (
     <MatchingAppDomain
-      applicationType={["admin"]}
+      applicationType={['admin']}
       serviceEndpoints={serviceEndpoints.domain}
       logoutRedirectUrl={routes.login}
       notLoggedInRedirect={routes.login}
@@ -66,88 +60,68 @@ function App() {
       loggedInRedirectUrl={routes.applications}
       pageSize={pageSize}
     >
-      {({ state, middleware, updateState }) => {
+      {({state, middleware, updateState}) => {
         if (import.meta.env.DEV) {
-          console?.log?.("state", state);
-          console?.log?.("middleware", middleware);
+          console?.log?.('state', state);
+          console?.log?.('middleware', middleware);
         }
 
         let Page: React.ReactNode;
 
         switch (state.currentPage) {
-          case "home": {
+          case 'home': {
             Page = <HomePage middleware={middleware} />;
             break;
           }
-          case "login": {
+          case 'login': {
             Page = <LoginPage state={state} middleware={middleware} toast={toast} />;
             break;
           }
-          case "accept_invitation": {
+          case 'accept_invitation': {
             Page = <AcceptInvitationPage middleware={middleware} toast={toast} />;
             break;
           }
-          case "reset_password_request": {
+          case 'reset_password_request': {
             Page = <ResetPasswordRequestPage middleware={middleware} toast={toast} />;
             break;
           }
-          case "reset_password_submit": {
+          case 'reset_password_submit': {
             Page = <ResetPasswordSubmitPage state={state} middleware={middleware} toast={toast} />;
             break;
           }
-          case "reset_password_success": {
+          case 'reset_password_success': {
             Page = <ResetPasswordSuccessPage middleware={middleware} />;
             break;
           }
-          case "organization_applications_list": {
+          case 'organization_applications_list': {
             Page = <OrganizationApplicationsListPage state={state} middleware={middleware} />;
             break;
           }
-          case "organization_application_show_admin": {
-            Page = (
-              <OrganizationApplicationShowAdminPage
-                state={state}
-                middleware={middleware}
-                toast={toast}
-              />
-            );
+          case 'organization_application_show_admin': {
+            Page = <OrganizationApplicationShowAdminPage state={state} middleware={middleware} toast={toast} />;
             break;
           }
-          case "organization_list": {
+          case 'organization_list': {
             Page = <OrganizationsListPage state={state} middleware={middleware} />;
             break;
           }
-          case "organization_show_admin": {
+          case 'organization_show_admin': {
             Page = <OrganizationShowAdminPage state={state} />;
             break;
           }
-          case "members_list": {
-            Page = (
-              <MembersListPage
-                state={state}
-                middleware={middleware}
-                updateState={updateState}
-                toast={toast}
-              />
-            );
+          case 'members_list': {
+            Page = <MembersListPage state={state} middleware={middleware} updateState={updateState} toast={toast} />;
             break;
           }
-          case "users_list": {
+          case 'users_list': {
             Page = <UsersListPage state={state} middleware={middleware} />;
             break;
           }
-          case "user_show": {
-            Page = (
-              <UserShowPage
-                state={state}
-                middleware={middleware}
-                updateState={updateState}
-                toast={toast}
-              />
-            );
+          case 'user_show': {
+            Page = <UserShowPage state={state} middleware={middleware} updateState={updateState} toast={toast} />;
             break;
           }
-          case "user_settings": {
+          case 'user_settings': {
             Page = <UserSettingsPage state={state} middleware={middleware} toast={toast} />;
             break;
           }
@@ -161,12 +135,12 @@ function App() {
           organization_application_show_admin: state.organization?.name,
           organization_show_admin: state.organization?.name,
           user_show: state.user?.name,
-          user_settings: "アカウント設定",
+          user_settings: 'アカウント設定',
         };
 
         const title = invertNavBarPages.includes(state.currentPage)
-          ? titles[state.currentPage as keyof typeof titles] || ""
-          : "";
+          ? titles[state.currentPage as keyof typeof titles] || ''
+          : '';
 
         const onBack = () => {
           const route = Object.keys(onBackRedirect).includes(state.currentPage)
@@ -178,22 +152,15 @@ function App() {
         const onLogOut = async () => {
           await middleware.onActionLogout();
           middleware.redirect(routes.logout);
-          updateState("loggedInUser", undefined);
-          updateState("sessionState", undefined);
-          updateState("pagination", undefined);
+          updateState('loggedInUser', undefined);
+          updateState('sessionState', undefined);
+          updateState('pagination', undefined);
           toast.success(successMessages.LOGOUT_SUCCESS);
         };
 
         return (
           <React.Fragment>
-            {window && (
-              <Effects
-                state={state}
-                toast={toast}
-                middleware={middleware}
-                updateState={updateState}
-              />
-            )}
+            {window && <Effects state={state} toast={toast} middleware={middleware} updateState={updateState} />}
             <ToastContainer
               position="top-center"
               autoClose={3000}
@@ -218,14 +185,9 @@ function App() {
               name={state.loggedInUser?.name}
               title={title}
             />
-            <main
-              className={cx(
-                "main-container",
-                invertNavBarPages.includes(state.currentPage) ? "white" : "gray"
-              )}
-            >
+            <main className={cx('main-container', invertNavBarPages.includes(state.currentPage) ? 'white' : 'gray')}>
               {!disableLogout.includes(state.currentPage as (typeof disableLogout)[number]) &&
-                (state.isLoading || state.currentPage === "launch_screen") && <LoadingScreen />}
+                (state.isLoading || state.currentPage === 'launch_screen') && <LoadingScreen />}
               {Page}
             </main>
           </React.Fragment>

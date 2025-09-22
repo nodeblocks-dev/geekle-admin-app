@@ -1,7 +1,7 @@
-import "./styles.css";
+import './styles.css';
 
-import { ResetPassword } from "@nodeblocks/frontend-reset-password-block";
-import { FocusEventHandler } from "react";
+import {ResetPassword} from '@nodeblocks/frontend-reset-password-block';
+import {FocusEventHandler} from 'react';
 
 export type ResetPasswordPageProps = {
   onResetPassword: (email: string) => void;
@@ -28,7 +28,7 @@ export function ResetPasswordPage({
   isSubmitDisabled,
   onInputBlur,
 }: ResetPasswordPageProps) {
-  const handleResetPassword = (data: { email: string }) => {
+  const handleResetPassword = (data: {email: string}) => {
     onResetPassword(data.email);
   };
 
@@ -40,25 +40,24 @@ export function ResetPasswordPage({
       onResetPassword={handleResetPassword}
       fieldOptions={{
         Title: {
-          content: "パスワードの再設定",
+          content: 'パスワードの再設定',
         },
         EmailField: {
-          label: "メールアドレス",
-          placeholder: "メールアドレスを入力してください",
+          label: 'メールアドレス',
+          placeholder: 'メールアドレスを入力してください',
           onChange: onInputChange,
           errorText: errors.email,
           value: data.email,
           onBlur: onInputBlur,
         },
         ResetPasswordButton: {
-          children: "送信",
+          children: '送信',
           disable: isSubmitDisabled,
         },
         Description: {
-          className: "reset-password-description",
-          size: "S",
-          content:
-            "パスワード再設定のメールを送信します。\nご登録のメールアドレスを入力してください。",
+          className: 'reset-password-description',
+          size: 'S',
+          content: 'パスワード再設定のメールを送信します。\nご登録のメールアドレスを入力してください。',
         },
       }}
       showGoto={false}

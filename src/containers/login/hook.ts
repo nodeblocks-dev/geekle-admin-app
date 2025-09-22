@@ -1,38 +1,33 @@
-import { useState } from "react";
+import {useState} from 'react';
 
-import { validationErrors } from "../../constants";
-import { routes } from "../../routes";
-import { AppMiddleware, AppState, Toast } from "../../types/common";
-import { getErrorMessage } from "../../utils/common";
-import {
-  validateEmailOnBlur,
-  validateEmailOnChange,
-  validateLoginPassword,
-} from "../../utils/validation";
-import { ResultRender } from "../types";
-import { LoginFormData, LoginResultData } from "./types";
+import {validationErrors} from '../../constants';
+import {routes} from '../../routes';
+import {AppMiddleware, AppState, Toast} from '../../types/common';
+import {getErrorMessage} from '../../utils/common';
+import {validateEmailOnBlur, validateEmailOnChange, validateLoginPassword} from '../../utils/validation';
+import {ResultRender} from '../types';
+import {LoginFormData, LoginResultData} from './types';
 
 export const useLoginPage = (
   state: AppState,
   middleware: AppMiddleware,
-  toast: Toast
+  toast: Toast,
 ): ResultRender<LoginResultData> => {
   const [data, setData] = useState<LoginFormData>({
-    email: "",
-    password: "",
+    email: '',
+    password: '',
   });
 
   const [errors, setErrors] = useState<LoginFormData>({
-    email: "",
-    password: "",
+    email: '',
+    password: '',
   });
 
   const isSubmitDisabled =
-    Object.values(data).some((value) => value === "") ||
-    Object.values(errors).some((value) => value !== "");
+    Object.values(data).some(value => value === '') || Object.values(errors).some(value => value !== '');
 
   const onLogin = async (email: string, password: string) => {
-    const result = await middleware.onActionLogin({ email, password });
+    const result = await middleware.onActionLogin({email, password});
     if (result?.ok) {
       middleware.onSuccessLogin(state.intendedUrl || routes.applications);
       return;
@@ -40,27 +35,27 @@ export const useLoginPage = (
     //todo: fix types
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     //@ts-ignore
-    if (result?.error?.response?.data?.innerError?.code === "user_is_locked") {
+    if (result?.error?.response?.data?.innerError?.code === 'user_is_locked') {
       middleware.redirect(routes.blocked);
       return;
     } else {
       // @ts-expect-error todo: fix backend types
       const errorCode = result.error.response.data.code;
-      toast.error(getErrorMessage({ code: errorCode, name: "", message: "" }));
+      toast.error(getErrorMessage({code: errorCode, name: '', message: ''}));
     }
   };
 
   const validateInput = (value: string, name: string) => {
-    let errorMessage = "";
+    let errorMessage = '';
 
-    if (name === "email") {
+    if (name === 'email') {
       const validationResult = validateEmailOnChange(value);
       if (!validationResult.isValid) {
         errorMessage = validationResult.errorMessage || validationErrors.EMAIL_INVALID;
       }
     }
 
-    if (name === "password") {
+    if (name === 'password') {
       const validationResult = validateLoginPassword(value);
       if (!validationResult.isValid) {
         errorMessage = validationResult.errorMessage || validationErrors.PASSWORD_INVALID;
@@ -71,12 +66,12 @@ export const useLoginPage = (
   };
 
   const validateInputOnBlur = (value: string, name: string) => {
-    let errorMessage = "";
+    let errorMessage = '';
 
-    if (name === "email") {
+    if (name === 'email') {
       const validationResult = validateEmailOnBlur(value);
       if (!validationResult.isValid) {
-        errorMessage = validationResult.errorMessage || "";
+        errorMessage = validationResult.errorMessage || '';
       }
     }
 
@@ -85,19 +80,19 @@ export const useLoginPage = (
 
   const onInputChange = (value: string, name?: string) => {
     if (name) {
-      setData({ ...data, [name]: value });
+      setData({...data, [name]: value});
       const errorMessage = validateInput(value, name);
-      setErrors({ ...errors, [name]: errorMessage });
+      setErrors({...errors, [name]: errorMessage});
     }
   };
 
   const onInputBlur = (value: string, name: string) => {
     const errorMessage = validateInputOnBlur(value, name);
-    setErrors({ ...errors, [name]: errorMessage });
+    setErrors({...errors, [name]: errorMessage});
   };
 
   return {
-    type: "render",
+    type: 'render',
     data: {
       onLogin,
       isLoading: state.isLoading,

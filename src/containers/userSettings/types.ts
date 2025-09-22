@@ -1,11 +1,7 @@
-import { CustomUser } from "../../types/user";
+import {CustomUser} from '../../types/user';
 
 export type UserSettingsData = {
-  onPasswordChange: (
-    password: string,
-    newPassword: string,
-    repeatPassword: string
-  ) => Promise<void>;
+  onPasswordChange: (password: string, newPassword: string, repeatPassword: string) => Promise<void>;
   user: CustomUser;
   isModalOpen: ModalType | undefined;
   showPassword: boolean;
@@ -23,7 +19,7 @@ export type UserSettingsData = {
   data: Record<UserSettingField, string>;
 };
 
-export type ModalType = "name" | "password" | "email" | "phone";
+export type ModalType = 'name' | 'password' | 'email' | 'phone';
 
 export type UserSettingFields = {
   name: string;

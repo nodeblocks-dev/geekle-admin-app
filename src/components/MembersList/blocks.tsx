@@ -1,23 +1,15 @@
-import {
-  Button,
-  InputText,
-  Menu,
-  MenuContainer,
-  MenuItem,
-  Modal,
-  Typography,
-} from "@basaldev/blocks-frontend-framework";
-import { type api } from "@basaldev/blocks-frontend-sdk";
-import React, { useEffect, useState } from "react";
+import {Button, InputText, Menu, MenuContainer, MenuItem, Modal, Typography} from '@basaldev/blocks-frontend-framework';
+import {type api} from '@basaldev/blocks-frontend-sdk';
+import React, {useEffect, useState} from 'react';
 
-import { validationErrors } from "../../constants";
-import { validateEmailOnBlur, validateEmailOnChange } from "../../utils/validation";
+import {validationErrors} from '../../constants';
+import {validateEmailOnBlur, validateEmailOnChange} from '../../utils/validation';
 
 export type HeaderSectionProps = {
   onInvite: (email: string) => void;
 };
 
-export const HeaderSection = ({ onInvite }: HeaderSectionProps) => {
+export const HeaderSection = ({onInvite}: HeaderSectionProps) => {
   return (
     <div className="members-list-header-wrapper">
       <Typography size="3XL" weight="bold">
@@ -32,20 +24,20 @@ export type InviteMemberButtonProps = {
   onInvite: (email: string) => void;
 };
 
-export const InviteMemberButton = ({ onInvite }: InviteMemberButtonProps) => {
-  const [email, setEmail] = useState("");
-  const [error, setError] = useState("");
+export const InviteMemberButton = ({onInvite}: InviteMemberButtonProps) => {
+  const [email, setEmail] = useState('');
+  const [error, setError] = useState('');
 
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const onToggleModal = () => {
-    setIsModalOpen((prev) => !prev);
+    setIsModalOpen(prev => !prev);
   };
 
   const handleChange = (value: string) => {
     setEmail(value);
 
-    setError("");
+    setError('');
     const validationResult = validateEmailOnChange(value);
     if (!validationResult.isValid) {
       setError(validationResult.errorMessage || validationErrors.EMAIL_INVALID);
@@ -57,23 +49,21 @@ export const InviteMemberButton = ({ onInvite }: InviteMemberButtonProps) => {
   };
 
   const validateInputOnBlur = (value: string, name: string) => {
-    let errorMessage = "";
+    let errorMessage = '';
 
-    if (name === "email") {
+    if (name === 'email') {
       const validationResult = validateEmailOnBlur(value);
       if (!validationResult.isValid) {
-        errorMessage = validationResult.errorMessage || "";
+        errorMessage = validationResult.errorMessage || '';
       }
     }
 
     return errorMessage;
   };
 
-  const isSubmitDisabled = error !== "" || email === "";
+  const isSubmitDisabled = error !== '' || email === '';
 
-  const onInputBlur = ({
-    target: { name, value },
-  }: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const onInputBlur = ({target: {name, value}}: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const errorMessage = validateInputOnBlur(value, name);
     setError(errorMessage);
   };
@@ -86,30 +76,30 @@ export const InviteMemberButton = ({ onInvite }: InviteMemberButtonProps) => {
       </Button>
       <Modal
         displayModal={isModalOpen}
-        title={"メンバーを招待"}
+        title={'メンバーを招待'}
         contentFill="fill0"
         headerAlign="left"
         contentAlign="left"
         actionItemsAlign="right"
         actionItems={[
           {
-            actionItemType: "modalButtonPair",
-            layout: "horizontal",
-            actionItemsLayout: "largeAlignRight",
+            actionItemType: 'modalButtonPair',
+            layout: 'horizontal',
+            actionItemsLayout: 'largeAlignRight',
             button2: {
-              label: "閉じる",
+              label: '閉じる',
               onClick: onToggleModal,
-              variant: "outline",
-              size: "M",
-              textWeight: "normal",
+              variant: 'outline',
+              size: 'M',
+              textWeight: 'normal',
             },
             button1: {
-              label: "招待",
+              label: '招待',
               onClick: onSubmit,
-              variant: "solid",
-              colorType: "primary",
-              size: "M",
-              textWeight: "normal",
+              variant: 'solid',
+              colorType: 'primary',
+              size: 'M',
+              textWeight: 'normal',
               isDisabled: isSubmitDisabled,
             },
           },
@@ -134,12 +124,12 @@ export const InviteMemberButton = ({ onInvite }: InviteMemberButtonProps) => {
 };
 
 export type MemberActionMenuProps = {
-  row: { original: api.UserResponse };
+  row: {original: api.UserResponse};
   onLock: (id: string, name: string) => void;
   onUnlock: (id: string, name: string) => void;
 };
 
-export const MemberActionMenu = ({ row, onLock, onUnlock }: MemberActionMenuProps) => {
+export const MemberActionMenu = ({row, onLock, onUnlock}: MemberActionMenuProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState<ModalType>(undefined);
 
@@ -180,10 +170,10 @@ export const MemberActionMenu = ({ row, onLock, onUnlock }: MemberActionMenuProp
       }
     };
 
-    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener('mousedown', handleClickOutside);
 
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener('mousedown', handleClickOutside);
     };
   }, [isMenuOpen, row.original.id]);
 
@@ -210,15 +200,15 @@ export const MemberActionMenu = ({ row, onLock, onUnlock }: MemberActionMenuProp
               key="action-menu"
               onClick={() => {
                 if (row?.original?.isLocked) {
-                  handleModalOpen("unlock");
+                  handleModalOpen('unlock');
                 } else {
-                  handleModalOpen("lock");
+                  handleModalOpen('lock');
                 }
                 handleActionMenuClose();
               }}
               onNavigate={() => {}}
-              text={row?.original?.isLocked ? "利用再開" : "利用停止"}
-              icon={row?.original?.isLocked ? "restart_alt" : "block"}
+              text={row?.original?.isLocked ? '利用再開' : '利用停止'}
+              icon={row?.original?.isLocked ? 'restart_alt' : 'block'}
             />,
           ]}
           onMenuOpenUpdate={function Ua() {}}
@@ -231,7 +221,7 @@ export const MemberActionMenu = ({ row, onLock, onUnlock }: MemberActionMenuProp
   );
 };
 
-type ModalType = "lock" | "unlock" | undefined;
+type ModalType = 'lock' | 'unlock' | undefined;
 
 export type MemberActionModalProps = {
   open: ModalType;
@@ -241,38 +231,32 @@ export type MemberActionModalProps = {
   onUnlock: () => void;
 };
 
-export const MemberActionModal = ({
-  open,
-  onClose,
-  name,
-  onLock,
-  onUnlock,
-}: MemberActionModalProps) => {
+export const MemberActionModal = ({open, onClose, name, onLock, onUnlock}: MemberActionModalProps) => {
   return (
     <Modal
       displayModal={open !== undefined}
-      title={open === "lock" ? `${name}の利用を停止しますか？` : `${name}の利用を再開しますか？`}
+      title={open === 'lock' ? `${name}の利用を停止しますか？` : `${name}の利用を再開しますか？`}
       contentFill="fill0"
       headerAlign="center"
       contentAlign="center"
       actionItems={[
         {
-          actionItemType: "modalButtonPair",
-          layout: "horizontal",
+          actionItemType: 'modalButtonPair',
+          layout: 'horizontal',
           button2: {
-            label: "キャンセル",
+            label: 'キャンセル',
             onClick: onClose,
-            variant: "outline",
-            size: "M",
-            textWeight: "normal",
+            variant: 'outline',
+            size: 'M',
+            textWeight: 'normal',
           },
           button1: {
-            label: open === "lock" ? "利用停止" : "利用再開",
-            onClick: open === "lock" ? onLock : onUnlock,
-            variant: "solid",
-            colorType: open === "lock" ? "danger" : "primary",
-            size: "M",
-            textWeight: "normal",
+            label: open === 'lock' ? '利用停止' : '利用再開',
+            onClick: open === 'lock' ? onLock : onUnlock,
+            variant: 'solid',
+            colorType: open === 'lock' ? 'danger' : 'primary',
+            size: 'M',
+            textWeight: 'normal',
           },
         },
       ]}
